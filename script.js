@@ -222,6 +222,11 @@
   backdrop?.addEventListener("click", e => { if (e.target === backdrop) closeProject(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeProject(); });
 
+  // Retro Icon Dock tiles open their matching project modal
+  document.querySelectorAll("[data-open-project]").forEach(btn => {
+    btn.addEventListener("click", () => openProject(btn.dataset.openProject, btn));
+  });
+
   // Open deep-dive modal directly if visited with #brickway, #kela-os, etc.
   const initHash = location.hash.replace(/^#/, "").toLowerCase();
   if (PROJECTS[initHash]) setTimeout(() => openProject(initHash, null), 220);
