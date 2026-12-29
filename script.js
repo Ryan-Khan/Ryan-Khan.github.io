@@ -671,24 +671,26 @@
     // 1) Overview 5-row timeline gently pulls back + blurs softly as Story zooms out of Row 1, then returns after NOW
     if (sfOverview) {
       sfOverview.style.setProperty("--ov-op", ovVis.toFixed(3));
-      sfOverview.style.setProperty("--ov-scale", (1 + stageVis * 0.06).toFixed(4));
-      sfOverview.style.setProperty("--ov-blur", `${(stageVis * 5.5).toFixed(2)}px`);
+      sfOverview.style.setProperty("--ov-scale", (1 + stageVis * 0.05).toFixed(4));
+      sfOverview.style.setProperty("--ov-blur", `${(stageVis * 4.5).toFixed(2)}px`);
+      sfOverview.style.visibility = ovVis < 0.01 ? "hidden" : "visible";
       sfOverview.style.pointerEvents = ovVis > 0.35 ? "auto" : "none";
       const railFill = zoomOut > 0.05 ? 1 : (0.18 + zoomIn * 0.2);
       sfOverview.style.setProperty("--ov-rail", railFill.toFixed(3));
-      if (sfOvTag) sfOvTag.textContent = p > 0.85 ? "Journey complete ↓" : "Scroll to zoom in ↓";
+      if (sfOvTag) sfOvTag.textContent = "CURIOSITY → SYSTEMS";
       sfOvRows.forEach((row, i) => {
         row.classList.toggle("is-filled", p > 0.85 || i === 0);
         row.classList.toggle("is-hl", (p <= 0.5 && i === 0) || (p > 0.5 && i === sfSlides.length - 1));
       });
     }
 
-    // 2) Full-bleed viewport story page zooms FROM Row 1 (Grades 2-4) → glides edge-to-edge → minimizes INTO Row 5 (NOW)
-    const scale = 0.84 + stageVis * 0.16;
-    const yOff = (-62 * (1 - zoomIn)) + (62 * zoomOut);
+    // 2) Full-bleed same-BG story page zooms FROM Row 1 (Grades 2-4) → stays crisp → minimizes INTO Row 5 (NOW)
+    const scale = 0.88 + stageVis * 0.12;
+    const yOff = (-52 * (1 - zoomIn)) + (52 * zoomOut);
     storyFrame.style.setProperty("--sf-op", stageVis.toFixed(3));
     storyFrame.style.setProperty("--sf-scale", scale.toFixed(4));
     storyFrame.style.setProperty("--sf-y", `${yOff.toFixed(1)}px`);
+    storyFrame.style.visibility = stageVis < 0.01 ? "hidden" : "visible";
     storyFrame.classList.toggle("is-ghost", stageVis < 0.28);
 
     // 3) Smooth 5-chapter progression inside 0.13 → 0.87
@@ -699,12 +701,6 @@
 
     if (sfBarFill) sfBarFill.style.transform = `scaleX(${Math.max(0.03, chapP).toFixed(4)})`;
     if (sfIdx) sfIdx.textContent = String(active + 1).padStart(2, "0");
-    if (sfHint) {
-      if (p < 0.11) sfHint.textContent = "Zooming into Grades 2–4…";
-      else if (p > 0.87) sfHint.textContent = "Returning to overview ↓";
-      else if (active === sfSlides.length - 1) sfHint.textContent = "Keep scrolling to minimize ↓";
-      else sfHint.textContent = "Scroll to explore ↓";
-    }
 
     // Continuous micro-parallax on active chapter pixel art & floating orbs
     const activeSlide = sfSlides[active];
