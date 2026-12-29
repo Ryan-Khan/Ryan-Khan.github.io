@@ -1,65 +1,85 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="forest">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Ryanudeen Khan — Builder, Embedded Systems &amp; Engineering Portfolio</title>
   <meta name="description" content="Personal engineering portfolio of Ryanudeen Khan (@Ryan-Khan): BRICKWAY, Kela-OS for Nokia 2660 Flip, Reel Lens 6-engine polyglot DSP studio, AHARVANA, R36S launcher, and JEEdex." />
   <meta name="theme-color" content="#173a2b" />
+  <script>
+    try {
+      const t = localStorage.getItem("rk_theme");
+      if (t === "terminal" || t === "paper" || t === "forest") document.documentElement.dataset.theme = t;
+    } catch {}
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
+  <!-- Custom AHARVANA-style Desktop Cursor -->
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"><span class="cursor-label"></span></div>
 
-  <!-- Top Bar -->
+  <!-- Top Scroll Progress Line -->
+  <div class="scroll-line" id="scrollLine" aria-hidden="true"></div>
+
+  <!-- Sticky Topbar -->
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand">
+      <a href="#top" class="brand" data-cursor="action">
         <span class="brand-sq" aria-hidden="true"></span>
         <span>RYAN.KHAN</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#work">Work</a>
-        <a href="#lab">Lab</a>
-        <a href="#journey">Journey</a>
-        <a href="#stack">Stack</a>
-        <a href="#beyond">Beyond</a>
+        <a href="#work" data-cursor="action">Work</a>
+        <a href="#lab" data-cursor="action">Lab</a>
+        <a href="#journey" data-cursor="action">Journey</a>
+        <a href="#stack" data-cursor="action">Stack</a>
+        <a href="#beyond" data-cursor="action">Beyond</a>
       </nav>
-      <a href="https://github.com/Ryan-Khan" class="nav-cta" target="_blank" rel="noopener">GitHub &nearr;</a>
+      <div class="topbar-right">
+        <div class="theme-switch" role="group" aria-label="Color theme">
+          <button type="button" data-set-theme="forest" data-cursor="action" title="Forest theme">Forest</button>
+          <button type="button" data-set-theme="terminal" data-cursor="action" title="Dark Terminal theme">Dark</button>
+          <button type="button" data-set-theme="paper" data-cursor="action" title="Warm Paper theme">Paper</button>
+        </div>
+        <a href="https://github.com/Ryan-Khan" class="nav-cta" target="_blank" rel="noopener" data-cursor="open">GitHub &nearr;</a>
+      </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- Hero Masthead (PDF Cover Brought to Life!) -->
-    <section class="hero">
+    <!-- Hero Masthead -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
-      <svg class="hero-circuit" viewBox="0 0 420 280" fill="none" stroke="#d8f0e2" stroke-width="1.4" aria-hidden="true">
+      <svg class="hero-circuit" id="heroCircuit" viewBox="0 0 420 280" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
         <path d="M20 48 H135 L168 80 H292 L322 48 H410"/>
         <path d="M40 124 H182 L216 158 H340"/>
         <path d="M0 206 H112 L144 174 H256 L296 214 H420"/>
         <path d="M236 10 V80 M340 158 V254 M96 48 V10"/>
-        <circle cx="135" cy="48" r="4.5" fill="#e08d58" stroke="none"/>
-        <circle cx="292" cy="48" r="4.5" fill="#d8f0e2" stroke="none"/>
-        <circle cx="182" cy="124" r="4.5" fill="#d8f0e2" stroke="none"/>
-        <circle cx="340" cy="158" r="5" fill="#e08d58" stroke="none"/>
+        <circle class="pulse-node" cx="135" cy="48" r="4.5" fill="#e08d58" stroke="none"/>
+        <circle cx="292" cy="48" r="4.5" fill="currentColor" stroke="none"/>
+        <circle cx="182" cy="124" r="4.5" fill="currentColor" stroke="none"/>
+        <circle class="pulse-node delay" cx="340" cy="158" r="5" fill="#e08d58" stroke="none"/>
         <rect x="210" y="150" width="38" height="22" rx="2"/>
         <rect x="98" y="194" width="24" height="24" rx="2"/>
       </svg>
 
       <div class="container hero-inner">
-        <div class="hero-eyebrow"><span class="sq"></span> CHENNAI, INDIA // @RYAN-KHAN</div>
-        <h1 class="hero-title">RYANUDEEN KHAN</h1>
-        <p class="hero-sub">Independent builder working across games, embedded firmware, DSP tooling, and production web systems &mdash; fascinated by every layer between silicon and screen.</p>
+        <div class="hero-eyebrow hero-enter" style="--d:0"><span class="sq"></span> CHENNAI, INDIA // @RYAN-KHAN</div>
+        <h1 class="hero-title hero-enter" style="--d:1">RYANUDEEN KHAN</h1>
+        <p class="hero-sub hero-enter" style="--d:2">Independent builder working across games, embedded firmware, DSP tooling, and production web systems &mdash; fascinated by every layer between silicon and screen.</p>
 
-        <div class="hero-actions">
-          <a href="#work" class="btn btn-copper">Explore Selected Work &darr;</a>
-          <a href="https://github.com/Ryan-Khan" target="_blank" rel="noopener" class="btn btn-ghost">github.com/Ryan-Khan &nearr;</a>
-          <button type="button" class="btn btn-outline-light" id="copyEmailBtn">Copy ryanromiet@gmail.com</button>
+        <div class="hero-actions hero-enter" style="--d:3">
+          <a href="#work" class="btn btn-copper" data-cursor="action">Explore Selected Work &darr;</a>
+          <a href="https://github.com/Ryan-Khan" target="_blank" rel="noopener" class="btn btn-ghost" data-cursor="open">github.com/Ryan-Khan &nearr;</a>
+          <button type="button" class="btn btn-outline-light" id="copyEmailBtn" data-cursor="copy">Copy ryanromiet@gmail.com</button>
         </div>
 
-        <div class="hero-tags">
+        <div class="hero-tags hero-enter" style="--d:4">
           <span>EMBEDDED C</span>
           <span>POWER &amp; PMIC</span>
           <span>C++17 / SDL3</span>
@@ -69,27 +89,35 @@
       </div>
     </section>
 
-    <!-- KPI Strip -->
+    <!-- KPI Strip (Animated Count-Up) -->
     <section class="container kpi-wrap reveal">
       <div class="kpi-grid">
-        <div class="kpi accent">
-          <div class="kpi-num">322</div>
+        <div class="kpi accent" data-cursor="action">
+          <div class="kpi-num" data-count="322">322</div>
           <div class="kpi-lbl">Public Commits</div>
         </div>
-        <div class="kpi accent">
-          <div class="kpi-num">104</div>
+        <div class="kpi accent" data-cursor="action">
+          <div class="kpi-num" data-count="104">104</div>
           <div class="kpi-lbl">Published Releases</div>
         </div>
-        <div class="kpi">
-          <div class="kpi-num">307</div>
+        <div class="kpi" data-cursor="action">
+          <div class="kpi-num" data-count="307">307</div>
           <div class="kpi-lbl">Version Tags</div>
         </div>
-        <div class="kpi">
-          <div class="kpi-num">3</div>
+        <div class="kpi" data-cursor="action">
+          <div class="kpi-num" data-count="3">3</div>
           <div class="kpi-lbl">Live Deployed Apps</div>
         </div>
       </div>
     </section>
+
+    <!-- Kinetic Marquee Band -->
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>BRICKWAY</span><i>&#9632;</i><span>KELA-OS</span><i>&#9632;</i><span>REEL LENS V6</span><i>&#9632;</i><span>AHARVANA</span><i>&#9632;</i><span>R36S / ARMHF</span><i>&#9632;</i><span>JEEDEX</span><i>&#9632;</i><span>EMBEDDED C</span><i>&#9632;</i><span>RUST &middot; GO &middot; DSP</span><i>&#9632;</i><span>THREE.JS</span><i>&#9632;</i>
+        <span>BRICKWAY</span><i>&#9632;</i><span>KELA-OS</span><i>&#9632;</i><span>REEL LENS V6</span><i>&#9632;</i><span>AHARVANA</span><i>&#9632;</i><span>R36S / ARMHF</span><i>&#9632;</i><span>JEEDEX</span><i>&#9632;</i><span>EMBEDDED C</span><i>&#9632;</i><span>RUST &middot; GO &middot; DSP</span><i>&#9632;</i><span>THREE.JS</span><i>&#9632;</i>
+      </div>
+    </div>
 
     <!-- Selected Work (BRICKWAY FIRST!) -->
     <section class="section" id="work">
@@ -100,15 +128,15 @@
             <h2 class="sec-title">Selected Work</h2>
           </div>
           <div class="filters" role="tablist" aria-label="Filter projects">
-            <button type="button" class="pill active" data-filter="all">All (6)</button>
-            <button type="button" class="pill" data-filter="games-web">Games &amp; Web</button>
-            <button type="button" class="pill" data-filter="hardware">Hardware &amp; OS</button>
-            <button type="button" class="pill" data-filter="systems">DSP &amp; Tools</button>
+            <button type="button" class="pill active" data-filter="all" data-cursor="action">All (6)</button>
+            <button type="button" class="pill" data-filter="games-web" data-cursor="action">Games &amp; Web</button>
+            <button type="button" class="pill" data-filter="hardware" data-cursor="action">Hardware &amp; OS</button>
+            <button type="button" class="pill" data-filter="systems" data-cursor="action">DSP &amp; Tools</button>
           </div>
         </div>
 
         <!-- #1 HERO FLAGSHIP: BRICKWAY -->
-        <article class="card card-hero reveal" data-cat="games-web">
+        <article class="card card-hero tilt-card reveal" data-cat="games-web" data-cursor="play">
           <div class="card-top">
             <div class="card-head">
               <h3>BRICKWAY</h3>
@@ -127,14 +155,14 @@
               <span>HTML5</span><span>JavaScript</span><span>Three.js</span><span>C++17 / SDL3 Port</span><span>Automated QA</span>
             </div>
             <div class="links">
-              <a href="https://brickway.embarko.app/" target="_blank" rel="noopener">Play Live &nearr;</a>
-              <a href="https://github.com/Ryan-Khan/BRICKWAY" target="_blank" rel="noopener">GitHub &nearr;</a>
+              <a href="https://brickway.embarko.app/" target="_blank" rel="noopener" data-cursor="play">Play Live &nearr;</a>
+              <a href="https://github.com/Ryan-Khan/BRICKWAY" target="_blank" rel="noopener" data-cursor="open">GitHub &nearr;</a>
             </div>
           </div>
         </article>
 
         <!-- #2: Kela-OS -->
-        <article class="card card-ee reveal" data-cat="hardware">
+        <article class="card card-ee tilt-card reveal" data-cat="hardware" data-cursor="view">
           <div class="card-top">
             <div class="card-head">
               <h3>Kela-OS</h3>
@@ -154,14 +182,14 @@
               <span>Embedded C</span><span>ARMv7</span><span>SC2720 PMIC</span><span>SPI / GPIO</span><span>VFPv4</span><span>FAT16/32</span>
             </div>
             <div class="links">
-              <a href="https://github.com/Ryan-Khan/Kela-OS" target="_blank" rel="noopener">Repo &amp; Galleries &nearr;</a>
+              <a href="https://github.com/Ryan-Khan/Kela-OS" target="_blank" rel="noopener" data-cursor="open">Repo &amp; Galleries &nearr;</a>
             </div>
           </div>
         </article>
 
-        <!-- #3 + #4: Grid -->
+        <!-- #3–#6 Grid -->
         <div class="grid-2">
-          <article class="card reveal" data-cat="systems">
+          <article class="card tilt-card reveal" data-cat="systems" data-cursor="view">
             <div class="card-top">
               <div class="card-head">
                 <h3>reel-lens</h3>
@@ -176,11 +204,11 @@
             </ul>
             <div class="card-foot">
               <div class="stack"><span>Rust</span><span>Go</span><span>C11</span><span>FFmpeg</span><span>Python</span><span>Node 22</span></div>
-              <div class="links"><a href="https://github.com/Ryan-Khan/reel-lens" target="_blank" rel="noopener">GitHub &nearr;</a></div>
+              <div class="links"><a href="https://github.com/Ryan-Khan/reel-lens" target="_blank" rel="noopener" data-cursor="open">GitHub &nearr;</a></div>
             </div>
           </article>
 
-          <article class="card reveal" data-cat="games-web">
+          <article class="card tilt-card reveal" data-cat="games-web" data-cursor="open">
             <div class="card-top">
               <div class="card-head">
                 <h3>aharvana-website</h3>
@@ -197,13 +225,13 @@
             <div class="card-foot">
               <div class="stack"><span>JS</span><span>Three.js</span><span>PWA</span><span>Python</span><span>Bilingual</span></div>
               <div class="links">
-                <a href="https://ryan-khan.github.io/aharvana-website/" target="_blank" rel="noopener">Live &nearr;</a>
-                <a href="https://github.com/Ryan-Khan/aharvana-website" target="_blank" rel="noopener">Repo &nearr;</a>
+                <a href="https://ryan-khan.github.io/aharvana-website/" target="_blank" rel="noopener" data-cursor="open">Live &nearr;</a>
+                <a href="https://github.com/Ryan-Khan/aharvana-website" target="_blank" rel="noopener" data-cursor="open">Repo &nearr;</a>
               </div>
             </div>
           </article>
 
-          <article class="card reveal" data-cat="hardware">
+          <article class="card tilt-card reveal" data-cat="hardware" data-cursor="view">
             <div class="card-top">
               <div class="card-head">
                 <h3>R36S (ry@nOS 4.1)</h3>
@@ -214,11 +242,11 @@
             <p class="card-lead">Custom <code>640&times;480</code> handheld game launcher, themes &amp; control center built in <strong>C++17 + SDL3</strong> with a Clang/LLD <strong><code>armhf</code> cross-compile toolchain</strong> and isolated sysroot. 45/45 host checks pass; hardware test noted pending.</p>
             <div class="card-foot">
               <div class="stack"><span>C++17</span><span>SDL3</span><span>CMake</span><span>Clang/LLD</span></div>
-              <div class="links"><a href="https://github.com/Ryan-Khan/R36S" target="_blank" rel="noopener">GitHub &nearr;</a></div>
+              <div class="links"><a href="https://github.com/Ryan-Khan/R36S" target="_blank" rel="noopener" data-cursor="open">GitHub &nearr;</a></div>
             </div>
           </article>
 
-          <article class="card reveal" data-cat="games-web">
+          <article class="card tilt-card reveal" data-cat="games-web" data-cursor="open">
             <div class="card-top">
               <div class="card-head">
                 <h3>JEEdex</h3>
@@ -230,8 +258,8 @@
             <div class="card-foot">
               <div class="stack"><span>React</span><span>PWA</span><span>Web Workers</span><span>Vercel</span></div>
               <div class="links">
-                <a href="https://jeedex.vercel.app" target="_blank" rel="noopener">Live &nearr;</a>
-                <a href="https://github.com/Ryan-Khan/JEEdex" target="_blank" rel="noopener">Repo &nearr;</a>
+                <a href="https://jeedex.vercel.app" target="_blank" rel="noopener" data-cursor="open">Live &nearr;</a>
+                <a href="https://github.com/Ryan-Khan/JEEdex" target="_blank" rel="noopener" data-cursor="open">Repo &nearr;</a>
               </div>
             </div>
           </article>
@@ -250,30 +278,30 @@
           <span class="sec-tag">Local &amp; Experimental Builds</span>
         </div>
 
-        <div class="lab-grid reveal">
-          <div class="lab-card">
+        <div class="lab-grid">
+          <div class="lab-card reveal" style="--sd:0">
             <h4>ryanka-os &amp; goodluckos</h4>
             <p>Allwinner A33 (<code>GA36-MB-A33</code>) handheld Linux rootfs overlays, dual-panel support, <code>test_controls.py</code>, and <strong><code>ryanka-splash.c</code></strong> &mdash; a zero-dependency C <code>/dev/fb0</code> framebuffer boot bar.</p>
           </div>
-          <div class="lab-card">
+          <div class="lab-card reveal" style="--sd:1">
             <h4>tigger-refs</h4>
             <p>Study of upstream Linux drivers for Unisoc <code>UMS9117</code> / <code>SC2720</code> (charger, codec, efuse, RTC, vibrator patches) informing <code>Kela-OS</code>.</p>
           </div>
-          <div class="lab-card">
+          <div class="lab-card reveal" style="--sd:2">
             <h4>r36s-arkos</h4>
             <p>Raw SD card backup/flashing scripts (<code>sfdisk</code> partition table backup), display panel switcher, and download tooling.</p>
           </div>
-          <div class="lab-card">
+          <div class="lab-card reveal" style="--sd:3">
             <h4>brickway-r36s</h4>
             <p>Native <strong>C++17 + SDL3 + OpenGL</strong> handheld port built with CMake (<code>atlas</code>, <code>world</code>, <code>game</code>, <code>audio</code>, <code>gl_renderer</code>).</p>
           </div>
-          <div class="lab-card">
+          <div class="lab-card reveal" style="--sd:4">
             <h4>kennel-win95</h4>
             <p>Retro Windows 95 handheld skin, pixel fonts, and icon pack deployer pushed directly over USB.</p>
           </div>
-          <div class="lab-card">
+          <div class="lab-card reveal" style="--sd:5">
             <h4>LiMac (R5) &middot; Public</h4>
-            <p>macOS-inspired Ubuntu GNOME Shell 50 / Wayland workspace recovery &amp; focus-fix installers. <a href="https://github.com/Ryan-Khan/LiMac" target="_blank" rel="noopener">View &nearr;</a></p>
+            <p>macOS-inspired Ubuntu GNOME Shell 50 / Wayland workspace recovery &amp; focus-fix installers. <a href="https://github.com/Ryan-Khan/LiMac" target="_blank" rel="noopener" data-cursor="open">View &nearr;</a></p>
           </div>
         </div>
       </div>
@@ -290,24 +318,24 @@
           <span class="sec-tag">Curiosity &rarr; Systems</span>
         </div>
 
-        <div class="timeline reveal">
-          <div class="tl-item">
+        <div class="timeline">
+          <div class="tl-item reveal" style="--sd:0">
             <div class="tl-stage">GRADES 2&ndash;4</div>
             <div class="tl-body"><strong>Robotics Classes &amp; Mechanical Kits</strong> &mdash; Built cars and hydraulic mechanisms from perforated metal kits; first fascination with linkages, actuation, and moving systems.</div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item reveal" style="--sd:1">
             <div class="tl-stage">GRADES 3&ndash;4</div>
             <div class="tl-body"><strong>First Arduino Uno Robot</strong> &mdash; Built alongside my dad; sparked lasting curiosity in motors, lights, wiring, and turning code into motion.</div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item reveal" style="--sd:2">
             <div class="tl-stage">GRADE 6</div>
             <div class="tl-body"><strong>Windows 11 on an iMac</strong> &mdash; Independently installed Windows 11 on Apple hardware, exploring bootloaders, partitioning, drivers, and OS internals.</div>
           </div>
-          <div class="tl-item">
+          <div class="tl-item reveal" style="--sd:3">
             <div class="tl-stage">MIDDLE&ndash;HIGH</div>
             <div class="tl-body"><strong>Repairs &amp; Custom Firmware</strong> &mdash; Repaired older personal electronics, explored console firmware modification and jailbreaking instead of treating devices as sealed black boxes.</div>
           </div>
-          <div class="tl-item copper">
+          <div class="tl-item copper reveal" style="--sd:4">
             <div class="tl-stage">NOW</div>
             <div class="tl-body"><strong>Shipping Real Systems</strong> &mdash; From RAM-resident ARMv7 C phone firmware (<code>Kela-OS</code>) and 6-engine DSP tools (<code>reel-lens</code>) to live games (<code>BRICKWAY</code>) and real client products (<code>AHARVANA</code>).</div>
           </div>
@@ -326,24 +354,24 @@
           <span class="sec-tag">Full Stack &middot; Silicon to Browser</span>
         </div>
 
-        <div class="matrix reveal">
-          <div class="mx-card">
+        <div class="matrix">
+          <div class="mx-card reveal" style="--sd:0">
             <h4>Power &amp; PMIC</h4>
             <p><code>SC2720</code> study, Class-D PA brownout limiter, LDO gating, battery hysteresis.</p>
           </div>
-          <div class="mx-card">
+          <div class="mx-card reveal" style="--sd:1">
             <h4>Hardware I/O</h4>
             <p>Dual SPI displays, <code>GPIO</code>, <code>/dev/fb0</code> C graphics, SD <code>CMD25</code>, Arduino Uno.</p>
           </div>
-          <div class="mx-card">
+          <div class="mx-card reveal" style="--sd:2">
             <h4>Arch &amp; OS</h4>
             <p>ARMv7 deep sleep &amp; VFPv4 state, <code>armhf</code> Clang/LLD, Wayland, Linux rootfs.</p>
           </div>
-          <div class="mx-card">
+          <div class="mx-card reveal" style="--sd:3">
             <h4>Signal Proc.</h4>
             <p>FFT spectral-flux BPM, 3-band crossover, <code>&chi;&sup2;</code> cuts, HPF, ZCR, RMS &amp; LUFS.</p>
           </div>
-          <div class="mx-card">
+          <div class="mx-card reveal" style="--sd:4">
             <h4>Languages</h4>
             <p>C, C++17, Rust, Go, Python 3, JavaScript, HTML5, CSS3, CMake, Bash.</p>
           </div>
@@ -377,19 +405,28 @@
     <div class="container footer-inner">
       <div>
         <strong>RYANUDEEN KHAN</strong>
-        <p>Built zero-dependency &middot; Typography: <a href="fonts/Monocraft-LICENSE.txt" target="_blank" rel="noopener">Monocraft</a> + Inter</p>
+        <p>Zero-dependency &middot; Typography: <a href="fonts/Monocraft-LICENSE.txt" target="_blank" rel="noopener" data-cursor="open">Monocraft</a> + Inter</p>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/Ryan-Khan" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://brickway.embarko.app/" target="_blank" rel="noopener">BRICKWAY</a>
-        <a href="https://ryan-khan.github.io/aharvana-website/" target="_blank" rel="noopener">AHARVANA</a>
-        <a href="https://jeedex.vercel.app" target="_blank" rel="noopener">JEEdex</a>
-        <a href="mailto:ryanromiet@gmail.com">Email</a>
+        <a href="https://github.com/Ryan-Khan" target="_blank" rel="noopener" data-cursor="open">GitHub</a>
+        <a href="https://brickway.embarko.app/" target="_blank" rel="noopener" data-cursor="play">BRICKWAY</a>
+        <a href="https://ryan-khan.github.io/aharvana-website/" target="_blank" rel="noopener" data-cursor="open">AHARVANA</a>
+        <a href="https://jeedex.vercel.app" target="_blank" rel="noopener" data-cursor="open">JEEdex</a>
+        <a href="mailto:ryanromiet@gmail.com" data-cursor="action">Email</a>
       </div>
     </div>
   </footer>
 
+  <!-- AHARVANA-style Circular Scroll Progress Back-To-Top Button -->
+  <button type="button" class="to-top" id="toTopBtn" aria-label="Back to top" data-cursor="action">
+    <svg viewBox="0 0 44 44" aria-hidden="true">
+      <circle cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-opacity="0.18" stroke-width="2.2"/>
+      <circle id="scrollRing" cx="22" cy="22" r="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="119.38" stroke-dashoffset="119.38" stroke-linecap="round"/>
+    </svg>
+    <span aria-hidden="true">&uarr;</span>
+  </button>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=1" defer></script>
+  <script src="script.js?v=2" defer></script>
 </body>
 </html>
