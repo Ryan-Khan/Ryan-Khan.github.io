@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -523,9 +523,48 @@
       </div>
     </section>
 
-    <!-- 03 // Sticky Enlarging Scroll Story Stage -->
+    <!-- 03 // Zoom-In Timeline → Enlarging Story Stage → Minimize Back To Timeline -->
     <section class="story-runway sec-has-doodles" id="journey" aria-label="How It Started — Interactive Story">
       <div class="story-sticky">
+        <!-- Overview State: 5-row timeline (shown on entry, zooms INTO Row 1, returns on exit after NOW) -->
+        <div class="sf-overview" id="sfOverview">
+          <div class="sec-head in-view sf-ov-head">
+            <div>
+              <span class="sec-num">03 //</span>
+              <h2 class="sec-title">How It Started</h2>
+            </div>
+            <span class="sec-tag" id="sfOvTag">Scroll to zoom in &darr;</span>
+          </div>
+          <div class="sf-ov-list">
+            <div class="sf-ov-rail" aria-hidden="true"><div class="sf-ov-rail-fill" id="sfOvRailFill"></div></div>
+            <button type="button" class="sf-ov-row is-hl" data-goto-chapter="0" data-cursor="view">
+              <span class="sf-ov-dot" aria-hidden="true"></span>
+              <span class="sf-ov-era"><img src="assets/icons/paper/con_gw.png" alt="" class="tl-px" />GRADES 2&ndash;4</span>
+              <span class="sf-ov-txt"><strong>Robotics Classes &amp; Mechanical Kits</strong> &mdash; Built cars and hydraulic mechanisms from perforated metal kits; first fascination with linkages, actuation, and moving systems.</span>
+            </button>
+            <button type="button" class="sf-ov-row" data-goto-chapter="1" data-cursor="view">
+              <span class="sf-ov-dot" aria-hidden="true"></span>
+              <span class="sf-ov-era"><img src="assets/icons/paper/system.png" alt="" class="tl-px" />GRADES 3&ndash;4</span>
+              <span class="sf-ov-txt"><strong>First Arduino Uno Robot</strong> &mdash; Built alongside my dad; sparked lasting curiosity in motors, lights, wiring, and turning code into motion.</span>
+            </button>
+            <button type="button" class="sf-ov-row" data-goto-chapter="2" data-cursor="view">
+              <span class="sf-ov-dot" aria-hidden="true"></span>
+              <span class="sf-ov-era"><img src="assets/icons/paper/con_dos.png" alt="" class="tl-px" />GRADE 6</span>
+              <span class="sf-ov-txt"><strong>Windows 11 on an iMac</strong> &mdash; Independently installed Windows 11 on Apple hardware, exploring bootloaders, partitioning, drivers, and OS internals.</span>
+            </button>
+            <button type="button" class="sf-ov-row" data-goto-chapter="3" data-cursor="view">
+              <span class="sf-ov-dot" aria-hidden="true"></span>
+              <span class="sf-ov-era"><img src="assets/icons/paper/settings.png" alt="" class="tl-px" />MIDDLE&ndash;HIGH</span>
+              <span class="sf-ov-txt"><strong>Repairs &amp; Custom Firmware</strong> &mdash; Repaired older personal electronics, explored console firmware modification and jailbreaking instead of treating devices as sealed black boxes.</span>
+            </button>
+            <button type="button" class="sf-ov-row is-now" data-goto-chapter="4" data-cursor="view">
+              <span class="sf-ov-dot" aria-hidden="true"></span>
+              <span class="sf-ov-era"><img src="assets/icons/paper/brickway.png" alt="" class="tl-px" />NOW</span>
+              <span class="sf-ov-txt"><strong>Vibe Coding Real Prototypes</strong> &mdash; With very minimal programming knowledge, I direct AI coding tools, test relentlessly on real phones/handhelds, and iterate across <code>BRICKWAY</code>, <code>Kela-OS</code>, <code>reel-lens</code>, <code>AHARVANA</code>, and <code>JEEdex</code>.</span>
+            </button>
+          </div>
+        </div>
+
         <div class="story-stage-wrap">
           <div class="story-frame" id="storyFrame">
             <!-- Story Stage Chrome Header -->
@@ -811,6 +850,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=21" defer></script>
+  <script src="script.js?v=22" defer></script>
 </body>
 </html>

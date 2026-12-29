@@ -625,6 +625,9 @@
   const sportsBanner = document.querySelector(".sports-banner");
   const storyRunway = document.getElementById("journey");
   const storyFrame = document.getElementById("storyFrame");
+  const sfOverview = document.getElementById("sfOverview");
+  const sfOvRows = sfOverview ? Array.from(sfOverview.querySelectorAll(".sf-ov-row")) : [];
+  const sfOvTag = document.getElementById("sfOvTag");
   const sfSlides = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-slide")) : [];
   const sfTabs = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-tab")) : [];
   const sfBarFill = document.getElementById("sfBarFill");
@@ -635,16 +638,115 @@
   const marqueeTrack = document.querySelector(".marquee-track");
   const marqueeBand = document.querySelector(".marquee-band");
 
-  // Clickable chapter tabs scroll cleanly to that chapter inside the runway
-  sfTabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => {
-      if (!storyRunway) return;
-      const vh = window.innerHeight;
-      const scrollable = Math.max(1, storyRunway.offsetHeight - vh);
-      const targetY = storyRunway.offsetTop + ((i + 0.35) / sfSlides.length) * scrollable;
-      window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
-    });
-  });
+  // Clickable chapter tabs AND overview timeline rows jump smoothly inside the runway
+  const jumpToChapter = i => {
+    if (!storyRunway || !sfSlides.length) return;
+    const vh = window.innerHeight;
+    const scrollable = Math.max(1, storyRunway.offsetHeight - vh);
+    const p = 0.13 + ((i + 0.45) / sfSlides.length) * 0.74;
+    const targetY = storyRunway.offsetTop + p * scrollable;
+    window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
+  };
+  sfTabs.forEach((tab, i) => tab.addEventListener("click", () => jumpToChapter(i)));
+  sfOvRows.forEach((row, i) => row.addEventListener("click", () => jumpToChapter(i)));
+
+  // Smooth inertia state for the 3-act Timeline → Zoom In → 5 Chapters → Minimize Back To Timeline engine
+  const smoothstep = (e0, e1, x) => {
+    const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+    return t * t * (3 - 2 * t);
+  };
+  let storyTargetP = 0;
+  let storySmoothP = 0;
+  let storyActiveIdx = -1;
+  let storyRafRunning = false;
+  let storyPrevT = performance.now();
+
+  const applyStoryFrame = p => {
+    if (!storyRunway || !storyFrame || !sfSlides.length) return;
+    const zoomIn = smoothstep(0.01, 0.13, p);      // 0 = 5-row overview, 1 = zoomed full story stage
+    const zoomOut = smoothstep(0.87, 0.985, p);    // 0 = full story stage, 1 = minimized back to overview
+    const stageVis = zoomIn * (1 - zoomOut);
+    const ovVis = 1 - stageVis;
+
+    // 1) Overview 5-row timeline gently pulls back + blurs softly as Story zooms out of Row 1, then returns after NOW
+    if (sfOverview) {
+      sfOverview.style.setProperty("--ov-op", ovVis.toFixed(3));
+      sfOverview.style.setProperty("--ov-scale", (1 + stageVis * 0.06).toFixed(4));
+      sfOverview.style.setProperty("--ov-blur", `${(stageVis * 5.5).toFixed(2)}px`);
+      sfOverview.style.pointerEvents = ovVis > 0.35 ? "auto" : "none";
+      const railFill = zoomOut > 0.05 ? 1 : (0.18 + zoomIn * 0.2);
+      sfOverview.style.setProperty("--ov-rail", railFill.toFixed(3));
+      if (sfOvTag) sfOvTag.textContent = p > 0.85 ? "Journey complete ↓" : "Scroll to zoom in ↓";
+      sfOvRows.forEach((row, i) => {
+        row.classList.toggle("is-filled", p > 0.85 || i === 0);
+        row.classList.toggle("is-hl", (p <= 0.5 && i === 0) || (p > 0.5 && i === sfSlides.length - 1));
+      });
+    }
+
+    // 2) Enlarging Story Stage blooms FROM Row 1 (Grades 2-4, top) → stays crisp scale(1) → tucks INTO Row 5 (NOW, bottom)
+    const scale = 0.64 + stageVis * 0.36;
+    const yOff = (-58 * (1 - zoomIn)) + (58 * zoomOut);
+    storyFrame.style.setProperty("--sf-op", stageVis.toFixed(3));
+    storyFrame.style.setProperty("--sf-scale", scale.toFixed(4));
+    storyFrame.style.setProperty("--sf-y", `${yOff.toFixed(1)}px`);
+    storyFrame.classList.toggle("is-ghost", stageVis < 0.28);
+
+    // 3) Smooth 5-chapter progression inside 0.13 → 0.87
+    const chapP = Math.max(0, Math.min(1, (p - 0.13) / 0.74));
+    const chapF = chapP * sfSlides.length;
+    const active = Math.min(sfSlides.length - 1, Math.floor(chapF * 0.9999));
+    const local = chapF - active; // 0 → 1 inside current chapter
+
+    if (sfBarFill) sfBarFill.style.transform = `scaleX(${Math.max(0.03, chapP).toFixed(4)})`;
+    if (sfIdx) sfIdx.textContent = String(active + 1).padStart(2, "0");
+    if (sfHint) {
+      if (p < 0.11) sfHint.textContent = "Zooming into Grades 2–4…";
+      else if (p > 0.87) sfHint.textContent = "Returning to overview ↓";
+      else if (active === sfSlides.length - 1) sfHint.textContent = "Keep scrolling to minimize ↓";
+      else sfHint.textContent = "Scroll to explore ↓";
+    }
+
+    // Continuous micro-parallax on active chapter pixel art & floating orbs
+    const activeSlide = sfSlides[active];
+    if (activeSlide) {
+      const floatY = (0.5 - local) * 18;
+      const orbY = (0.5 - local) * 28;
+      activeSlide.style.setProperty("--sf-float", `${floatY.toFixed(1)}px`);
+      activeSlide.style.setProperty("--sf-orb", `${orbY.toFixed(1)}px`);
+    }
+
+    if (active !== storyActiveIdx) {
+      storyActiveIdx = active;
+      sfSlides.forEach((sl, i) => {
+        sl.classList.toggle("is-active", i === active);
+        sl.classList.toggle("is-past", i < active);
+        sl.classList.toggle("is-next", i > active);
+      });
+      sfTabs.forEach((tb, i) => tb.classList.toggle("is-active", i === active));
+    }
+  };
+
+  const storyTick = now => {
+    const dt = Math.min(0.05, Math.max(0.001, (now - storyPrevT) * 0.001));
+    storyPrevT = now;
+    const k = 1 - Math.exp(-dt * 11.5);
+    storySmoothP += (storyTargetP - storySmoothP) * k;
+    applyStoryFrame(storySmoothP);
+    if (Math.abs(storyTargetP - storySmoothP) > 0.0004) {
+      requestAnimationFrame(storyTick);
+    } else {
+      storySmoothP = storyTargetP;
+      applyStoryFrame(storySmoothP);
+      storyRafRunning = false;
+    }
+  };
+  const wakeStory = () => {
+    if (!storyRafRunning) {
+      storyRafRunning = true;
+      storyPrevT = performance.now();
+      requestAnimationFrame(storyTick);
+    }
+  };
 
   // Lightweight AHARVANA-style device tier profiling (keeps iPhone XR & 2 GB Android silky!)
   const mem = navigator.deviceMemory || 8;
@@ -713,32 +815,12 @@
       }
     }
 
-    // 4) Sticky Enlarging Scroll Story Stage (03 // How It Started)
+    // 4) 3-Act Zoom-In Timeline ↔ Enlarging Story Stage (03 // How It Started)
     if (storyRunway && storyFrame && sfSlides.length && window.innerWidth > 820 && vh > 600) {
       const r = storyRunway.getBoundingClientRect();
-      // Bloom smoothly from scale(0.84) -> scale(1.0) as runway approaches viewport top
-      const enterP = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.85)));
-      const easedEnter = 1 - Math.pow(1 - enterP, 3);
-      const exitDist = r.bottom - vh;
-      const exitShrink = exitDist < 0 ? Math.max(0, Math.min(1, -exitDist / (vh * 0.9))) * 0.08 : 0;
-      const scale = 0.84 + easedEnter * 0.16 - exitShrink;
-      storyFrame.style.setProperty("--sf-scale", scale.toFixed(4));
-
-      // Drive 5-chapter story strictly from scroll position
       const scrollable = Math.max(1, storyRunway.offsetHeight - vh);
-      const prog = Math.max(0, Math.min(1, -r.top / scrollable));
-      const active = Math.min(sfSlides.length - 1, Math.floor(prog * sfSlides.length * 0.9999));
-
-      if (sfBarFill) sfBarFill.style.transform = `scaleX(${Math.max(0.06, prog).toFixed(4)})`;
-      if (sfIdx) sfIdx.textContent = String(active + 1).padStart(2, "0");
-      if (sfHint) sfHint.textContent = active === sfSlides.length - 1 ? "Continue ↓" : "Scroll to explore ↓";
-
-      sfSlides.forEach((sl, i) => {
-        sl.classList.toggle("is-active", i === active);
-        sl.classList.toggle("is-past", i < active);
-        sl.classList.toggle("is-next", i > active);
-      });
-      sfTabs.forEach((tb, i) => tb.classList.toggle("is-active", i === active));
+      storyTargetP = Math.max(0, Math.min(1, -r.top / scrollable));
+      wakeStory();
     }
 
     // 5) Margin Doodle Scroll-Linked Drift (desktop only for locked 60 FPS on phones)
