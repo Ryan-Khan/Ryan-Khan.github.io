@@ -6,26 +6,31 @@
   const loader = document.getElementById("rkLoader");
   const ldBar = document.getElementById("ldBar");
   const ldSub = document.getElementById("ldSub");
+  const ldCount = document.getElementById("ldCount");
   if (loader && !reduced) {
     const repeat = sessionStorage.getItem("rk_seen") === "1";
     const imgs = Array.from(document.querySelectorAll("img[src]"));
     let loaded = 0;
     let finished = false;
     const total = Math.max(1, imgs.length);
+    const STAGE = p => p < 30 ? "MOUNTING ICONS.PAK" : p < 60 ? "LOADING BRICKWAY.BIN" : p < 90 ? "WAKING KELA-OS" : "READY";
+    if (ldCount) ldCount.textContent = `0 / ${total}`;
     const finish = () => {
       if (finished) return;
       finished = true;
       sessionStorage.setItem("rk_seen", "1");
       if (ldBar) ldBar.style.width = "100%";
       if (ldSub) ldSub.textContent = "READY · 100%";
-      setTimeout(() => loader.classList.add("done"), repeat ? 140 : 280);
-      setTimeout(() => loader.remove(), repeat ? 620 : 800);
+      if (ldCount) ldCount.textContent = `${total} / ${total}`;
+      setTimeout(() => loader.classList.add("done"), repeat ? 150 : 300);
+      setTimeout(() => loader.remove(), repeat ? 620 : 820);
     };
     const tick = () => {
       loaded++;
       const pct = Math.min(100, Math.round((loaded / total) * 100));
       if (ldBar) ldBar.style.width = pct + "%";
-      if (ldSub) ldSub.textContent = `LOADING ASSETS · ${pct}%`;
+      if (ldSub) ldSub.textContent = `${STAGE(pct)} · ${pct}%`;
+      if (ldCount) ldCount.textContent = `${Math.min(loaded, total)} / ${total}`;
       if (loaded >= total) finish();
     };
     imgs.forEach(im => {

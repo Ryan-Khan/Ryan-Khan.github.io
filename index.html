@@ -8,37 +8,72 @@
   <meta name="theme-color" content="#1b2d24" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
-  <!-- Retro Archival Preloader (Waits for pixel icons & fades out cleanly) -->
+  <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
   <div class="rk-loader" id="rkLoader" aria-hidden="true">
     <div class="rk-loader-bg">
-      <img src="assets/icons/dark/brickway.png" alt="" class="ld-stk" style="--lx:14%;--ly:18%;--ls:46px;--lr:-10deg;--ld:0s;" />
-      <img src="assets/icons/dark/con_gb.png" alt="" class="ld-stk" style="--lx:80%;--ly:15%;--ls:42px;--lr:11deg;--ld:0.3s;" />
-      <img src="assets/icons/dark/con_gba.png" alt="" class="ld-stk" style="--lx:24%;--ly:74%;--ls:44px;--lr:8deg;--ld:0.5s;" />
-      <img src="assets/icons/dark/con_nds.png" alt="" class="ld-stk" style="--lx:74%;--ly:72%;--ls:40px;--lr:-9deg;--ld:0.2s;" />
-      <img src="assets/icons/dark/con_mame.png" alt="" class="ld-stk" style="--lx:9%;--ly:49%;--ls:38px;--lr:-6deg;--ld:0.6s;" />
-      <img src="assets/icons/dark/con_snes.png" alt="" class="ld-stk" style="--lx:88%;--ly:47%;--ls:40px;--lr:9deg;--ld:0.4s;" />
-      <img src="assets/icons/dark/recording.png" alt="" class="ld-stk" style="--lx:49%;--ly:12%;--ls:34px;--lr:12deg;--ld:0.1s;" />
-      <img src="assets/icons/dark/con_dos.png" alt="" class="ld-stk" style="--lx:46%;--ly:84%;--ls:32px;--lr:-8deg;--ld:0.7s;" />
-      <img src="assets/icons/dark/con_fav.png" alt="" class="ld-stk" style="--lx:31%;--ly:28%;--ls:24px;--lr:-15deg;--ld:0.35s;" />
-      <img src="assets/icons/dark/settings.png" alt="" class="ld-stk" style="--lx:67%;--ly:28%;--ls:28px;--lr:10deg;--ld:0.55s;" />
-      <img src="assets/icons/dark/now_playing.png" alt="" class="ld-stk" style="--lx:62%;--ly:66%;--ls:26px;--lr:-12deg;--ld:0.25s;" />
-      <img src="assets/icons/dark/con_nes.png" alt="" class="ld-stk" style="--lx:35%;--ly:64%;--ls:34px;--lr:7deg;--ld:0.45s;" />
+      <img src="assets/icons/dark/brickway.png" alt="" class="ld-stk" style="--lx:6%;--ly:12%;--ls:50px;--lr:-9deg;--ld:0s;--lop:0.78;" />
+      <img src="assets/icons/dark/con_gb.png" alt="" class="ld-stk" style="--lx:18%;--ly:6%;--ls:42px;--lr:10deg;--ld:0.3s;--lop:0.72;" />
+      <img src="assets/icons/dark/con_fav.png" alt="" class="ld-stk" style="--lx:30%;--ly:16%;--ls:26px;--lr:-14deg;--ld:0.5s;--lop:0.7;" />
+      <img src="assets/icons/dark/recording.png" alt="" class="ld-stk" style="--lx:45%;--ly:8%;--ls:38px;--lr:11deg;--ld:0.1s;--lop:0.72;" />
+      <img src="assets/icons/dark/con_snes.png" alt="" class="ld-stk" style="--lx:61%;--ly:7%;--ls:44px;--lr:-7deg;--ld:0.4s;--lop:0.72;" />
+      <img src="assets/icons/dark/con_gba.png" alt="" class="ld-stk" style="--lx:75%;--ly:11%;--ls:46px;--lr:9deg;--ld:0.2s;--lop:0.76;" />
+      <img src="assets/icons/dark/con_dos.png" alt="" class="ld-stk" style="--lx:89%;--ly:8%;--ls:38px;--lr:-8deg;--ld:0.6s;--lop:0.72;" />
+      <img src="assets/icons/dark/con_amiga.png" alt="" class="ld-stk" style="--lx:4%;--ly:36%;--ls:36px;--lr:12deg;--ld:0.7s;--lop:0.6;" />
+      <img src="assets/icons/dark/con_mame.png" alt="" class="ld-stk" style="--lx:14%;--ly:32%;--ls:46px;--lr:-5deg;--ld:0.25s;--lop:0.74;" />
+      <img src="assets/icons/dark/con_pcengine.png" alt="" class="ld-stk" style="--lx:26%;--ly:38%;--ls:30px;--lr:8deg;--ld:0.55s;--lop:0.54;" />
+      <img src="assets/icons/dark/con_nds.png" alt="" class="ld-stk" style="--lx:72%;--ly:33%;--ls:42px;--lr:-6deg;--ld:0.35s;--lop:0.74;" />
+      <img src="assets/icons/dark/con_dreamcast.png" alt="" class="ld-stk" style="--lx:84%;--ly:30%;--ls:40px;--lr:11deg;--ld:0.45s;--lop:0.72;" />
+      <img src="assets/icons/dark/con_atari2600.png" alt="" class="ld-stk" style="--lx:94%;--ly:40%;--ls:32px;--lr:-10deg;--ld:0.15s;--lop:0.6;" />
+      <img src="assets/icons/dark/con_nes.png" alt="" class="ld-stk" style="--lx:6%;--ly:60%;--ls:44px;--lr:-10deg;--ld:0.35s;--lop:0.74;" />
+      <img src="assets/icons/dark/now_playing.png" alt="" class="ld-stk" style="--lx:19%;--ly:56%;--ls:32px;--lr:12deg;--ld:0.65s;--lop:0.66;" />
+      <img src="assets/icons/dark/con_psx.png" alt="" class="ld-stk" style="--lx:28%;--ly:64%;--ls:40px;--lr:-8deg;--ld:0.2s;--lop:0.62;" />
+      <img src="assets/icons/dark/con_n64.png" alt="" class="ld-stk" style="--lx:68%;--ly:59%;--ls:38px;--lr:7deg;--ld:0.5s;--lop:0.64;" />
+      <img src="assets/icons/dark/con_psp.png" alt="" class="ld-stk" style="--lx:80%;--ly:56%;--ls:46px;--lr:-7deg;--ld:0.3s;--lop:0.76;" />
+      <img src="assets/icons/dark/settings.png" alt="" class="ld-stk" style="--lx:92%;--ly:63%;--ls:36px;--lr:10deg;--ld:0.1s;--lop:0.68;" />
+      <img src="assets/icons/dark/con_gbc.png" alt="" class="ld-stk" style="--lx:8%;--ly:84%;--ls:38px;--lr:9deg;--ld:0.4s;--lop:0.7;" />
+      <img src="assets/icons/dark/con_pokemini.png" alt="" class="ld-stk" style="--lx:20%;--ly:80%;--ls:30px;--lr:-12deg;--ld:0.7s;--lop:0.64;" />
+      <img src="assets/icons/dark/system.png" alt="" class="ld-stk" style="--lx:32%;--ly:86%;--ls:34px;--lr:6deg;--ld:0.25s;--lop:0.62;" />
+      <img src="assets/icons/dark/con_doom.png" alt="" class="ld-stk" style="--lx:45%;--ly:88%;--ls:34px;--lr:-11deg;--ld:0.45s;--lop:0.64;" />
+      <img src="assets/icons/dark/plugins.png" alt="" class="ld-stk" style="--lx:57%;--ly:83%;--ls:34px;--lr:10deg;--ld:0.15s;--lop:0.64;" />
+      <img src="assets/icons/dark/con_gw.png" alt="" class="ld-stk" style="--lx:69%;--ly:85%;--ls:32px;--lr:-9deg;--ld:0.6s;--lop:0.62;" />
+      <img src="assets/icons/dark/con_genesis.png" alt="" class="ld-stk" style="--lx:81%;--ly:82%;--ls:36px;--lr:8deg;--ld:0.35s;--lop:0.66;" />
+      <img src="assets/icons/dark/files.png" alt="" class="ld-stk" style="--lx:92%;--ly:86%;--ls:34px;--lr:-10deg;--ld:0.55s;--lop:0.64;" />
+      <img src="assets/icons/dark/con_wswan.png" alt="" class="ld-stk" style="--lx:37%;--ly:24%;--ls:28px;--lr:12deg;--ld:0.8s;--lop:0.5;" />
+      <img src="assets/icons/dark/con_ngp.png" alt="" class="ld-stk" style="--lx:60%;--ly:23%;--ls:28px;--lr:-11deg;--ld:0.3s;--lop:0.5;" />
+      <img src="assets/icons/dark/con_quake.png" alt="" class="ld-stk" style="--lx:86%;--ly:44%;--ls:28px;--lr:13deg;--ld:0.65s;--lop:0.54;" />
+      <img src="assets/icons/dark/database.png" alt="" class="ld-stk" style="--lx:11%;--ly:46%;--ls:28px;--lr:-8deg;--ld:0.5s;--lop:0.5;" />
+      <img src="assets/icons/dark/con_c64.png" alt="" class="ld-stk" style="--lx:53%;--ly:17%;--ls:28px;--lr:7deg;--ld:0.75s;--lop:0.48;" />
+      <span class="ld-mark" style="--lx:12%;--ly:21%;">+</span>
+      <span class="ld-mark" style="--lx:39%;--ly:11%;">○</span>
+      <span class="ld-mark" style="--lx:82%;--ly:22%;">+</span>
+      <span class="ld-mark" style="--lx:24%;--ly:50%;">○</span>
+      <span class="ld-mark" style="--lx:77%;--ly:47%;">+</span>
+      <span class="ld-mark" style="--lx:14%;--ly:72%;">+</span>
+      <span class="ld-mark" style="--lx:86%;--ly:73%;">○</span>
+      <span class="ld-mark" style="--lx:63%;--ly:77%;">+</span>
     </div>
     <div class="rk-loader-box">
+      <div class="ld-chrome">
+        <span><i class="ld-dot"></i>ry@nOS BOOT</span>
+        <span>v3.0</span>
+      </div>
       <div class="ld-row">
-        <img src="assets/icons/dark/brickway.png" alt="" class="ld-icon active" />
+        <img src="assets/icons/dark/brickway.png" alt="" class="ld-icon" />
         <img src="assets/icons/dark/con_gb.png" alt="" class="ld-icon" />
         <img src="assets/icons/dark/con_gba.png" alt="" class="ld-icon" />
+        <img src="assets/icons/dark/con_mame.png" alt="" class="ld-icon" />
         <img src="assets/icons/dark/recording.png" alt="" class="ld-icon" />
+        <img src="assets/icons/dark/now_playing.png" alt="" class="ld-icon" />
         <img src="assets/icons/dark/con_dos.png" alt="" class="ld-icon" />
       </div>
-      <div class="ld-title">RYAN<em class="brand-dot">&middot;</em>KHAN</div>
-      <div class="ld-sub" id="ldSub">LOADING ASSETS &middot; 0%</div>
+      <div class="ld-title"><span class="bw-br">[</span>RYAN<em class="bw-sep">&rsaquo;</em>KHAN<span class="bw-br">]</span></div>
+      <div class="ld-sub" id="ldSub">INITIALIZING &middot; 0%</div>
       <div class="ld-track"><div class="ld-bar" id="ldBar"></div></div>
+      <div class="ld-foot"><span>ry@n &lt;3</span><span id="ldCount">0 / 0</span></div>
     </div>
   </div>
 
@@ -52,8 +87,8 @@
   <!-- Sticky Topbar -->
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand" data-cursor="action" aria-label="Ryan.Khan home">
-        <span class="brand-word">RYAN<em class="brand-dot">&middot;</em>KHAN</span>
+      <a href="#top" class="brand" data-cursor="action" aria-label="Ryan > Khan home">
+        <span class="bw-br">[</span><span class="brand-word"><span class="bw-a">RYAN</span><em class="bw-sep">&rsaquo;</em><span class="bw-b">KHAN</span></span><span class="bw-br">]</span>
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="#work" data-cursor="action">Work</a>
@@ -569,7 +604,7 @@
     <div class="container footer-inner">
       <div>
         <strong>RYANUDEEN KHAN</strong>
-        <p>Zero-dependency &middot; Vibe coder (minimal programming knowledge) &middot; Typography: <a href="fonts/Monocraft-LICENSE.txt" target="_blank" rel="noopener" data-cursor="open">Monocraft</a> + Inter</p>
+        <p>Zero-dependency &middot; Vibe coder (minimal programming knowledge) &middot; Typography: <a href="fonts/Monocraft-LICENSE.txt" target="_blank" rel="noopener" data-cursor="open">Monocraft</a> + Space Grotesk + JetBrains Mono</p>
       </div>
       <div class="footer-links">
         <a href="https://github.com/Ryan-Khan" target="_blank" rel="noopener" data-cursor="open">GitHub</a>
@@ -620,6 +655,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=12" defer></script>
+  <script src="script.js?v=16" defer></script>
 </body>
 </html>
