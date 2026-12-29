@@ -578,11 +578,12 @@ code {
 
 /* Reveal with Stagger */
 /* ---------- SCATTERED FLOATING RETRO PIXEL STICKERS (R36S / Nokia / BRICKWAY) ---------- */
+.hero-left-wide { width: min(1480px, calc(100% - 48px)); }
 .hero-copy-wide { max-width: 740px; position: relative; z-index: 3; }
 .hero-stickers {
   position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 46%, rgba(0,0,0,0.45) 54%, #000 62%);
-  mask-image: linear-gradient(to right, transparent 46%, rgba(0,0,0,0.45) 54%, #000 62%);
+  -webkit-mask-image: linear-gradient(to right, transparent 36%, rgba(0,0,0,0.42) 44%, #000 52%);
+  mask-image: linear-gradient(to right, transparent 36%, rgba(0,0,0,0.42) 44%, #000 52%);
 }
 .hero-stickers .stk {
   position: absolute;
