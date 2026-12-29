@@ -701,38 +701,61 @@ code {
 }
 .sf-ov-txt strong { color: var(--ink); font-weight: 700; }
 
+/* TRUE FLIP morphing card — literally IS Row 1 stretching edge-to-edge, and Row 5 shrinking back! */
 .story-stage-wrap {
   position: relative; z-index: 3;
   width: 100%; height: 100%;
-  display: flex; align-items: center; justify-content: center;
   pointer-events: none;
 }
-/* Full-bleed same-background warm ivory story canvas — true clip-path shared-element zoom! */
 .story-frame {
-  position: relative;
-  width: 100%; height: 100%;
-  display: flex; flex-direction: column;
+  position: absolute;
+  left: var(--sf-l, 0px);
+  top: var(--sf-t, 0px);
+  width: var(--sf-w, 100%);
+  height: var(--sf-h, 100%);
+  border-radius: var(--sf-rad, 0px);
   background:
-    radial-gradient(640px circle at 74% 50%, rgba(155,75,34,0.08), transparent 62%),
+    radial-gradient(680px circle at 74% 50%, rgba(155,75,34,0.08), transparent 62%),
     linear-gradient(to right, rgba(37,64,50,0.048) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(37,64,50,0.048) 1px, transparent 1px),
-    linear-gradient(160deg, #fffdf8 0%, #f7efe0 60%, #f0e5d1 100%);
+    linear-gradient(160deg, var(--sf-bg1, #fffdf8) 0%, var(--sf-bg2, #f7efe0) 60%, var(--sf-bg3, #f0e5d1) 100%);
   background-size: 100% 100%, 34px 34px, 34px 34px, 100% 100%;
-  border: 0; border-radius: 0; box-shadow: none;
+  border: 1px solid rgba(196,179,149, var(--sf-bop, 0));
+  border-left: var(--sf-bl, 6px) solid var(--copper);
+  box-shadow: 0 var(--sf-shy, 0px) var(--sf-shb, 0px) rgba(27,45,36, var(--sf-shop, 0));
   overflow: hidden;
-  padding: 74px clamp(28px, 6vw, 88px) 32px;
   opacity: var(--sf-op, 0);
   visibility: hidden;
-  clip-path: inset(var(--sf-ct, 22%) var(--sf-cr, 10%) var(--sf-cb, 62%) var(--sf-cl, 10%) round var(--sf-rad, 12px));
-  transform: scale(var(--sf-scale, 1));
-  transform-origin: center center;
   pointer-events: auto;
-  will-change: clip-path, transform, opacity;
+  will-change: left, top, width, height, border-radius, box-shadow, opacity;
 }
-.story-frame::before {
-  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
-  background: linear-gradient(180deg, var(--copper) 0%, var(--primary) 100%);
+/* Visual twins of Row 1 & Row 5 anchored seamlessly inside the morphing card */
+.sf-seed {
+  position: absolute; inset: 0;
+  display: grid; grid-template-columns: 158px minmax(0, 1fr);
+  align-items: center; gap: 16px;
+  padding: 14px 18px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity, transform;
 }
+.sf-seed-start .sf-ov-era { color: var(--copper); }
+.sf-seed-end { background: var(--card-acc); }
+.sf-seed-end .sf-ov-era { color: var(--copper); }
+/* Full editorial page wrapper anchored at full viewport size so text NEVER squishes/reflows mid-FLIP */
+.sf-inner {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: var(--sf-fw, 100vw);
+  height: var(--sf-fh, 100svh);
+  display: flex; flex-direction: column;
+  padding: 74px clamp(28px, 6vw, 88px) 30px;
+  opacity: var(--in-op, 0);
+  transform: translate(-50%, -50%) scale(var(--in-sc, 0.86));
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+.sf-rail-min { opacity: var(--rail-op, 1); will-change: opacity; }
 .sf-reg {
   position: absolute; pointer-events: none;
   font-family: var(--mc); font-size: 16px; color: var(--copper); opacity: 0.28; line-height: 1;
@@ -763,6 +786,8 @@ code {
   width: min(1280px, 100%); margin: 0 auto;
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
   padding-bottom: 10px;
+  opacity: var(--rail-op, 1);
+  will-change: opacity;
 }
 .sf-float-label {
   font-family: var(--body); font-size: 14px; font-weight: 700; letter-spacing: -0.01em;

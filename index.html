@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=25" />
+  <link rel="stylesheet" href="styles.css?v=26" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -567,17 +567,30 @@
 
         <div class="story-stage-wrap">
           <div class="story-frame" id="storyFrame">
-            <!-- Subtle sketchbook registration marks -->
-            <span class="sf-reg r1" aria-hidden="true">+</span>
-            <span class="sf-reg r2" aria-hidden="true">+</span>
-            <span class="sf-reg r3" aria-hidden="true">+</span>
-            <span class="sf-reg r4" aria-hidden="true">+</span>
-
-            <!-- Minimal floating meta -->
-            <div class="sf-float-meta">
-              <span class="sf-float-label"><span class="sec-num">03 //</span> How It Started</span>
-              <span class="sf-float-count"><span id="sfIdx">01</span> <em>/ 05</em></span>
+            <!-- Exact visual seed of Row 1 (GRADES 2–4) visible at start of FLIP zoom -->
+            <div class="sf-seed sf-seed-start" id="sfSeedStart" aria-hidden="true">
+              <span class="sf-ov-era"><img src="assets/icons/paper/con_gw.png" alt="" class="tl-px" />GRADES 2&ndash;4</span>
+              <span class="sf-ov-txt"><strong>Robotics Classes &amp; Mechanical Kits</strong> &mdash; Built cars and hydraulic mechanisms from perforated metal kits; first fascination with linkages, actuation, and moving systems.</span>
             </div>
+            <!-- Exact visual seed of Row 5 (NOW) visible at end of reverse FLIP minimize -->
+            <div class="sf-seed sf-seed-end" id="sfSeedEnd" aria-hidden="true">
+              <span class="sf-ov-era"><img src="assets/icons/paper/brickway.png" alt="" class="tl-px" />NOW</span>
+              <span class="sf-ov-txt"><strong>Vibe Coding Real Prototypes</strong> &mdash; With very minimal programming knowledge, I direct AI coding tools, test relentlessly on real phones/handhelds, and iterate across <code>BRICKWAY</code>, <code>Kela-OS</code>, <code>reel-lens</code>, <code>AHARVANA</code>, and <code>JEEdex</code>.</span>
+            </div>
+
+            <!-- Inner full-page stage that unfolds smoothly inside the growing card -->
+            <div class="sf-inner" id="sfInner">
+              <!-- Subtle sketchbook registration marks -->
+              <span class="sf-reg r1" aria-hidden="true">+</span>
+              <span class="sf-reg r2" aria-hidden="true">+</span>
+              <span class="sf-reg r3" aria-hidden="true">+</span>
+              <span class="sf-reg r4" aria-hidden="true">+</span>
+
+              <!-- Minimal floating meta -->
+              <div class="sf-float-meta">
+                <span class="sf-float-label"><span class="sec-num">03 //</span> How It Started</span>
+                <span class="sf-float-count"><span id="sfIdx">01</span> <em>/ 05</em></span>
+              </div>
 
             <!-- 5 Rich Same-Background Chapter Pages -->
             <div class="sf-slides" id="sfSlides">
@@ -751,6 +764,7 @@
                 <button type="button" class="sf-dot" data-goto-chapter="4" aria-label="Chapter 5: Now"></button>
               </div>
             </div>
+            </div><!-- /.sf-inner -->
           </div>
         </div>
       </div>
@@ -893,6 +907,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=25" defer></script>
+  <script src="script.js?v=26" defer></script>
 </body>
 </html>

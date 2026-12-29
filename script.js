@@ -624,37 +624,69 @@
   const sbDoodles = Array.from(document.querySelectorAll(".sports-banner .sb-doodle"));
   const sportsBanner = document.querySelector(".sports-banner");
   const storyRunway = document.getElementById("journey");
+  const storySticky = storyRunway ? storyRunway.querySelector(".story-sticky") : null;
   const storyFrame = document.getElementById("storyFrame");
+  const sfInner = document.getElementById("sfInner");
+  const sfSeedStart = document.getElementById("sfSeedStart");
+  const sfSeedEnd = document.getElementById("sfSeedEnd");
   const sfOverview = document.getElementById("sfOverview");
+  const sfOvHead = sfOverview ? sfOverview.querySelector(".sf-ov-head") : null;
+  const sfOvRail = sfOverview ? sfOverview.querySelector(".sf-ov-rail") : null;
   const sfOvRows = sfOverview ? Array.from(sfOverview.querySelectorAll(".sf-ov-row")) : [];
   const sfOvTag = document.getElementById("sfOvTag");
   const sfSlides = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-slide")) : [];
   const sfTabs = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-dot, .sf-tab")) : [];
   const sfBarFill = document.getElementById("sfBarFill");
   const sfIdx = document.getElementById("sfIdx");
-  const sfHint = document.getElementById("sfHint");
   const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
   const navSections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   const marqueeTrack = document.querySelector(".marquee-track");
   const marqueeBand = document.querySelector(".marquee-band");
 
-  // Clickable chapter tabs AND overview timeline rows jump smoothly inside the runway
+  // Live-measured FLIP geometry of Row 1 (GRADES 2-4) & Row 5 (NOW) relative to .story-sticky
+  let ovBoxStart = null;
+  let ovBoxEnd = null;
+  let stickyW = 1280;
+  let stickyH = 760;
+  const measureStoryBoxes = () => {
+    if (!storySticky || !sfOvRows.length || !sfOverview) return;
+    // Temporarily reset transform on overview/rows for exact resting rects
+    const prevOvTf = sfOverview.style.transform;
+    const prevRowTfs = sfOvRows.map(r => r.style.transform);
+    sfOverview.style.transform = "none";
+    sfOvRows.forEach(r => { r.style.transform = "none"; });
+    const sr = storySticky.getBoundingClientRect();
+    const r0 = sfOvRows[0].getBoundingClientRect();
+    const r4 = sfOvRows[sfOvRows.length - 1].getBoundingClientRect();
+    stickyW = Math.max(1, sr.width);
+    stickyH = Math.max(1, sr.height);
+    ovBoxStart = { l: r0.left - sr.left, t: r0.top - sr.top, w: r0.width, h: r0.height };
+    ovBoxEnd   = { l: r4.left - sr.left, t: r4.top - sr.top, w: r4.width, h: r4.height };
+    sfOverview.style.transform = prevOvTf;
+    sfOvRows.forEach((r, i) => { r.style.transform = prevRowTfs[i]; });
+  };
+  measureStoryBoxes();
+  window.addEventListener("resize", () => { measureStoryBoxes(); applyStoryFrame(storySmoothP); }, { passive: true });
+  document.fonts?.ready?.then(() => { measureStoryBoxes(); applyStoryFrame(storySmoothP); });
+
+  // Clickable dots AND overview timeline rows jump smoothly inside the runway
   const jumpToChapter = i => {
     if (!storyRunway || !sfSlides.length) return;
     const vh = window.innerHeight;
     const scrollable = Math.max(1, storyRunway.offsetHeight - vh);
-    const p = 0.13 + ((i + 0.45) / sfSlides.length) * 0.74;
+    const p = 0.16 + ((i + 0.45) / sfSlides.length) * 0.68;
     const targetY = storyRunway.offsetTop + p * scrollable;
     window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
   };
   sfTabs.forEach((tab, i) => tab.addEventListener("click", () => jumpToChapter(i)));
   sfOvRows.forEach((row, i) => row.addEventListener("click", () => jumpToChapter(i)));
 
-  // Smooth inertia state for the 3-act Timeline → Zoom In → 5 Chapters → Minimize Back To Timeline engine
+  // Smooth inertia state for the TRUE FLIP Card → Full-Page Story → Reverse FLIP to NOW engine
   const smoothstep = (e0, e1, x) => {
     const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
     return t * t * (3 - 2 * t);
   };
+  const lerp = (a, b, t) => a + (b - a) * t;
   let storyTargetP = 0;
   let storySmoothP = 0;
   let storyActiveIdx = -1;
@@ -663,61 +695,111 @@
 
   const applyStoryFrame = p => {
     if (!storyRunway || !storyFrame || !sfSlides.length) return;
-    const zoomIn = smoothstep(0.01, 0.13, p);      // 0 = 5-row overview, 1 = zoomed full story stage
-    const zoomOut = smoothstep(0.87, 0.985, p);    // 0 = full story stage, 1 = minimized back to overview
-    const stageVis = zoomIn * (1 - zoomOut);
-    const ovVis = 1 - stageVis;
+    if (!ovBoxStart || !ovBoxEnd) measureStoryBoxes();
+    const sBox = ovBoxStart || { l: 100, t: 200, w: stickyW - 200, h: 72 };
+    const eBox = ovBoxEnd   || { l: 100, t: stickyH - 200, w: stickyW - 200, h: 72 };
 
-    // 1) Overview 5-row timeline: Row 1 pops/enlarges forward while sibling rows pull back cleanly, then returns on exit
+    const zIn  = smoothstep(0.005, 0.16, p);     // 0 = exact Row 1 rect, 1 = full viewport
+    const zOut = smoothstep(0.84, 0.995, p);     // 0 = full viewport, 1 = exact Row 5 (NOW) rect
+    const isEntering = p <= 0.5;
+    const morphed = zIn * (1 - zOut);            // 0 at ends, 1 during chapters 1..5
+    const showCard = p > 0.004 && p < 0.996;
+
+    // 1) Animate sibling timeline rows parting away smoothly while the morphing card IS Row 1 (or Row 5)
     if (sfOverview) {
-      sfOverview.style.setProperty("--ov-op", ovVis.toFixed(3));
-      sfOverview.style.setProperty("--ov-scale", (1 - stageVis * 0.08).toFixed(4));
-      sfOverview.style.setProperty("--ov-blur", `${(stageVis * 6).toFixed(2)}px`);
-      sfOverview.style.visibility = ovVis < 0.01 ? "hidden" : "visible";
-      sfOverview.style.pointerEvents = ovVis > 0.35 ? "auto" : "none";
-      const railFill = zoomOut > 0.05 ? 1 : (0.18 + zoomIn * 0.25);
-      sfOverview.style.setProperty("--ov-rail", railFill.toFixed(3));
+      const ovActive = morphed < 0.985;
+      sfOverview.style.visibility = ovActive ? "visible" : "hidden";
+      sfOverview.style.pointerEvents = (morphed < 0.25) ? "auto" : "none";
+      sfOverview.style.setProperty("--ov-op", "1");
+      sfOverview.style.setProperty("--ov-scale", "1");
+      sfOverview.style.setProperty("--ov-blur", "0px");
+
+      const railFade = 1 - Math.min(1, morphed * 1.9);
+      if (sfOvHead) {
+        sfOvHead.style.opacity = railFade.toFixed(3);
+        sfOvHead.style.transform = `translate3d(0, ${(-38 * morphed).toFixed(1)}px, 0)`;
+      }
+      if (sfOvRail) {
+        sfOvRail.style.opacity = railFade.toFixed(3);
+      }
       if (sfOvTag) sfOvTag.textContent = "CURIOSITY → SYSTEMS";
+      sfOverview.style.setProperty("--ov-rail", (zOut > 0.02 ? 1 : 0.18).toFixed(3));
+
       sfOvRows.forEach((row, i) => {
-        row.classList.toggle("is-filled", p > 0.85 || i === 0);
-        row.classList.toggle("is-hl", (p <= 0.5 && i === 0) || (p > 0.5 && i === sfSlides.length - 1));
-        if (i === 0 && zoomOut < 0.05) {
-          row.style.transform = zoomIn > 0.01 ? `scale(${(1 + zoomIn * 0.1).toFixed(4)})` : "";
-        } else if (i === sfSlides.length - 1 && zoomOut > 0.05) {
-          row.style.transform = `scale(${(1 + (1 - zoomOut) * 0.08).toFixed(4)})`;
+        row.classList.toggle("is-filled", p > 0.84 || i === 0);
+        row.classList.toggle("is-hl", (isEntering && i === 0) || (!isEntering && i === sfSlides.length - 1));
+        const isHeroRow = (isEntering && i === 0) || (!isEntering && i === sfSlides.length - 1);
+        if (isHeroRow && showCard) {
+          // Real row hands off invisibly to the morphing card right at its exact coordinates
+          row.style.opacity = "0";
+          row.style.transform = "none";
         } else {
-          row.style.transform = "";
+          // Sibling rows slide smoothly away downward (on enter) or upward (on exit) and blur softly
+          const dir = isEntering ? 1 : -1;
+          const dist = isEntering ? (i * 22 + 34) : ((sfSlides.length - 1 - i) * 22 + 34);
+          row.style.opacity = Math.max(0, 1 - morphed * 3.4).toFixed(3);
+          row.style.transform = `translate3d(0, ${(dir * dist * morphed).toFixed(1)}px, 0) scale(${(1 - morphed * 0.045).toFixed(4)})`;
         }
       });
     }
 
-    // 2) TRUE Shared-Element Clip-Path Zoom: literally stretches Row 1 (Grades 2-4) edge-to-edge → folds back into Row 5 (NOW)!
-    const ct = 24 * (1 - zoomIn) + 64 * zoomOut;
-    const cb = 64 * (1 - zoomIn) + 20 * zoomOut;
-    const side = 11 * (1 - zoomIn) + 11 * zoomOut;
-    const rad = 12 * (1 - zoomIn) + 12 * zoomOut;
-    const sfScale = 0.94 + stageVis * 0.06;
-    const sfOp = Math.min(1, stageVis * 2.2);
-    storyFrame.style.setProperty("--sf-op", sfOp.toFixed(3));
-    storyFrame.style.setProperty("--sf-ct", `${ct.toFixed(2)}%`);
-    storyFrame.style.setProperty("--sf-cb", `${cb.toFixed(2)}%`);
-    storyFrame.style.setProperty("--sf-cr", `${side.toFixed(2)}%`);
-    storyFrame.style.setProperty("--sf-cl", `${side.toFixed(2)}%`);
-    storyFrame.style.setProperty("--sf-rad", `${rad.toFixed(1)}px`);
-    storyFrame.style.setProperty("--sf-scale", sfScale.toFixed(4));
-    storyFrame.style.visibility = stageVis < 0.008 ? "hidden" : "visible";
-    storyFrame.classList.toggle("is-ghost", stageVis < 0.28);
+    // 2) TRUE FLIP Morph: grow that EXACT card box from (l, t, w, h) → (0, 0, stickyW, stickyH) → Row 5 (l, t, w, h)
+    const src = isEntering ? sBox : eBox;
+    const l   = lerp(src.l, 0, morphed);
+    const t   = lerp(src.t, 0, morphed);
+    const w   = lerp(src.w, stickyW, morphed);
+    const h   = lerp(src.h, stickyH, morphed);
+    const rad = lerp(6, 0, morphed);
+    const bl  = lerp(4, 6, morphed);
+    const bop = (1 - morphed) * 0.95;
+    const bell = Math.sin(morphed * Math.PI); // peaks mid-flight for rich floating lift shadow!
+    const shY = (1 - morphed) * 4 + bell * 26;
+    const shB = (1 - morphed) * 14 + bell * 62;
+    const shOp = (1 - morphed) * 0.075 + bell * 0.22;
 
-    // 3) Smooth 5-chapter progression inside 0.13 → 0.87
-    const chapP = Math.max(0, Math.min(1, (p - 0.13) / 0.74));
+    storyFrame.style.visibility = showCard ? "visible" : "hidden";
+    storyFrame.style.setProperty("--sf-op", showCard ? "1" : "0");
+    storyFrame.style.setProperty("--sf-l", `${l.toFixed(1)}px`);
+    storyFrame.style.setProperty("--sf-t", `${t.toFixed(1)}px`);
+    storyFrame.style.setProperty("--sf-w", `${w.toFixed(1)}px`);
+    storyFrame.style.setProperty("--sf-h", `${h.toFixed(1)}px`);
+    storyFrame.style.setProperty("--sf-rad", `${rad.toFixed(2)}px`);
+    storyFrame.style.setProperty("--sf-bl", `${bl.toFixed(2)}px`);
+    storyFrame.style.setProperty("--sf-bop", bop.toFixed(3));
+    storyFrame.style.setProperty("--sf-shy", `${shY.toFixed(1)}px`);
+    storyFrame.style.setProperty("--sf-shb", `${shB.toFixed(1)}px`);
+    storyFrame.style.setProperty("--sf-shop", shOp.toFixed(3));
+    storyFrame.classList.toggle("is-ghost", morphed < 0.35);
+
+    // Non-overlapping handoff: row seed exits cleanly (0→0.20), THEN real chapter title/art GROWS proportionally (0.18→1.0)!
+    const seedFade = Math.max(0, 1 - smoothstep(0.02, 0.22, morphed));
+    if (sfSeedStart) {
+      sfSeedStart.style.opacity = isEntering ? seedFade.toFixed(3) : "0";
+      sfSeedStart.style.transform = `scale(${lerp(1, 1.06, 1 - seedFade).toFixed(4)})`;
+    }
+    if (sfSeedEnd) {
+      sfSeedEnd.style.opacity = !isEntering ? seedFade.toFixed(3) : "0";
+      sfSeedEnd.style.transform = `scale(${lerp(1, 1.06, 1 - seedFade).toFixed(4)})`;
+    }
+    if (sfInner) {
+      const inOp = smoothstep(0.20, 0.62, morphed);
+      const inSc = lerp(0.50, 1.0, smoothstep(0.14, 1.0, morphed));
+      sfInner.style.setProperty("--sf-fw", `${stickyW.toFixed(1)}px`);
+      sfInner.style.setProperty("--sf-fh", `${stickyH.toFixed(1)}px`);
+      sfInner.style.setProperty("--in-op", inOp.toFixed(3));
+      sfInner.style.setProperty("--in-sc", inSc.toFixed(4));
+      sfInner.style.setProperty("--rail-op", smoothstep(0.76, 0.98, morphed).toFixed(3));
+    }
+
+    // 3) Smooth 5-chapter progression inside 0.16 → 0.84
+    const chapP = Math.max(0, Math.min(1, (p - 0.16) / 0.68));
     const chapF = chapP * sfSlides.length;
     const active = Math.min(sfSlides.length - 1, Math.floor(chapF * 0.9999));
-    const local = chapF - active; // 0 → 1 inside current chapter
+    const local = chapF - active;
 
     if (sfBarFill) sfBarFill.style.transform = `scaleX(${Math.max(0.03, chapP).toFixed(4)})`;
     if (sfIdx) sfIdx.textContent = String(active + 1).padStart(2, "0");
 
-    // Continuous micro-parallax on active chapter pixel art & floating orbs
     const activeSlide = sfSlides[active];
     if (activeSlide) {
       const floatY = (0.5 - local) * 18;
