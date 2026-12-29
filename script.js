@@ -252,7 +252,8 @@
     backdrop.classList.add("open");
     backdrop.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
-    document.getElementById("projModal").scrollTop = 0;
+    const pmBodyEl = document.querySelector("#projModal .pm-body");
+    if (pmBodyEl) pmBodyEl.scrollTop = 0;
     pmCloseBtn?.focus({ preventScroll: true });
   };
 

@@ -835,9 +835,10 @@ body.modal-open { overflow: hidden; }
 .proj-modal-backdrop.open { opacity: 1; pointer-events: auto; }
 .proj-modal {
   position: relative;
+  display: flex; flex-direction: column;
   width: min(760px, 100%);
   max-height: calc(100svh - 40px);
-  overflow-y: auto;
+  overflow: hidden;
   background: var(--card);
   color: var(--ink);
   border: 1px solid var(--line);
@@ -848,7 +849,7 @@ body.modal-open { overflow: hidden; }
 }
 .proj-modal-backdrop.open .proj-modal { transform: translate3d(0, 0, 0) scale(1); }
 .pm-close {
-  position: sticky; top: 14px; float: right; margin: 14px 14px 0 0; z-index: 5;
+  position: absolute; top: 14px; right: 14px; z-index: 5;
   width: 34px; height: 34px; border-radius: 50%;
   border: 1px solid rgba(255,255,255,0.28);
   background: rgba(24, 41, 32, 0.72); color: #fbf8f1;
@@ -858,9 +859,11 @@ body.modal-open { overflow: hidden; }
 }
 .pm-close:hover { background: var(--copper); transform: rotate(90deg); }
 .pm-header {
+  flex: none;
+  position: relative;
   background: var(--hero-grad);
   color: #fbf8f1;
-  padding: 28px 28px 24px;
+  padding: 26px 56px 22px 28px;
   border-bottom: 3.5px solid var(--copper);
 }
 .pm-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
@@ -871,7 +874,16 @@ body.modal-open { overflow: hidden; }
 .pm-tagline { margin: 0 0 18px; font-size: 14.5px; color: #e2dfd5; max-width: 60ch; }
 .pm-actions { display: flex; flex-wrap: wrap; gap: 9px; }
 .pm-actions .btn { padding: 9.5px 14px; font-size: 11px; }
-.pm-body { padding: 22px 28px 26px; display: flex; flex-direction: column; gap: 18px; }
+.pm-body {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 22px 28px 26px; display: flex; flex-direction: column; gap: 18px;
+  scrollbar-width: thin; scrollbar-color: rgba(155, 75, 34, 0.45) transparent;
+}
+.pm-body::-webkit-scrollbar { width: 7px; }
+.pm-body::-webkit-scrollbar-track { background: transparent; }
+.pm-body::-webkit-scrollbar-thumb { background: rgba(155, 75, 34, 0.4); border-radius: 99px; }
+.pm-body::-webkit-scrollbar-thumb:hover { background: rgba(155, 75, 34, 0.65); }
 .pm-stats {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px;
 }
