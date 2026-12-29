@@ -2,6 +2,45 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePtr = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+  // ---------- 0) RETRO ARCHIVAL PRELOADER (Preloads all page images cleanly) ----------
+  const loader = document.getElementById("rkLoader");
+  const ldBar = document.getElementById("ldBar");
+  const ldSub = document.getElementById("ldSub");
+  if (loader && !reduced) {
+    const repeat = sessionStorage.getItem("rk_seen") === "1";
+    const imgs = Array.from(document.querySelectorAll("img[src]"));
+    let loaded = 0;
+    let finished = false;
+    const total = Math.max(1, imgs.length);
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      sessionStorage.setItem("rk_seen", "1");
+      if (ldBar) ldBar.style.width = "100%";
+      if (ldSub) ldSub.textContent = "READY · 100%";
+      setTimeout(() => loader.classList.add("done"), repeat ? 140 : 280);
+      setTimeout(() => loader.remove(), repeat ? 620 : 800);
+    };
+    const tick = () => {
+      loaded++;
+      const pct = Math.min(100, Math.round((loaded / total) * 100));
+      if (ldBar) ldBar.style.width = pct + "%";
+      if (ldSub) ldSub.textContent = `LOADING ASSETS · ${pct}%`;
+      if (loaded >= total) finish();
+    };
+    imgs.forEach(im => {
+      if (im.complete) tick();
+      else {
+        im.addEventListener("load", tick, { once: true });
+        im.addEventListener("error", tick, { once: true });
+      }
+    });
+    // Safety cap so nobody ever waits long (instant feel on repeat visits)
+    setTimeout(finish, repeat ? 420 : 1500);
+  } else if (loader) {
+    loader.remove();
+  }
+
   // ---------- PROJECT DEEP-DIVE DATA ----------
   const PROJECTS = {
     brickway: {

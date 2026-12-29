@@ -9,9 +9,39 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
+  <!-- Retro Archival Preloader (Waits for pixel icons & fades out cleanly) -->
+  <div class="rk-loader" id="rkLoader" aria-hidden="true">
+    <div class="rk-loader-bg">
+      <img src="assets/icons/dark/brickway.png" alt="" class="ld-stk" style="--lx:14%;--ly:18%;--ls:46px;--lr:-10deg;--ld:0s;" />
+      <img src="assets/icons/dark/con_gb.png" alt="" class="ld-stk" style="--lx:80%;--ly:15%;--ls:42px;--lr:11deg;--ld:0.3s;" />
+      <img src="assets/icons/dark/con_gba.png" alt="" class="ld-stk" style="--lx:24%;--ly:74%;--ls:44px;--lr:8deg;--ld:0.5s;" />
+      <img src="assets/icons/dark/con_nds.png" alt="" class="ld-stk" style="--lx:74%;--ly:72%;--ls:40px;--lr:-9deg;--ld:0.2s;" />
+      <img src="assets/icons/dark/con_mame.png" alt="" class="ld-stk" style="--lx:9%;--ly:49%;--ls:38px;--lr:-6deg;--ld:0.6s;" />
+      <img src="assets/icons/dark/con_snes.png" alt="" class="ld-stk" style="--lx:88%;--ly:47%;--ls:40px;--lr:9deg;--ld:0.4s;" />
+      <img src="assets/icons/dark/recording.png" alt="" class="ld-stk" style="--lx:49%;--ly:12%;--ls:34px;--lr:12deg;--ld:0.1s;" />
+      <img src="assets/icons/dark/con_dos.png" alt="" class="ld-stk" style="--lx:46%;--ly:84%;--ls:32px;--lr:-8deg;--ld:0.7s;" />
+      <img src="assets/icons/dark/con_fav.png" alt="" class="ld-stk" style="--lx:31%;--ly:28%;--ls:24px;--lr:-15deg;--ld:0.35s;" />
+      <img src="assets/icons/dark/settings.png" alt="" class="ld-stk" style="--lx:67%;--ly:28%;--ls:28px;--lr:10deg;--ld:0.55s;" />
+      <img src="assets/icons/dark/now_playing.png" alt="" class="ld-stk" style="--lx:62%;--ly:66%;--ls:26px;--lr:-12deg;--ld:0.25s;" />
+      <img src="assets/icons/dark/con_nes.png" alt="" class="ld-stk" style="--lx:35%;--ly:64%;--ls:34px;--lr:7deg;--ld:0.45s;" />
+    </div>
+    <div class="rk-loader-box">
+      <div class="ld-row">
+        <img src="assets/icons/dark/brickway.png" alt="" class="ld-icon active" />
+        <img src="assets/icons/dark/con_gb.png" alt="" class="ld-icon" />
+        <img src="assets/icons/dark/con_gba.png" alt="" class="ld-icon" />
+        <img src="assets/icons/dark/recording.png" alt="" class="ld-icon" />
+        <img src="assets/icons/dark/con_dos.png" alt="" class="ld-icon" />
+      </div>
+      <div class="ld-title">RYAN<em class="brand-dot">&middot;</em>KHAN</div>
+      <div class="ld-sub" id="ldSub">LOADING ASSETS &middot; 0%</div>
+      <div class="ld-track"><div class="ld-bar" id="ldBar"></div></div>
+    </div>
+  </div>
+
   <!-- Custom AHARVANA-style Desktop Cursor -->
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-follower" aria-hidden="true"><span class="cursor-label"></span></div>
@@ -524,6 +554,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=8" defer></script>
+  <script src="script.js?v=12" defer></script>
 </body>
 </html>
