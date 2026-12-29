@@ -7,7 +7,27 @@
   const ldBar = document.getElementById("ldBar");
   const ldSub = document.getElementById("ldSub");
   const ldCount = document.getElementById("ldCount");
+  const kpiEls = document.querySelectorAll(".kpi-num[data-count]");
+  let kpiStarted = false;
+  const runKpiCount = () => {
+    if (kpiStarted || reduced) return;
+    kpiStarted = true;
+    kpiEls.forEach(el => {
+      const target = Number(el.dataset.count) || 0;
+      const dur = target < 20 ? 550 : 1200;
+      el.textContent = "0";
+      const start = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - start) / dur);
+        el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  };
   if (loader && !reduced) {
+    // Hold KPIs at 0 until the loading screen reveals the page
+    kpiEls.forEach(el => { el.textContent = "0"; });
     const repeat = sessionStorage.getItem("rk_seen") === "1";
     const imgs = Array.from(document.querySelectorAll("img[src]"));
     let loaded = 0;
@@ -22,7 +42,10 @@
       if (ldBar) ldBar.style.width = "100%";
       if (ldSub) ldSub.textContent = "READY · 100%";
       if (ldCount) ldCount.textContent = `${total} / ${total}`;
-      setTimeout(() => loader.classList.add("done"), repeat ? 150 : 300);
+      setTimeout(() => {
+        loader.classList.add("done");
+        runKpiCount();
+      }, repeat ? 150 : 300);
       setTimeout(() => loader.remove(), repeat ? 620 : 820);
     };
     const tick = () => {
@@ -320,26 +343,9 @@
     reveals.forEach(el => el.classList.add("in-view"));
   }
 
-  // ---------- 6) KPI Count-Up ----------
-  const kpiNums = document.querySelectorAll(".kpi-num[data-count]");
-  if (!reduced && "IntersectionObserver" in window) {
-    const cObs = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        const el = en.target;
-        const target = Number(el.dataset.count) || 0;
-        const dur = target < 20 ? 450 : 950;
-        const start = performance.now();
-        const step = now => {
-          const p = Math.min(1, (now - start) / dur);
-          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) requestAnimationFrame(step);
-        };
-        requestAnimationFrame(step);
-        cObs.unobserve(el);
-      });
-    }, { threshold: 0.4 });
-    kpiNums.forEach(n => cObs.observe(n));
+  // ---------- 6) KPI Count-Up (fires cleanly when loader exits) ----------
+  if (!loader && !reduced) {
+    runKpiCount();
   }
 
   // ---------- 7) Scroll Line + Back-to-top Ring + Circuit Parallax ----------
