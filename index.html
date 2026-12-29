@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <!-- Custom AHARVANA-style Desktop Cursor -->
@@ -88,38 +88,63 @@
       </div>
     </section>
 
-    <!-- KPI Strip (Animated Count-Up) -->
+    <!-- KPI Strip (Clickable Links + Animated Count-Up) -->
     <section class="container kpi-wrap reveal">
       <div class="kpi-grid">
-        <div class="kpi accent" data-cursor="action">
+        <a class="kpi accent" href="https://github.com/Ryan-Khan?tab=repositories" target="_blank" rel="noopener" data-cursor="open">
           <div class="kpi-num" data-count="322">322</div>
           <div class="kpi-lbl">Public Commits</div>
-        </div>
-        <div class="kpi accent" data-cursor="action">
+          <div class="kpi-go">VIEW REPOS &nearr;</div>
+        </a>
+        <a class="kpi accent" href="https://github.com/Ryan-Khan/BRICKWAY/releases" target="_blank" rel="noopener" data-cursor="open">
           <div class="kpi-num" data-count="104">104</div>
           <div class="kpi-lbl">Published Releases</div>
-        </div>
-        <div class="kpi" data-cursor="action">
+          <div class="kpi-go">RELEASES &nearr;</div>
+        </a>
+        <a class="kpi" href="https://github.com/Ryan-Khan/BRICKWAY/tags" target="_blank" rel="noopener" data-cursor="open">
           <div class="kpi-num" data-count="307">307</div>
           <div class="kpi-lbl">Version Tags</div>
-        </div>
-        <div class="kpi" data-cursor="action">
+          <div class="kpi-go">ALL TAGS &nearr;</div>
+        </a>
+        <a class="kpi" href="#work" data-cursor="action">
           <div class="kpi-num" data-count="3">3</div>
           <div class="kpi-lbl">Live Deployed Apps</div>
-        </div>
+          <div class="kpi-go">VIEW APPS &darr;</div>
+        </a>
       </div>
     </section>
 
-    <!-- Kinetic Marquee Band -->
+    <!-- Kinetic Marquee Band with Retro Pixel Mini-Icons -->
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
-        <span>VIBE CODER</span><i>&#9632;</i><span>MINIMAL CODING KNOWLEDGE</span><i>&#9632;</i><span>AI-ASSISTED BUILDS</span><i>&#9632;</i><span>BRICKWAY</span><i>&#9632;</i><span>KELA-OS</span><i>&#9632;</i><span>REEL LENS V6</span><i>&#9632;</i><span>AHARVANA</span><i>&#9632;</i><span>R36S / ARMHF</span><i>&#9632;</i><span>JEEDEX</span><i>&#9632;</i>
-        <span>VIBE CODER</span><i>&#9632;</i><span>MINIMAL CODING KNOWLEDGE</span><i>&#9632;</i><span>AI-ASSISTED BUILDS</span><i>&#9632;</i><span>BRICKWAY</span><i>&#9632;</i><span>KELA-OS</span><i>&#9632;</i><span>REEL LENS V6</span><i>&#9632;</i><span>AHARVANA</span><i>&#9632;</i><span>R36S / ARMHF</span><i>&#9632;</i><span>JEEDEX</span><i>&#9632;</i>
+        <span>VIBE CODER</span><img src="assets/icons/con_fav.png" alt="" class="mq-px" />
+        <span>MINIMAL CODING KNOWLEDGE</span><img src="assets/icons/con_gb.png" alt="" class="mq-px" />
+        <span>BRICKWAY</span><img src="assets/icons/brickway.png" alt="" class="mq-px" />
+        <span>KELA-OS</span><img src="assets/icons/con_gbc.png" alt="" class="mq-px" />
+        <span>REEL LENS V6</span><img src="assets/icons/recording.png" alt="" class="mq-px" />
+        <span>AHARVANA</span><img src="assets/icons/now_playing.png" alt="" class="mq-px" />
+        <span>R36S / ARMHF</span><img src="assets/icons/con_gba.png" alt="" class="mq-px" />
+        <span>JEEDEX</span><img src="assets/icons/con_dos.png" alt="" class="mq-px" />
+        <span>AI-ASSISTED BUILDS</span><img src="assets/icons/con_mame.png" alt="" class="mq-px" />
+        <span>VIBE CODER</span><img src="assets/icons/con_fav.png" alt="" class="mq-px" />
+        <span>MINIMAL CODING KNOWLEDGE</span><img src="assets/icons/con_gb.png" alt="" class="mq-px" />
+        <span>BRICKWAY</span><img src="assets/icons/brickway.png" alt="" class="mq-px" />
+        <span>KELA-OS</span><img src="assets/icons/con_gbc.png" alt="" class="mq-px" />
+        <span>REEL LENS V6</span><img src="assets/icons/recording.png" alt="" class="mq-px" />
+        <span>AHARVANA</span><img src="assets/icons/now_playing.png" alt="" class="mq-px" />
+        <span>R36S / ARMHF</span><img src="assets/icons/con_gba.png" alt="" class="mq-px" />
+        <span>JEEDEX</span><img src="assets/icons/con_dos.png" alt="" class="mq-px" />
+        <span>AI-ASSISTED BUILDS</span><img src="assets/icons/con_mame.png" alt="" class="mq-px" />
       </div>
     </div>
 
     <!-- Selected Work (BRICKWAY FIRST!) -->
-    <section class="section" id="work">
+    <section class="section sec-has-doodles" id="work">
+      <div class="sec-doodles" aria-hidden="true">
+        <img src="assets/icons/con_nes.png" alt="" class="sd" style="--lx:2%;--ly:18%;--ls:38px;--lr:-11deg;" />
+        <img src="assets/icons/con_dreamcast.png" alt="" class="sd" style="--lx:95%;--ly:48%;--ls:36px;--lr:10deg;" />
+        <img src="assets/icons/con_pokemini.png" alt="" class="sd" style="--lx:1.5%;--ly:76%;--ls:30px;--lr:12deg;" />
+      </div>
       <div class="container">
         <div class="sec-head reveal">
           <div>
@@ -273,7 +298,11 @@
     </section>
 
     <!-- Local Hardware & Systems Lab -->
-    <section class="section section-tint" id="lab">
+    <section class="section section-tint sec-has-doodles" id="lab">
+      <div class="sec-doodles" aria-hidden="true">
+        <img src="assets/icons/con_psp.png" alt="" class="sd" style="--lx:94.5%;--ly:16%;--ls:40px;--lr:-8deg;" />
+        <img src="assets/icons/con_n64.png" alt="" class="sd" style="--lx:1.5%;--ly:66%;--ls:36px;--lr:9deg;" />
+      </div>
       <div class="container">
         <div class="sec-head reveal">
           <div>
@@ -313,7 +342,12 @@
     </section>
 
     <!-- Engineering Timeline -->
-    <section class="section" id="journey">
+    <section class="section sec-has-doodles" id="journey">
+      <div class="sec-doodles" aria-hidden="true">
+        <img src="assets/icons/con_psx.png" alt="" class="sd" style="--lx:94%;--ly:22%;--ls:38px;--lr:11deg;" />
+        <img src="assets/icons/con_snes.png" alt="" class="sd" style="--lx:1.5%;--ly:56%;--ls:38px;--lr:-10deg;" />
+        <img src="assets/icons/playlists.png" alt="" class="sd" style="--lx:95%;--ly:80%;--ls:32px;--lr:-7deg;" />
+      </div>
       <div class="container">
         <div class="sec-head reveal">
           <div>
@@ -325,23 +359,23 @@
 
         <div class="timeline">
           <div class="tl-item reveal" style="--sd:0">
-            <div class="tl-stage">GRADES 2&ndash;4</div>
+            <div class="tl-stage tl-ico"><img src="assets/icons/con_gw.png" alt="" class="tl-px" aria-hidden="true" />GRADES 2&ndash;4</div>
             <div class="tl-body"><strong>Robotics Classes &amp; Mechanical Kits</strong> &mdash; Built cars and hydraulic mechanisms from perforated metal kits; first fascination with linkages, actuation, and moving systems.</div>
           </div>
           <div class="tl-item reveal" style="--sd:1">
-            <div class="tl-stage">GRADES 3&ndash;4</div>
+            <div class="tl-stage tl-ico"><img src="assets/icons/system.png" alt="" class="tl-px" aria-hidden="true" />GRADES 3&ndash;4</div>
             <div class="tl-body"><strong>First Arduino Uno Robot</strong> &mdash; Built alongside my dad; sparked lasting curiosity in motors, lights, wiring, and turning code into motion.</div>
           </div>
           <div class="tl-item reveal" style="--sd:2">
-            <div class="tl-stage">GRADE 6</div>
+            <div class="tl-stage tl-ico"><img src="assets/icons/con_dos.png" alt="" class="tl-px" aria-hidden="true" />GRADE 6</div>
             <div class="tl-body"><strong>Windows 11 on an iMac</strong> &mdash; Independently installed Windows 11 on Apple hardware, exploring bootloaders, partitioning, drivers, and OS internals.</div>
           </div>
           <div class="tl-item reveal" style="--sd:3">
-            <div class="tl-stage">MIDDLE&ndash;HIGH</div>
+            <div class="tl-stage tl-ico"><img src="assets/icons/settings.png" alt="" class="tl-px" aria-hidden="true" />MIDDLE&ndash;HIGH</div>
             <div class="tl-body"><strong>Repairs &amp; Custom Firmware</strong> &mdash; Repaired older personal electronics, explored console firmware modification and jailbreaking instead of treating devices as sealed black boxes.</div>
           </div>
           <div class="tl-item copper reveal" style="--sd:4">
-            <div class="tl-stage">NOW</div>
+            <div class="tl-stage tl-ico"><img src="assets/icons/brickway.png" alt="" class="tl-px" aria-hidden="true" />NOW</div>
             <div class="tl-body"><strong>Vibe Coding Real Prototypes</strong> &mdash; With very minimal programming knowledge, I direct AI coding tools, test relentlessly on real phones/handhelds, and iterate across <code>BRICKWAY</code>, <code>Kela-OS</code>, <code>reel-lens</code>, <code>AHARVANA</code>, and <code>JEEdex</code>.</div>
           </div>
         </div>
@@ -349,7 +383,11 @@
     </section>
 
     <!-- Technical Stack Matrix -->
-    <section class="section section-tint" id="stack">
+    <section class="section section-tint sec-has-doodles" id="stack">
+      <div class="sec-doodles" aria-hidden="true">
+        <img src="assets/icons/con_doom.png" alt="" class="sd" style="--lx:1.5%;--ly:28%;--ls:34px;--lr:-10deg;" />
+        <img src="assets/icons/con_nds.png" alt="" class="sd" style="--lx:95%;--ly:66%;--ls:38px;--lr:9deg;" />
+      </div>
       <div class="container">
         <div class="sec-head reveal">
           <div>
@@ -363,22 +401,27 @@
 
         <div class="matrix">
           <div class="mx-card reveal" style="--sd:0">
+            <img src="assets/icons/settings.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Power &amp; PMIC</h4>
             <p><code>SC2720</code> references, Class-D PA brownout limiter, LDO gating, battery hysteresis.</p>
           </div>
           <div class="mx-card reveal" style="--sd:1">
+            <img src="assets/icons/con_gb.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Hardware I/O</h4>
             <p>Dual SPI displays, <code>GPIO</code>, <code>/dev/fb0</code> framebuffer, SD <code>CMD25</code>, Arduino Uno.</p>
           </div>
           <div class="mx-card reveal" style="--sd:2">
+            <img src="assets/icons/con_nds.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Arch &amp; OS</h4>
             <p>ARMv7 deep sleep &amp; VFPv4 state, <code>armhf</code> Clang/LLD, Wayland, Linux rootfs.</p>
           </div>
           <div class="mx-card reveal" style="--sd:3">
+            <img src="assets/icons/recording.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Signal Proc.</h4>
             <p>FFT spectral-flux BPM, 3-band crossover, <code>&chi;&sup2;</code> cuts, HPF, ZCR, RMS &amp; LUFS.</p>
           </div>
           <div class="mx-card reveal" style="--sd:4">
+            <img src="assets/icons/plugins.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Project Stacks</h4>
             <p>C, C++17, Rust, Go, Python 3, JavaScript, HTML5, CSS3, CMake, Bash (AI-assisted).</p>
           </div>
@@ -390,6 +433,8 @@
     <section class="section" id="beyond">
       <div class="container">
         <div class="sports-banner reveal">
+          <img src="assets/icons/con_fav.png" alt="" class="sb-doodle sb-d1" aria-hidden="true" />
+          <img src="assets/icons/con_mame.png" alt="" class="sb-doodle sb-d2" aria-hidden="true" />
           <div>
             <span class="sb-eyebrow">// BEYOND THE WORKBENCH &middot; 2019&ndash;PRESENT</span>
             <h3>Football &amp; Multi-Sport Balance</h3>

@@ -281,18 +281,33 @@ code {
 .kpi-wrap { margin-top: -36px; position: relative; z-index: 5; }
 .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .kpi {
+  display: block;
+  text-decoration: none;
+  color: inherit;
   background: var(--tint);
   border: 1px solid var(--line);
   border-top: 3px solid var(--primary);
-  padding: 16px 18px; border-radius: 3px;
+  padding: 16px 18px 14px; border-radius: 3px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09);
-  transition: transform 0.24s var(--spring), background 0.3s var(--ease), border-color 0.3s var(--ease);
+  transition: transform 0.24s var(--spring), background 0.25s var(--ease), border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
 }
-.kpi:hover { transform: translateY(-3px); }
+.kpi:hover {
+  transform: translateY(-4px);
+  text-decoration: none;
+  border-color: var(--copper);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.14);
+}
+.kpi:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
 .kpi.accent { border-top-color: var(--copper); background: var(--card-acc); }
 .kpi-num { font-family: var(--mc); font-size: clamp(1.5rem, 2.8vw, 2.1rem); color: var(--primary); line-height: 1.1; }
 .kpi.accent .kpi-num { color: var(--copper); }
 .kpi-lbl { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-top: 4px; }
+.kpi-go {
+  font-family: var(--mc); font-size: 9px; letter-spacing: 0.08em;
+  color: var(--muted); margin-top: 6px; opacity: 0.72;
+  transition: color 0.2s ease, opacity 0.2s ease, transform 0.2s var(--spring);
+}
+.kpi:hover .kpi-go { color: var(--copper); opacity: 1; transform: translateX(2px); }
 
 /* ---------- KINETIC MARQUEE ---------- */
 .marquee-band {
@@ -372,6 +387,7 @@ code {
 .card-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
 .card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
 .card-head h3 { font-family: var(--mc); font-size: clamp(1.1rem, 2vw, 1.38rem); margin: 0; color: var(--ink); }
+.grid-2 .card-head h3 { font-size: clamp(1rem, 1.45vw, 1.16rem); }
 .card-hero .card-head h3 { font-size: clamp(1.25rem, 2.3vw, 1.65rem); color: var(--primary); }
 .badge {
   font-family: var(--mc); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase;
@@ -527,6 +543,69 @@ code {
 .card-px-icon.lg { width: 30px; height: 30px; }
 .lab-h { display: flex; align-items: center; gap: 8px; }
 .lab-px-icon { width: 18px; height: 18px; object-fit: contain; flex: none; }
+
+/* Marquee tiny retro pixel doodles */
+.mq-px {
+  width: 16px; height: 16px; object-fit: contain;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  opacity: 0.78;
+}
+
+/* Archival Paper Section Margin Doodles (subtle stamped sketchbook feel) */
+.sec-has-doodles { position: relative; overflow-x: clip; }
+.sec-has-doodles > .container { position: relative; z-index: 2; }
+.sec-doodles { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.sec-doodles .sd {
+  position: absolute;
+  left: var(--lx); top: var(--ly);
+  width: var(--ls, 36px); height: var(--ls, 36px);
+  object-fit: contain;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  opacity: 0.28;
+  filter: sepia(0.28) saturate(0.88) drop-shadow(0 4px 8px rgba(34, 28, 21, 0.14));
+  transform: rotate(var(--lr, 0deg));
+  animation: sd-drift 8.5s ease-in-out infinite;
+}
+.sec-doodles .sd:nth-child(2) { animation-delay: 2.2s; }
+.sec-doodles .sd:nth-child(3) { animation-delay: 4.1s; }
+@keyframes sd-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--lr, 0deg)); }
+  50% { transform: translate3d(0, -6px, 0) rotate(calc(var(--lr, 0deg) + 2.5deg)); }
+}
+@media (max-width: 1240px) {
+  .sec-doodles { opacity: 0.4; }
+}
+@media (max-width: 900px) {
+  .sec-doodles { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sec-doodles .sd { animation: none; }
+}
+
+/* Timeline & Stack retro icon stamps */
+.tl-ico { display: inline-flex; align-items: center; gap: 8px; }
+.tl-px {
+  width: 22px; height: 22px; object-fit: contain; flex: none;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.16));
+}
+.mx-px {
+  width: 22px; height: 22px; object-fit: contain; margin-bottom: 8px; display: block;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.14));
+}
+
+/* Sports banner corner doodles */
+.sports-banner { position: relative; overflow: hidden; }
+.sports-banner > div { position: relative; z-index: 2; }
+.sb-doodle {
+  position: absolute; pointer-events: none; z-index: 1;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  opacity: 0.24;
+  filter: drop-shadow(0 6px 10px rgba(0,0,0,0.28));
+}
+.sb-d1 { right: 14px; top: 10px; width: 28px; height: 28px; transform: rotate(14deg); }
+.sb-d2 { right: 48%; bottom: -8px; width: 34px; height: 34px; transform: rotate(-9deg); opacity: 0.16; }
 
 .reveal {
   opacity: 0; transform: translate3d(0, 20px, 0);
