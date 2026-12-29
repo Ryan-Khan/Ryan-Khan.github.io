@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -523,10 +523,10 @@
       </div>
     </section>
 
-    <!-- 03 // Zoom-In Timeline → Enlarging Story Stage → Minimize Back To Timeline -->
-    <section class="story-runway sec-has-doodles" id="journey" aria-label="How It Started — Interactive Story">
+    <!-- 03 // Shared-Element Clip-Path Zoom Timeline (NO panel box, NO zoom-in tab) -->
+    <section class="story-runway" id="journey" aria-label="How It Started — Interactive Story">
       <div class="story-sticky">
-        <!-- Overview State: 5-row timeline (shown on entry, zooms INTO Row 1, returns on exit after NOW) -->
+        <!-- Overview State: Exact OG 5-row vertical timeline -->
         <div class="sf-overview" id="sfOverview">
           <div class="sec-head in-view sf-ov-head">
             <div>
@@ -567,127 +567,170 @@
 
         <div class="story-stage-wrap">
           <div class="story-frame" id="storyFrame">
-            <!-- Minimal floating meta (NO panel header bar) -->
+            <!-- Subtle sketchbook registration marks -->
+            <span class="sf-reg r1" aria-hidden="true">+</span>
+            <span class="sf-reg r2" aria-hidden="true">+</span>
+            <span class="sf-reg r3" aria-hidden="true">+</span>
+            <span class="sf-reg r4" aria-hidden="true">+</span>
+
+            <!-- Minimal floating meta -->
             <div class="sf-float-meta">
               <span class="sf-float-label"><span class="sec-num">03 //</span> How It Started</span>
               <span class="sf-float-count"><span id="sfIdx">01</span> <em>/ 05</em></span>
             </div>
 
-            <!-- 5 Cross-Dissolving Chapter Slides -->
+            <!-- 5 Rich Same-Background Chapter Pages -->
             <div class="sf-slides" id="sfSlides">
               <!-- Chapter 01 -->
               <article class="sf-slide is-active" data-chapter="0">
+                <div class="sf-wm" aria-hidden="true">01</div>
                 <div class="sf-copy">
                   <div class="sf-era"><img src="assets/icons/paper/con_gw.png" alt="" class="sf-era-px" />GRADES 2&ndash;4 &middot; EARLY SPARK</div>
                   <h3>Robotics Classes &amp; Mechanical Kits</h3>
                   <p>It started with perforated metal strips, bolts, and guided robotics builds &mdash; assembling a miniature car and a hydraulic mechanism by hand. That was the first time I got hooked on how simple parts link together to actually move.</p>
+                  <ul class="sf-facts">
+                    <li>Built a miniature rolling car from metal construction kits</li>
+                    <li>Assembled a working hydraulic mechanism following guided tasks</li>
+                  </ul>
                   <div class="sf-tags"><span>Metal Construction Kits</span><span>Hydraulics</span><span>Linkages</span><span>First Spark</span></div>
                 </div>
                 <div class="sf-visual">
-                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
-                    <circle cx="116" cy="122" r="54" stroke="#254032" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="6 6"/>
-                    <circle cx="116" cy="122" r="32" stroke="#9b4b22" stroke-opacity="0.52" stroke-width="1.8"/>
-                    <circle cx="198" cy="92" r="34" stroke="#254032" stroke-opacity="0.24" stroke-width="1.4" stroke-dasharray="5 5"/>
-                    <circle cx="198" cy="92" r="14" stroke="#9b4b22" stroke-opacity="0.58" stroke-width="1.6"/>
-                    <line x1="116" y1="122" x2="198" y2="92" stroke="#9b4b22" stroke-width="2" stroke-opacity="0.55"/>
-                    <line x1="116" y1="122" x2="238" y2="162" stroke="#254032" stroke-width="1.5" stroke-opacity="0.32"/>
-                    <circle cx="116" cy="122" r="5" fill="#9b4b22"/>
-                    <circle cx="198" cy="92" r="4.5" fill="#254032"/>
-                    <circle cx="238" cy="162" r="4.5" fill="#9b4b22"/>
+                  <div class="sf-halo" aria-hidden="true"></div>
+                  <svg class="sf-svg" viewBox="0 0 400 340" fill="none" aria-hidden="true">
+                    <circle cx="165" cy="170" r="108" stroke="#254032" stroke-opacity="0.11" stroke-width="1.4" stroke-dasharray="6 8"/>
+                    <circle cx="165" cy="170" r="64" stroke="#9b4b22" stroke-opacity="0.42" stroke-width="1.8"/>
+                    <circle cx="272" cy="122" r="56" stroke="#254032" stroke-opacity="0.2" stroke-width="1.4" stroke-dasharray="5 6"/>
+                    <circle cx="272" cy="122" r="24" stroke="#9b4b22" stroke-opacity="0.5" stroke-width="1.6"/>
+                    <line x1="165" y1="170" x2="272" y2="122" stroke="#9b4b22" stroke-width="2" stroke-opacity="0.5"/>
+                    <line x1="165" y1="170" x2="318" y2="242" stroke="#254032" stroke-width="1.5" stroke-opacity="0.3"/>
+                    <circle cx="165" cy="170" r="6" fill="#9b4b22"/>
+                    <circle cx="272" cy="122" r="5" fill="#254032"/>
+                    <circle cx="318" cy="242" r="5" fill="#9b4b22"/>
                   </svg>
-                  <img src="assets/icons/paper/con_gw.png" alt="" class="sf-hero-px" />
+                  <div class="sf-hero-tile"><img src="assets/icons/paper/con_gw.png" alt="" class="sf-hero-px" /></div>
                   <img src="assets/icons/paper/con_fav.png" alt="" class="sf-orb o1" />
                   <img src="assets/icons/paper/settings.png" alt="" class="sf-orb o2" />
                   <img src="assets/icons/paper/con_mame.png" alt="" class="sf-orb o3" />
+                  <img src="assets/icons/paper/con_nes.png" alt="" class="sf-orb o4" />
                   <div class="sf-cap">CH.01 // MECHANICAL CURIOSITY</div>
                 </div>
               </article>
 
               <!-- Chapter 02 -->
               <article class="sf-slide is-next" data-chapter="1">
+                <div class="sf-wm" aria-hidden="true">02</div>
                 <div class="sf-copy">
                   <div class="sf-era"><img src="assets/icons/paper/system.png" alt="" class="sf-era-px" />GRADES 3&ndash;4 &middot; WITH DAD</div>
                   <h3>First Arduino Uno Robot</h3>
                   <p>Built my very first <strong>Arduino Uno robot alongside my dad</strong>. Watching motors spin, LEDs blink, and wires come alive turned curiosity about &ldquo;things that move&rdquo; into a real love for hardware and electronics.</p>
+                  <ul class="sf-facts">
+                    <li>First hands-on wiring of motors, lights, and microcontroller logic</li>
+                    <li>Shared build session with dad that sparked long-term curiosity</li>
+                  </ul>
                   <div class="sf-tags"><span>Arduino Uno</span><span>Motors &amp; Lights</span><span>Wiring</span><span>Built w/ Dad</span></div>
                 </div>
                 <div class="sf-visual">
-                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
-                    <rect x="86" y="66" width="148" height="108" rx="8" stroke="#254032" stroke-opacity="0.24" stroke-width="1.5"/>
-                    <rect x="116" y="96" width="88" height="48" rx="4" stroke="#9b4b22" stroke-opacity="0.54" stroke-width="1.6"/>
-                    <path d="M52 96 H86 M52 120 H86 M52 144 H86 M234 96 H268 M234 120 H268 M234 144 H268" stroke="#254032" stroke-opacity="0.28" stroke-width="1.6"/>
-                    <circle cx="102" cy="82" r="4" fill="#9b4b22"/>
-                    <circle cx="118" cy="82" r="4" fill="#254032" fill-opacity="0.55"/>
-                    <path d="M128 120 h14 l6 -12 l10 24 l6 -12 h28" stroke="#9b4b22" stroke-opacity="0.72" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <div class="sf-halo" aria-hidden="true"></div>
+                  <svg class="sf-svg" viewBox="0 0 400 340" fill="none" aria-hidden="true">
+                    <rect x="96" y="88" width="208" height="164" rx="12" stroke="#254032" stroke-opacity="0.22" stroke-width="1.6"/>
+                    <rect x="136" y="128" width="128" height="84" rx="6" stroke="#9b4b22" stroke-opacity="0.48" stroke-width="1.8"/>
+                    <path d="M46 132 H96 M46 170 H96 M46 208 H96 M304 132 H354 M304 170 H354 M304 208 H354" stroke="#254032" stroke-opacity="0.26" stroke-width="1.8"/>
+                    <circle cx="118" cy="110" r="5" fill="#9b4b22"/>
+                    <circle cx="138" cy="110" r="5" fill="#254032" fill-opacity="0.5"/>
+                    <path d="M150 170 h18 l8 -18 l14 36 l8 -18 h52" stroke="#9b4b22" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   </svg>
-                  <img src="assets/icons/paper/system.png" alt="" class="sf-hero-px" />
+                  <div class="sf-hero-tile"><img src="assets/icons/paper/system.png" alt="" class="sf-hero-px" /></div>
                   <img src="assets/icons/paper/plugins.png" alt="" class="sf-orb o1" />
                   <img src="assets/icons/paper/con_gb.png" alt="" class="sf-orb o2" />
                   <img src="assets/icons/paper/con_lynx.png" alt="" class="sf-orb o4" />
+                  <img src="assets/icons/paper/settings.png" alt="" class="sf-orb o3" />
                   <div class="sf-cap">CH.02 // SIGNALS &rarr; MOTION</div>
                 </div>
               </article>
 
               <!-- Chapter 03 -->
               <article class="sf-slide is-next" data-chapter="2">
+                <div class="sf-wm" aria-hidden="true">03</div>
                 <div class="sf-copy">
                   <div class="sf-era"><img src="assets/icons/paper/con_dos.png" alt="" class="sf-era-px" />GRADE 6 &middot; OS EXPLORATION</div>
                   <h3>Windows 11 on an iMac</h3>
                   <p>In Grade 6, curiosity pushed beyond kits: I independently <strong>installed Windows 11 on an iMac</strong> just to see how a completely different operating system behaves on Apple hardware &mdash; learning partitioning, bootloaders, and drivers along the way.</p>
+                  <ul class="sf-facts">
+                    <li>Explored dual-OS setups, disk partitioning, and bootloaders independently</li>
+                    <li>Refused to treat Apple hardware as locked to a single default OS</li>
+                  </ul>
                   <div class="sf-tags"><span>Windows 11</span><span>Apple Hardware</span><span>Bootloaders</span><span>Drivers</span></div>
                 </div>
                 <div class="sf-visual">
-                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
-                    <rect x="64" y="48" width="192" height="122" rx="8" stroke="#254032" stroke-opacity="0.26" stroke-width="1.6"/>
-                    <line x1="64" y1="74" x2="256" y2="74" stroke="#254032" stroke-opacity="0.18" stroke-width="1.2"/>
-                    <rect x="80" y="92" width="72" height="62" rx="4" stroke="#254032" stroke-opacity="0.26" stroke-width="1.4" stroke-dasharray="4 4"/>
-                    <rect x="168" y="92" width="72" height="62" rx="4" stroke="#9b4b22" stroke-opacity="0.58" stroke-width="1.6"/>
-                    <path d="M132 170 L122 198 H198 L188 170" stroke="#254032" stroke-opacity="0.26" stroke-width="1.5"/>
+                  <div class="sf-halo" aria-hidden="true"></div>
+                  <svg class="sf-svg" viewBox="0 0 400 340" fill="none" aria-hidden="true">
+                    <rect x="72" y="64" width="256" height="172" rx="12" stroke="#254032" stroke-opacity="0.24" stroke-width="1.8"/>
+                    <line x1="72" y1="98" x2="328" y2="98" stroke="#254032" stroke-opacity="0.18" stroke-width="1.3"/>
+                    <rect x="96" y="122" width="96" height="90" rx="6" stroke="#254032" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="5 5"/>
+                    <rect x="208" y="122" width="96" height="90" rx="6" stroke="#9b4b22" stroke-opacity="0.54" stroke-width="1.8"/>
+                    <path d="M164 236 L148 278 H252 L236 236" stroke="#254032" stroke-opacity="0.24" stroke-width="1.6"/>
                   </svg>
-                  <img src="assets/icons/paper/con_dos.png" alt="" class="sf-hero-px" />
+                  <div class="sf-hero-tile"><img src="assets/icons/paper/con_dos.png" alt="" class="sf-hero-px" /></div>
                   <img src="assets/icons/paper/files.png" alt="" class="sf-orb o1" />
                   <img src="assets/icons/paper/database.png" alt="" class="sf-orb o2" />
                   <img src="assets/icons/paper/con_c64.png" alt="" class="sf-orb o3" />
+                  <img src="assets/icons/paper/con_amiga.png" alt="" class="sf-orb o4" />
                   <div class="sf-cap">CH.03 // BEYOND DEFAULT OS</div>
                 </div>
               </article>
 
               <!-- Chapter 04 -->
               <article class="sf-slide is-next" data-chapter="3">
+                <div class="sf-wm" aria-hidden="true">04</div>
                 <div class="sf-copy">
                   <div class="sf-era"><img src="assets/icons/paper/settings.png" alt="" class="sf-era-px" />MIDDLE&ndash;HIGH &middot; UNDER THE HOOD</div>
                   <h3>Repairs &amp; Custom Firmware</h3>
                   <p>Instead of replacing broken gadgets, I <strong>repaired my own older electronics</strong> and experimented with <strong>custom firmware and jailbreaking</strong> on consoles and handhelds &mdash; always wanting to understand what runs beneath the sealed shell.</p>
+                  <ul class="sf-facts">
+                    <li>Opened, diagnosed, and repaired older personal electronics firsthand</li>
+                    <li>Installed custom firmware and explored jailbreaking across consoles</li>
+                  </ul>
                   <div class="sf-tags"><span>Device Repairs</span><span>Custom Firmware</span><span>Jailbreaking</span><span>Handhelds</span></div>
                 </div>
                 <div class="sf-visual">
-                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
-                    <path d="M36 122 H84 L100 84 L120 156 L138 66 L158 170 L178 96 L196 144 L214 122 H284"
-                          stroke="#9b4b22" stroke-opacity="0.58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    <rect x="44" y="54" width="232" height="132" rx="10" stroke="#254032" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="6 6"/>
+                  <div class="sf-halo" aria-hidden="true"></div>
+                  <svg class="sf-svg" viewBox="0 0 400 340" fill="none" aria-hidden="true">
+                    <path d="M36 170 H102 L126 116 L154 220 L178 92 L206 242 L234 134 L258 200 L282 170 H364"
+                          stroke="#9b4b22" stroke-opacity="0.55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="52" y="72" width="296" height="196" rx="14" stroke="#254032" stroke-opacity="0.14" stroke-width="1.4" stroke-dasharray="7 7"/>
+                    <circle cx="200" cy="170" r="106" stroke="#254032" stroke-opacity="0.1" stroke-width="1.2"/>
                   </svg>
-                  <img src="assets/icons/paper/settings.png" alt="" class="sf-hero-px" />
+                  <div class="sf-hero-tile"><img src="assets/icons/paper/settings.png" alt="" class="sf-hero-px" /></div>
                   <img src="assets/icons/paper/con_psp.png" alt="" class="sf-orb o1" />
                   <img src="assets/icons/paper/con_gba.png" alt="" class="sf-orb o2" />
                   <img src="assets/icons/paper/con_nds.png" alt="" class="sf-orb o4" />
+                  <img src="assets/icons/paper/con_snes.png" alt="" class="sf-orb o3" />
                   <div class="sf-cap">CH.04 // OPEN THE BLACK BOX</div>
                 </div>
               </article>
 
               <!-- Chapter 05 -->
               <article class="sf-slide is-next" data-chapter="4">
+                <div class="sf-wm" aria-hidden="true">05</div>
                 <div class="sf-copy">
                   <div class="sf-era copper"><img src="assets/icons/paper/brickway.png" alt="" class="sf-era-px" />NOW &middot; HONEST CHAPTER</div>
                   <h3>Vibe Coding Real Prototypes</h3>
                   <p>With <strong>very minimal programming knowledge</strong>, I direct AI coding tools to prototype ambitious ideas &mdash; testing relentlessly on real phones &amp; handhelds across <code>BRICKWAY</code>, <code>Kela-OS</code>, <code>reel-lens</code>, <code>AHARVANA</code>, and <code>JEEdex</code> while learning how real engineering works.</p>
+                  <ul class="sf-facts">
+                    <li>10&ndash;12 hr focused sessions directing features, bugs, and polish</li>
+                    <li>Tested across real devices (e.g. iPhone XR for AHARVANA) &amp; automated QA suites</li>
+                  </ul>
                   <div class="sf-tags copper"><span>Vibe Coder</span><span>AI-Assisted</span><span>10&ndash;12 hr Sessions</span><span>Real Devices</span></div>
                 </div>
                 <div class="sf-visual">
-                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
-                    <circle cx="160" cy="120" r="88" stroke="#254032" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 6"/>
-                    <circle cx="160" cy="120" r="56" stroke="#9b4b22" stroke-opacity="0.48" stroke-width="1.5"/>
+                  <div class="sf-halo copper" aria-hidden="true"></div>
+                  <svg class="sf-svg" viewBox="0 0 400 340" fill="none" aria-hidden="true">
+                    <circle cx="200" cy="170" r="132" stroke="#254032" stroke-opacity="0.14" stroke-width="1.3" stroke-dasharray="5 7"/>
+                    <circle cx="200" cy="170" r="88" stroke="#9b4b22" stroke-opacity="0.45" stroke-width="1.8"/>
+                    <line x1="68" y1="170" x2="332" y2="170" stroke="#254032" stroke-opacity="0.09" stroke-width="1"/>
+                    <line x1="200" y1="38" x2="200" y2="302" stroke="#254032" stroke-opacity="0.09" stroke-width="1"/>
                   </svg>
-                  <img src="assets/icons/paper/brickway.png" alt="" class="sf-hero-px lg" />
+                  <div class="sf-hero-tile lg"><img src="assets/icons/paper/brickway.png" alt="" class="sf-hero-px lg" /></div>
                   <img src="assets/icons/paper/con_gb.png" alt="" class="sf-orb o1" />
                   <img src="assets/icons/paper/recording.png" alt="" class="sf-orb o2" />
                   <img src="assets/icons/paper/con_mame.png" alt="" class="sf-orb o3" />
@@ -697,9 +740,16 @@
               </article>
             </div>
 
-            <!-- Pure minimal hairline progress only (zero zoom-in tab / zero button bar) -->
+            <!-- Minimal copper scroll hairline + subtle clickable dot ticks -->
             <div class="sf-rail-min">
               <div class="sf-bar"><div class="sf-bar-fill" id="sfBarFill"></div></div>
+              <div class="sf-dots" role="tablist" aria-label="Story chapters">
+                <button type="button" class="sf-dot is-active" data-goto-chapter="0" aria-label="Chapter 1: Grades 2 to 4"></button>
+                <button type="button" class="sf-dot" data-goto-chapter="1" aria-label="Chapter 2: Grades 3 to 4"></button>
+                <button type="button" class="sf-dot" data-goto-chapter="2" aria-label="Chapter 3: Grade 6"></button>
+                <button type="button" class="sf-dot" data-goto-chapter="3" aria-label="Chapter 4: Middle to High"></button>
+                <button type="button" class="sf-dot" data-goto-chapter="4" aria-label="Chapter 5: Now"></button>
+              </div>
             </div>
           </div>
         </div>
@@ -843,6 +893,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=24" defer></script>
+  <script src="script.js?v=25" defer></script>
 </body>
 </html>

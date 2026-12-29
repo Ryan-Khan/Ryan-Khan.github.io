@@ -629,7 +629,7 @@
   const sfOvRows = sfOverview ? Array.from(sfOverview.querySelectorAll(".sf-ov-row")) : [];
   const sfOvTag = document.getElementById("sfOvTag");
   const sfSlides = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-slide")) : [];
-  const sfTabs = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-tab")) : [];
+  const sfTabs = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-dot, .sf-tab")) : [];
   const sfBarFill = document.getElementById("sfBarFill");
   const sfIdx = document.getElementById("sfIdx");
   const sfHint = document.getElementById("sfHint");
@@ -668,29 +668,44 @@
     const stageVis = zoomIn * (1 - zoomOut);
     const ovVis = 1 - stageVis;
 
-    // 1) Overview 5-row timeline gently pulls back + blurs softly as Story zooms out of Row 1, then returns after NOW
+    // 1) Overview 5-row timeline: Row 1 pops/enlarges forward while sibling rows pull back cleanly, then returns on exit
     if (sfOverview) {
       sfOverview.style.setProperty("--ov-op", ovVis.toFixed(3));
-      sfOverview.style.setProperty("--ov-scale", (1 + stageVis * 0.05).toFixed(4));
-      sfOverview.style.setProperty("--ov-blur", `${(stageVis * 4.5).toFixed(2)}px`);
+      sfOverview.style.setProperty("--ov-scale", (1 - stageVis * 0.08).toFixed(4));
+      sfOverview.style.setProperty("--ov-blur", `${(stageVis * 6).toFixed(2)}px`);
       sfOverview.style.visibility = ovVis < 0.01 ? "hidden" : "visible";
       sfOverview.style.pointerEvents = ovVis > 0.35 ? "auto" : "none";
-      const railFill = zoomOut > 0.05 ? 1 : (0.18 + zoomIn * 0.2);
+      const railFill = zoomOut > 0.05 ? 1 : (0.18 + zoomIn * 0.25);
       sfOverview.style.setProperty("--ov-rail", railFill.toFixed(3));
       if (sfOvTag) sfOvTag.textContent = "CURIOSITY → SYSTEMS";
       sfOvRows.forEach((row, i) => {
         row.classList.toggle("is-filled", p > 0.85 || i === 0);
         row.classList.toggle("is-hl", (p <= 0.5 && i === 0) || (p > 0.5 && i === sfSlides.length - 1));
+        if (i === 0 && zoomOut < 0.05) {
+          row.style.transform = zoomIn > 0.01 ? `scale(${(1 + zoomIn * 0.1).toFixed(4)})` : "";
+        } else if (i === sfSlides.length - 1 && zoomOut > 0.05) {
+          row.style.transform = `scale(${(1 + (1 - zoomOut) * 0.08).toFixed(4)})`;
+        } else {
+          row.style.transform = "";
+        }
       });
     }
 
-    // 2) Full-bleed same-BG story page zooms FROM Row 1 (Grades 2-4) → stays crisp → minimizes INTO Row 5 (NOW)
-    const scale = 0.88 + stageVis * 0.12;
-    const yOff = (-52 * (1 - zoomIn)) + (52 * zoomOut);
-    storyFrame.style.setProperty("--sf-op", stageVis.toFixed(3));
-    storyFrame.style.setProperty("--sf-scale", scale.toFixed(4));
-    storyFrame.style.setProperty("--sf-y", `${yOff.toFixed(1)}px`);
-    storyFrame.style.visibility = stageVis < 0.01 ? "hidden" : "visible";
+    // 2) TRUE Shared-Element Clip-Path Zoom: literally stretches Row 1 (Grades 2-4) edge-to-edge → folds back into Row 5 (NOW)!
+    const ct = 24 * (1 - zoomIn) + 64 * zoomOut;
+    const cb = 64 * (1 - zoomIn) + 20 * zoomOut;
+    const side = 11 * (1 - zoomIn) + 11 * zoomOut;
+    const rad = 12 * (1 - zoomIn) + 12 * zoomOut;
+    const sfScale = 0.94 + stageVis * 0.06;
+    const sfOp = Math.min(1, stageVis * 2.2);
+    storyFrame.style.setProperty("--sf-op", sfOp.toFixed(3));
+    storyFrame.style.setProperty("--sf-ct", `${ct.toFixed(2)}%`);
+    storyFrame.style.setProperty("--sf-cb", `${cb.toFixed(2)}%`);
+    storyFrame.style.setProperty("--sf-cr", `${side.toFixed(2)}%`);
+    storyFrame.style.setProperty("--sf-cl", `${side.toFixed(2)}%`);
+    storyFrame.style.setProperty("--sf-rad", `${rad.toFixed(1)}px`);
+    storyFrame.style.setProperty("--sf-scale", sfScale.toFixed(4));
+    storyFrame.style.visibility = stageVis < 0.008 ? "hidden" : "visible";
     storyFrame.classList.toggle("is-ghost", stageVis < 0.28);
 
     // 3) Smooth 5-chapter progression inside 0.13 → 0.87
@@ -811,8 +826,8 @@
       }
     }
 
-    // 4) 3-Act Zoom-In Timeline ↔ Enlarging Story Stage (03 // How It Started)
-    if (storyRunway && storyFrame && sfSlides.length && window.innerWidth > 820 && vh > 600) {
+    // 4) Shared-Element Clip-Path Zoom Timeline ↔ Rich Same-BG Story (03 // How It Started)
+    if (storyRunway && storyFrame && sfSlides.length && window.innerWidth > 680 && vh > 440) {
       const r = storyRunway.getBoundingClientRect();
       const scrollable = Math.max(1, storyRunway.offsetHeight - vh);
       storyTargetP = Math.max(0, Math.min(1, -r.top / scrollable));

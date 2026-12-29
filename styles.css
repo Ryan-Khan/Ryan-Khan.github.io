@@ -707,30 +707,56 @@ code {
   display: flex; align-items: center; justify-content: center;
   pointer-events: none;
 }
-/* Full-bleed same-background warm ivory story canvas (echoes the exact OG row card) */
+/* Full-bleed same-background warm ivory story canvas — true clip-path shared-element zoom! */
 .story-frame {
   position: relative;
   width: 100%; height: 100%;
   display: flex; flex-direction: column;
   background:
-    linear-gradient(to right, rgba(37,64,50,0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(37,64,50,0.045) 1px, transparent 1px),
-    linear-gradient(180deg, #fffdf8 0%, #f5ecdc 100%);
-  background-size: 32px 32px, 32px 32px, 100% 100%;
+    radial-gradient(640px circle at 74% 50%, rgba(155,75,34,0.08), transparent 62%),
+    linear-gradient(to right, rgba(37,64,50,0.048) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37,64,50,0.048) 1px, transparent 1px),
+    linear-gradient(160deg, #fffdf8 0%, #f7efe0 60%, #f0e5d1 100%);
+  background-size: 100% 100%, 34px 34px, 34px 34px, 100% 100%;
   border: 0; border-radius: 0; box-shadow: none;
   overflow: hidden;
-  padding: 74px clamp(28px, 6vw, 88px) 34px;
+  padding: 74px clamp(28px, 6vw, 88px) 32px;
   opacity: var(--sf-op, 0);
   visibility: hidden;
-  transform: translate3d(0, var(--sf-y, -48px), 0) scale(var(--sf-scale, 0.88));
+  clip-path: inset(var(--sf-ct, 22%) var(--sf-cr, 10%) var(--sf-cb, 62%) var(--sf-cl, 10%) round var(--sf-rad, 12px));
+  transform: scale(var(--sf-scale, 1));
   transform-origin: center center;
   pointer-events: auto;
-  will-change: transform, opacity;
+  will-change: clip-path, transform, opacity;
 }
 .story-frame::before {
   content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px;
   background: linear-gradient(180deg, var(--copper) 0%, var(--primary) 100%);
 }
+.sf-reg {
+  position: absolute; pointer-events: none;
+  font-family: var(--mc); font-size: 16px; color: var(--copper); opacity: 0.28; line-height: 1;
+}
+.sf-reg.r1 { left: 26px; top: 76px; }
+.sf-reg.r2 { right: 26px; top: 76px; }
+.sf-reg.r3 { left: 26px; bottom: 26px; }
+.sf-reg.r4 { right: 26px; bottom: 26px; }
+.sf-wm {
+  position: absolute; left: -12px; bottom: -26px; z-index: 0; pointer-events: none; user-select: none;
+  font-family: var(--mc); font-size: clamp(9rem, 22vw, 17rem); line-height: 0.85;
+  color: var(--primary); opacity: 0.048; letter-spacing: -0.04em;
+}
+.sf-copy {
+  position: relative; z-index: 2;
+  border-left: 4px solid var(--copper);
+  padding-left: clamp(20px, 2.4vw, 32px);
+}
+.sf-facts {
+  margin: 0 0 22px; padding-left: 18px;
+  font-size: 13.8px; line-height: 1.56; color: var(--ink-soft);
+}
+.sf-facts li { margin-bottom: 5px; }
+.sf-facts li::marker { color: var(--copper); }
 .story-frame.is-ghost { pointer-events: none; }
 .sf-float-meta {
   flex: none;
@@ -795,44 +821,61 @@ code {
 }
 .sf-era.copper { color: var(--copper); background: var(--card-acc); border-color: rgba(155,75,34,0.34); }
 .sf-era-px { width: 18px; height: 18px; object-fit: contain; image-rendering: pixelated; }
-.sf-copy {
-  border-left: 4px solid var(--copper);
-  padding-left: clamp(20px, 2.4vw, 32px);
-}
 .sf-copy h3 {
-  margin: 0 0 18px;
-  font-family: var(--mc); font-size: clamp(1.8rem, 3.6vw, 2.85rem);
-  line-height: 1.12; color: var(--ink);
+  margin: 0 0 16px;
+  font-family: var(--mc); font-size: clamp(1.85rem, 3.6vw, 2.9rem);
+  line-height: 1.1; color: var(--ink);
 }
 .sf-copy p {
-  margin: 0 0 24px; font-size: clamp(1.02rem, 1.45vw, 1.2rem);
-  line-height: 1.68; color: var(--ink-soft); max-width: 50ch;
+  margin: 0 0 16px; font-size: clamp(1rem, 1.38vw, 1.16rem);
+  line-height: 1.66; color: var(--ink-soft); max-width: 50ch;
 }
+.sf-copy code { white-space: nowrap; }
 .sf-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .sf-tags span {
   font-family: var(--mc); font-size: 10px; letter-spacing: 0.04em;
   padding: 5px 10px; border-radius: 3px;
-  background: rgba(255,253,248,0.85); border: 1px solid var(--line); color: var(--ink-soft);
+  background: rgba(255,253,248,0.92); border: 1px solid var(--line); color: var(--ink-soft);
 }
 .sf-tags.copper span { background: var(--card-acc); border-color: rgba(155,75,34,0.36); color: var(--copper); }
 
-/* Seamless matching paper illustration field — NO jarring dark green panel box */
+/* Richer seamless archival illustration stage — soft halo + elevated ivory stamp tile */
 .sf-visual {
-  position: relative; width: 100%; height: min(460px, 60svh);
+  position: relative; z-index: 2; width: 100%; height: min(470px, 62svh);
   border-radius: 0; overflow: visible;
   background: transparent; border: 0; box-shadow: none;
   display: grid; place-items: center;
 }
+.sf-halo {
+  position: absolute; width: 280px; height: 280px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(155,75,34,0.16) 0%, rgba(37,64,50,0.06) 46%, transparent 72%);
+  pointer-events: none;
+}
+.sf-halo.copper {
+  width: 310px; height: 310px;
+  background: radial-gradient(circle, rgba(155,75,34,0.22) 0%, rgba(224,154,104,0.1) 48%, transparent 74%);
+}
 .sf-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sf-hero-px {
+.sf-hero-tile {
   position: relative; z-index: 2;
-  width: 132px; height: 132px; object-fit: contain;
-  image-rendering: pixelated; image-rendering: crisp-edges;
-  filter: drop-shadow(0 16px 24px rgba(34,28,21,0.22));
-  transition: transform 0.86s cubic-bezier(0.16, 1.12, 0.32, 1);
+  width: 176px; height: 176px; border-radius: 24px;
+  background: linear-gradient(155deg, #fffefb 0%, #f1e6d2 100%);
+  border: 1.5px solid var(--line);
+  border-bottom: 5px solid var(--copper);
+  box-shadow: 0 26px 52px rgba(27,45,36,0.14), 0 6px 14px rgba(27,45,36,0.08), inset 0 1px 0 #fff;
+  display: grid; place-items: center;
+  transition: transform 0.88s cubic-bezier(0.16, 1.12, 0.32, 1);
   will-change: transform;
 }
-.sf-hero-px.lg { width: 152px; height: 152px; }
+.sf-hero-tile.lg { width: 196px; height: 196px; }
+.sf-slide.is-active .sf-hero-tile { transform: scale(1) translate3d(0, var(--sf-float, 0px), 0); }
+.sf-slide:not(.is-active) .sf-hero-tile { transform: scale(0.72) translate3d(0, 26px, 0); }
+.sf-hero-px {
+  width: 112px; height: 112px; object-fit: contain;
+  image-rendering: pixelated; image-rendering: crisp-edges;
+  filter: drop-shadow(0 12px 18px rgba(34,28,21,0.18));
+}
+.sf-hero-px.lg { width: 132px; height: 132px; }
 .sf-slide.is-active .sf-hero-px { transform: scale(1) translate3d(0, var(--sf-float, 0px), 0); }
 .sf-slide:not(.is-active) .sf-hero-px { transform: scale(0.72) translate3d(0, 22px, 0); }
 .sf-orb {
@@ -895,11 +938,22 @@ code {
 .sf-tab.is-active span { opacity: 1; }
 .sf-tab.is-active::after { transform: scaleX(1); }
 
-/* Mobile & reduced-motion graceful vertical stack (shows clean 5-row timeline) */
-@media (max-width: 820px), (max-height: 600px), (prefers-reduced-motion: reduce) {
+.sf-dots {
+  display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 10px;
+}
+.sf-dot {
+  width: 8px; height: 8px; padding: 0; border-radius: 99px; border: 0;
+  background: rgba(27,45,36,0.2); cursor: pointer;
+  transition: width 0.34s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+.sf-dot:hover { background: rgba(155,75,34,0.55); }
+.sf-dot.is-active { width: 26px; background: var(--copper); }
+
+/* Mobile & reduced-motion graceful vertical stack (kept low so laptops/side-panes still get zoom!) */
+@media (max-width: 680px), (max-height: 440px), (prefers-reduced-motion: reduce) {
   .story-runway { height: auto; padding: 48px 16px; }
   .story-sticky { position: static; height: auto; padding: 0; overflow: visible; display: block; }
-  .sf-overview { position: static; width: 100%; opacity: 1 !important; transform: none !important; filter: none !important; }
+  .sf-overview { position: static; width: 100%; opacity: 1 !important; transform: none !important; filter: none !important; visibility: visible !important; }
   .sf-ov-row { grid-template-columns: 1fr; gap: 6px; padding: 13px 15px; }
   .sf-ov-row .sf-ov-dot { background: var(--copper); border-color: var(--copper); }
   .story-stage-wrap { display: none; }
