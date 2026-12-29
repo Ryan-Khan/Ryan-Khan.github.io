@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -498,7 +498,8 @@
           <span class="sec-tag">Curiosity &rarr; Systems</span>
         </div>
 
-        <div class="timeline">
+        <div class="timeline" id="journeyTimeline">
+          <div class="tl-rail" aria-hidden="true"><div class="tl-rail-fill" id="tlRailFill"></div></div>
           <div class="tl-item reveal" style="--sd:0">
             <div class="tl-stage tl-ico"><img src="assets/icons/paper/con_gw.png" alt="" class="tl-px" aria-hidden="true" />GRADES 2&ndash;4</div>
             <div class="tl-body"><strong>Robotics Classes &amp; Mechanical Kits</strong> &mdash; Built cars and hydraulic mechanisms from perforated metal kits; first fascination with linkages, actuation, and moving systems.</div>
@@ -655,6 +656,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=17" defer></script>
+  <script src="script.js?v=18" defer></script>
 </body>
 </html>

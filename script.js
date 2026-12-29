@@ -348,30 +348,158 @@
     runKpiCount();
   }
 
-  // ---------- 7) Scroll Line + Back-to-top Ring + Circuit Parallax ----------
+  // ---------- 7) AHARVANA-Grade Adaptive Scroll Engine (Pure GPU transform/opacity) ----------
   const scrollLine = document.getElementById("scrollLine");
   const scrollRing = document.getElementById("scrollRing");
   const toTopBtn = document.getElementById("toTopBtn");
-  const heroCircuit = document.getElementById("heroCircuit");
+  const topbar = document.getElementById("topbar");
+  const heroEl = document.getElementById("hero");
+  const heroCopy = document.querySelector(".hero-copy-wide");
+  const heroStickers = Array.from(document.querySelectorAll(".hero-stickers .stk"));
+  const marginDoodles = Array.from(document.querySelectorAll(".sec-doodles .sd"));
+  const sbDoodles = Array.from(document.querySelectorAll(".sports-banner .sb-doodle"));
+  const sportsBanner = document.querySelector(".sports-banner");
+  const tlWrap = document.getElementById("journeyTimeline");
+  const tlRailFill = document.getElementById("tlRailFill");
+  const tlItems = tlWrap ? Array.from(tlWrap.querySelectorAll(".tl-item")) : [];
+  const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
+  const navSections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+  const marqueeTrack = document.querySelector(".marquee-track");
+  const marqueeBand = document.querySelector(".marquee-band");
+
+  // Lightweight AHARVANA-style device tier profiling (keeps iPhone XR & 2 GB Android silky!)
+  const mem = navigator.deviceMemory || 8;
+  const cores = navigator.hardwareConcurrency || 8;
+  const isLite = !finePtr || mem <= 4 || cores <= 4;
+  document.documentElement.dataset.tier = reduced ? "reduced" : (isLite ? "lite" : "full");
+
   const RING_CIRC = 119.38;
+  let lastY = window.scrollY;
+  let scrollVel = 0;
+  let marqueeX = 0;
+  let marqueePaused = false;
   let scrollQueued = false;
+
+  marqueeBand?.addEventListener("pointerenter", () => { marqueePaused = true; });
+  marqueeBand?.addEventListener("pointerleave", () => { marqueePaused = false; });
+
+  // Pre-assign deterministic parallax depth weights so zero DOM reads happen in scroll tick
+  const stkSpeed = heroStickers.map((_, i) => 0.12 + ((i * 37) % 10) * 0.032);
+  const stkRot = heroStickers.map((_, i) => ((i % 2 === 0 ? 1 : -1) * (4 + (i % 5) * 2)));
+  const ddSpeed = marginDoodles.map((_, i) => (i % 2 === 0 ? -1 : 1) * (18 + (i % 4) * 9));
+  const ddRot = marginDoodles.map((_, i) => (i % 2 === 0 ? 1 : -1) * (5 + (i % 3) * 3));
+
   const syncScroll = () => {
     scrollQueued = false;
     const y = window.scrollY;
+    const dy = y - lastY;
+    lastY = y;
+    scrollVel = Math.max(-42, Math.min(42, scrollVel * 0.45 + dy * 0.72));
+
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     const p = Math.min(1, Math.max(0, y / max));
+    const vh = window.innerHeight;
+
+    // 1) Progress hairline + circular back-to-top ring + sticky topbar morph
     if (scrollLine) scrollLine.style.transform = `scaleX(${p.toFixed(4)})`;
     if (scrollRing) scrollRing.style.strokeDashoffset = (RING_CIRC * (1 - p)).toFixed(2);
     if (toTopBtn) toTopBtn.classList.toggle("show", y > 320);
-    if (heroCircuit && !reduced && y < 900) {
-      heroCircuit.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0)`;
+    if (topbar) topbar.classList.toggle("scrolled", y > 64);
+
+    // 2) Active Nav Spy (copper underline glides to current section)
+    if (navSections.length) {
+      let activeIdx = -1;
+      const probe = vh * 0.34;
+      for (let i = 0; i < navSections.length; i++) {
+        const top = navSections[i].getBoundingClientRect().top;
+        if (top <= probe) activeIdx = i;
+      }
+      navLinks.forEach((a, i) => a.classList.toggle("active", i === activeIdx));
+    }
+
+    if (reduced) return;
+
+    // 3) Hero multi-depth scroll parallax + smooth copy lift/fade
+    if (heroEl && y < vh * 1.15) {
+      const hp = Math.min(1, Math.max(0, y / (heroEl.offsetHeight || 600)));
+      if (heroCopy && !isLite) {
+        heroCopy.style.transform = `translate3d(0, ${(y * 0.14).toFixed(1)}px, 0)`;
+        heroCopy.style.opacity = String(Math.max(0.18, 1 - hp * 0.92).toFixed(3));
+      }
+      if (!isLite) {
+        for (let i = 0; i < heroStickers.length; i++) {
+          heroStickers[i].style.setProperty("--sy", `${(y * stkSpeed[i]).toFixed(1)}px`);
+          heroStickers[i].style.setProperty("--sr", `${(hp * stkRot[i]).toFixed(1)}deg`);
+        }
+      }
+    }
+
+    // 4) Interactive Copper Timeline Spine (03 // How It Started)
+    if (tlWrap && tlRailFill) {
+      const r = tlWrap.getBoundingClientRect();
+      const total = Math.max(1, r.height - 40);
+      const passed = Math.max(0, Math.min(total, vh * 0.62 - r.top));
+      const tp = passed / total;
+      tlRailFill.style.transform = `scaleY(${tp.toFixed(4)})`;
+      tlItems.forEach((item, i) => {
+        const threshold = (i + 0.15) / tlItems.length;
+        item.classList.toggle("lit", tp >= threshold);
+      });
+    }
+
+    // 5) Margin Doodle Scroll-Linked Drift (desktop only for locked 60 FPS on phones)
+    if (!isLite && window.innerWidth > 1220) {
+      for (let i = 0; i < marginDoodles.length; i++) {
+        const el = marginDoodles[i];
+        const sec = el.closest("section");
+        if (!sec) continue;
+        const sr = sec.getBoundingClientRect();
+        if (sr.bottom < -100 || sr.top > vh + 100) continue;
+        const sp = Math.max(-1, Math.min(1, (vh * 0.5 - (sr.top + sr.height * 0.5)) / (vh + sr.height)));
+        el.style.setProperty("--dy", `${(sp * ddSpeed[i]).toFixed(1)}px`);
+        el.style.setProperty("--dr", `${(sp * ddRot[i]).toFixed(1)}deg`);
+      }
+    }
+
+    // 6) Sports Banner corner doodle counter-drift
+    if (sportsBanner && sbDoodles.length && !isLite) {
+      const sr = sportsBanner.getBoundingClientRect();
+      if (sr.bottom > 0 && sr.top < vh) {
+        const sp = (vh * 0.5 - (sr.top + sr.height * 0.5)) / vh;
+        sbDoodles.forEach((d, i) => {
+          d.style.setProperty("--sby", `${(sp * (i % 2 === 0 ? -18 : 14)).toFixed(1)}px`);
+        });
+      }
     }
   };
+
   window.addEventListener("scroll", () => {
     if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(syncScroll); }
   }, { passive: true });
   syncScroll();
   toTopBtn?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
+
+  // 7) Kinetic Marquee with Smooth Scroll Velocity Boost (GPU translate3d loop)
+  if (marqueeTrack && !reduced) {
+    let prevT = performance.now();
+    const baseSpeed = isLite ? 38 : 48;
+    const marqueeLoop = now => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - prevT) * 0.001));
+      prevT = now;
+      scrollVel *= Math.pow(0.04, dt);
+      if (!marqueePaused) {
+        marqueeX -= (baseSpeed + scrollVel * 11) * dt;
+        const half = marqueeTrack.scrollWidth * 0.5;
+        if (half > 0) {
+          if (marqueeX <= -half) marqueeX += half;
+          if (marqueeX > 0) marqueeX -= half;
+        }
+        marqueeTrack.style.transform = `translate3d(${marqueeX.toFixed(1)}px, 0, 0)`;
+      }
+      requestAnimationFrame(marqueeLoop);
+    };
+    requestAnimationFrame(marqueeLoop);
+  }
 
   // ---------- 8) AHARVANA-style Custom Desktop Cursor ----------
   if (finePtr && !reduced) {
