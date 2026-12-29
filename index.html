@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -567,14 +567,10 @@
 
         <div class="story-stage-wrap">
           <div class="story-frame" id="storyFrame">
-            <!-- Story Stage Chrome Header -->
-            <div class="sf-head">
-              <div class="sf-head-left">
-                <span class="sec-num">03 //</span>
-                <h2 class="sf-title">How It Started</h2>
-              </div>
-              <div class="sf-counter"><span id="sfIdx">01</span> <em>/ 05</em></div>
-              <span class="sec-tag sf-hint" id="sfHint">Scroll to explore &darr;</span>
+            <!-- Minimal floating meta (NO panel header bar) -->
+            <div class="sf-float-meta">
+              <span class="sf-float-label"><span class="sec-num">03 //</span> How It Started</span>
+              <span class="sf-float-count"><span id="sfIdx">01</span> <em>/ 05</em></span>
             </div>
 
             <!-- 5 Cross-Dissolving Chapter Slides -->
@@ -697,15 +693,18 @@
               </article>
             </div>
 
-            <!-- Interactive Bottom Chapter Scrub Rail -->
-            <div class="sf-rail">
+            <!-- Minimal floating bottom hairline & chapter ticks (NO chunky panel/tabs bar) -->
+            <div class="sf-rail-min">
               <div class="sf-bar"><div class="sf-bar-fill" id="sfBarFill"></div></div>
-              <div class="sf-tabs" role="tablist" aria-label="Story chapters">
-                <button type="button" class="sf-tab is-active" data-goto-chapter="0" data-cursor="action"><span>01</span> Robotics</button>
-                <button type="button" class="sf-tab" data-goto-chapter="1" data-cursor="action"><span>02</span> Arduino</button>
-                <button type="button" class="sf-tab" data-goto-chapter="2" data-cursor="action"><span>03</span> iMac Win 11</button>
-                <button type="button" class="sf-tab" data-goto-chapter="3" data-cursor="action"><span>04</span> Repairs &amp; CFW</button>
-                <button type="button" class="sf-tab" data-goto-chapter="4" data-cursor="action"><span>05</span> Vibe Coding</button>
+              <div class="sf-rail-row">
+                <div class="sf-tabs-min" role="tablist" aria-label="Story chapters">
+                  <button type="button" class="sf-tab is-active" data-goto-chapter="0" data-cursor="action"><span>01</span> Grades 2–4</button>
+                  <button type="button" class="sf-tab" data-goto-chapter="1" data-cursor="action"><span>02</span> Grades 3–4</button>
+                  <button type="button" class="sf-tab" data-goto-chapter="2" data-cursor="action"><span>03</span> Grade 6</button>
+                  <button type="button" class="sf-tab" data-goto-chapter="3" data-cursor="action"><span>04</span> Middle–High</button>
+                  <button type="button" class="sf-tab" data-goto-chapter="4" data-cursor="action"><span>05</span> Now</button>
+                </div>
+                <span class="sec-tag sf-hint" id="sfHint">Scroll to explore &darr;</span>
               </div>
             </div>
           </div>
@@ -850,6 +849,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=22" defer></script>
+  <script src="script.js?v=23" defer></script>
 </body>
 </html>

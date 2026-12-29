@@ -683,9 +683,9 @@
       });
     }
 
-    // 2) Enlarging Story Stage blooms FROM Row 1 (Grades 2-4, top) → stays crisp scale(1) → tucks INTO Row 5 (NOW, bottom)
-    const scale = 0.64 + stageVis * 0.36;
-    const yOff = (-58 * (1 - zoomIn)) + (58 * zoomOut);
+    // 2) Full-bleed viewport story page zooms FROM Row 1 (Grades 2-4) → glides edge-to-edge → minimizes INTO Row 5 (NOW)
+    const scale = 0.84 + stageVis * 0.16;
+    const yOff = (-62 * (1 - zoomIn)) + (62 * zoomOut);
     storyFrame.style.setProperty("--sf-op", stageVis.toFixed(3));
     storyFrame.style.setProperty("--sf-scale", scale.toFixed(4));
     storyFrame.style.setProperty("--sf-y", `${yOff.toFixed(1)}px`);
