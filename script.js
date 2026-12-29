@@ -2,21 +2,231 @@
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePtr = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // 1) Theme Switcher (Forest / Dark Terminal / Warm Paper)
-  const root = document.documentElement;
-  const themeBtns = document.querySelectorAll("[data-set-theme]");
-  const applyTheme = name => {
-    root.dataset.theme = name;
-    themeBtns.forEach(b => b.classList.toggle("active", b.dataset.setTheme === name));
-    try { localStorage.setItem("rk_theme", name); } catch {}
+  // ---------- PROJECT DEEP-DIVE DATA ----------
+  const PROJECTS = {
+    brickway: {
+      title: "BRICKWAY",
+      badges: [["TOP FLAGSHIP", "copper"], ["VIBE CODED", "soft"], ["v0.227 | Gate 19", ""]],
+      tagline: "Hackathon-born 3D browser open-world driving & adventure game — vibe coded with AI tools across 10–12 hour sessions.",
+      stats: [
+        { k: "239", l: "Commits" },
+        { k: "227", l: "Version Tags" },
+        { k: "24", l: "Releases" },
+        { k: "15+", l: "Headless .cjs Tests" }
+      ],
+      desc: "BRICKWAY started at a hackathon and grew into my longest-running project — a playable, offline-capable 3D world with zero install needed. Honesty first: I am a vibe coder with very minimal programming knowledge. The code was generated with AI coding tools while I drove the concept, world direction, visual/gameplay feedback, bug hunting, and 10–12 hour iteration sessions.",
+      highlights: [
+        "<strong>Continuous Airport Journey (Gate 19):</strong> Travel seamlessly with Emette & Eliza as a passenger on flight BW019 to FUNLUND, with wider roads, traffic signals, four new vehicles, and a walk-in Pit Stop with 3D shop items.",
+        "<strong>Tigger 95 Flip-Phone &amp; World Systems:</strong> In-game clamshell phone with live clock, Messages with live pin sharing, Triple Crown arcade rivalry, and a 110.5-second voiced Midtown opening.",
+        "<strong>Iterative QA &amp; Testing:</strong> Tracked across GitHub Milestones & Issues (v0.227–v0.240), regression scripts (f1core.test.js, presentation.test.js, competitive-regression.js), and local v0.238–v0.239 builds verified by 15+ automated .cjs suites (airTest, airportTest, circuitTest, coastTest, metroTest, pitTest, regionsTest).",
+        "<strong>Handheld Port Experiment (Local):</strong> AI-assisted C++17 + SDL3 + OpenGL R36S port built with CMake (atlas, world, game, audio, gl_renderer)."
+      ],
+      stack: ["HTML5", "JavaScript", "Three.js", "WebGL 2", "C++17 / SDL3 Port", "OpenGL", "CMake", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "Play Game Live ↗", href: "https://brickway.embarko.app/", kind: "copper", cur: "play" },
+        { label: "GitHub Repo ↗", href: "https://github.com/Ryan-Khan/BRICKWAY", kind: "ghost", cur: "open" },
+        { label: "Releases (v0.227) ↗", href: "https://github.com/Ryan-Khan/BRICKWAY/releases/latest", kind: "outline", cur: "open" }
+      ],
+      note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Play directly in your browser at brickway.embarko.app, or download the offline HTML release from GitHub. Originally made for a hackathon (event name/certificate not recorded)."
+    },
+    "kela-os": {
+      title: "Kela-OS",
+      badges: [["EMBEDDED HARDWARE", "copper"], ["VIBE CODED", "soft"], ["Nokia 2660 Flip (TA-1480)", ""]],
+      tagline: "AI-assisted, vibe-coded dual-display keypad operating interface for Unisoc T107 (UMS9117) / SC2720 PMIC.",
+      stats: [
+        { k: "720.6 KB", l: "C Source" },
+        { k: "240×320", l: "Inner GC9307" },
+        { k: "128×160", l: "Cover GC9104" },
+        { k: "661 ops", l: "VFPv4 Survived" }
+      ],
+      desc: "Kela-OS is an AI-assisted, vibe-coded experiment that runs purely from RAM on a commercial Nokia 2660 Flip feature phone while leaving the factory S30+ firmware completely untouched. To be fully transparent: I have very minimal programming knowledge and did not hand-write the low-level C/ARMv7 code from scratch — I directed AI coding tools, specified the UI/features, referenced real hardware behavior, and iterated through testing.",
+      highlights: [
+        "<strong>Zero-Flash Dual SPI Display Switching:</strong> Drives both GC9307 (inner) and GC9104 (outer) panels with SLPOUT wait, current-before-enable backlight, SPI drain, and hardcoded GPIO 45 lid polarity.",
+        "<strong>PD_CA7_TOP Deep Sleep Design:</strong> Saves & restores VFPv4 registers (FPEXC / FPSCR / d8–d15) so MP3 decoding in minimp3 survives sleep/wake cleanly, plus dual SC2720 RTC (1 s) + EIC1 Power-button wake & ARMv7 WFI idle (GIC IRQ 60).",
+        "<strong>Class-D Speaker PA Brownout Protection:</strong> Drives GPIO 114 speaker PA with ~600 Hz high-pass filter, stereo-linked AGC loudness maximizer, and soft-knee ceiling to prevent battery brownouts — plus full-scale AUX & Bluetooth A2DP source.",
+        "<strong>Apps, Media &amp; Soft Restart:</strong> Win95 × macOS UI across Phone, Messages, Clock, Calculator, Settings, Games95 (Snake, Tic Tac Toe, 2048), MicroSD FAT16/32 (CMD25), hysteresis battery meter, and a 5-second soft restart preserving RAM state."
+      ],
+      stack: ["Embedded C", "C++", "Python Preview", "ARMv7", "SC2720 PMIC", "SPI / GPIO", "VFPv4", "FAT16/32", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "Explore GitHub & Galleries ↗", href: "https://github.com/Ryan-Khan/Kela-OS", kind: "copper", cur: "open" },
+        { label: "Hardware Modules (src/ta1480) ↗", href: "https://github.com/Ryan-Khan/Kela-OS/tree/main/src/ta1480", kind: "ghost", cur: "open" }
+      ],
+      note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Private USB loaders, firmware/calibration dumps, private audio files, and device backups are intentionally excluded."
+    },
+    "reel-lens": {
+      title: "reel-lens",
+      badges: [["v6.0.0", "copper"], ["VIBE CODED", "soft"], ["6-ENGINE POLYGLOT", ""]],
+      tagline: "AI-assisted, vibe-coded local video analysis studio assigning different languages to different workloads.",
+      stats: [
+        { k: "6", l: "Active Engines" },
+        { k: "12 Threads", l: "Rust Release DSP" },
+        { k: "20 KB", l: "C11 -O3 .so" },
+        { k: "10 Agents", l: "Parallel Fan-Out" }
+      ],
+      desc: "Supports public YouTube videos, YouTube Shorts, public Instagram Reels, and local MP4 files with zero paid API keys. Created via vibe coding (very minimal programming knowledge): I asked AI tools to build a faster, deeper video analyzer using whichever language best fits each task, then tested and iterated on the outputs.",
+      highlights: [
+        "<strong>Rust 1.101 Multi-Core DSP (--release, LTO):</strong> Parallel full-video RGB motion curve, Rec.709 luma/fade dips, edge sharpness, HSV saturation, dHash dedup, χ² color-histogram scene cuts, ZCR, 1 s RMS consistency &amp; 3-band (bass/mid/high) audio crossover.",
+        "<strong>Go 1.27 Concurrent I/O &amp; Frame Pool:</strong> Connection-pooled HTTP/2 parallel storyboard sprite downloads + bounded goroutine ffmpeg keyframe extraction.",
+        "<strong>C11 (-O3) Hot Path + FFmpeg 8:</strong> Zero-spawn in-process ctypes dHash64 + hardware popcount deduplication, container probing, ebur128 LUFS, and silencedetect.",
+        "<strong>Python 3 + Node.js 22 Dashboard:</strong> 24-hour versioned cache, measured 0–100 Hook Score, FFT spectral-flux BPM &amp; Cut-on-Beat sync ratio, automatic fallbacks if native binaries aren't compiled, and a zero-CDN offline dashboard.html."
+      ],
+      stack: ["Rust 1.101", "Go 1.27", "C11", "FFmpeg 8", "Python 3", "NumPy", "Node.js 22", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "GitHub Repo ↗", href: "https://github.com/Ryan-Khan/reel-lens", kind: "copper", cur: "open" },
+        { label: "Release v6.0.0 ↗", href: "https://github.com/Ryan-Khan/reel-lens/releases/latest", kind: "ghost", cur: "open" }
+      ],
+      note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Includes automatic Python/NumPy/Pillow fallbacks on machines without Rust/Go/GCC installed. Login/rate-limit gated platforms are never bypassed."
+    },
+    aharvana: {
+      title: "aharvana-website",
+      badges: [["FIRST CLIENT PROJECT", "copper"], ["VIBE CODED", "soft"], ["v1.33.0", ""]],
+      tagline: "Vibe-coded bilingual English/Tamil storefront redesign for an FSSAI-licensed South Indian whole-foods brand.",
+      stats: [
+        { k: "40", l: "Releases" },
+        { k: "62", l: "Commits" },
+        { k: "−53.3%", l: "index.html Saved" },
+        { k: "14/14", l: "Device Audit Pass" }
+      ],
+      desc: "My first real client engagement — transforming a static brochure into a smooth, bilingual storefront with WhatsApp Enquiry Bag ordering and a 3D cooking animation. Built via vibe coding with AI tools (very minimal programming knowledge): I directed the look, feel, animations, and Tamil/English polish, tested on real phones (including an iPhone XR), caught lag in the map, and kept iterating until it ran smoothly.",
+      highlights: [
+        "<strong>4-Tier Adaptive Device Engine:</strong> Profiles micro (2 GB Android Go), lite (iPhone XR), balanced, and ultra (desktop) using GPU strings, RAM, cores, and Save-Data/2G signals — backed by a live FPS thermal downshift governor &amp; Python 14-device auditor.",
+        "<strong>Pure-GPU Baked WebP Map Atlas (v1.33.0):</strong> Replaced a 73 KB, 4,999-vertex live SVG map (40 non-scaling-stroke paths + 5 hidden infinite SMIL loops) with 3 flat GPU-composited WebP layers &amp; crisp HTML pins — cutting index.html by 71.1 KB.",
+        "<strong>Load-Speed Overhaul:</strong> Deferred Three.js (−654 KB initial JS), WebP emblem swap (−225 KB), content-visibility: auto, and 0 ms repeat-visit preloader reveal.",
+        "<strong>Bilingual EN ↔ தமிழ் + Web Audio:</strong> Complete Tamil localization (Anek/Noto Serif/Noto Sans Tamil), custom desktop cursor, organic touch ripples, and installable PWA."
+      ],
+      stack: ["Vanilla JS", "HTML5", "CSS3", "Three.js", "PWA / SW", "Python Audit", "Web Audio", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "Open Live Site ↗", href: "https://ryan-khan.github.io/aharvana-website/", kind: "copper", cur: "open" },
+        { label: "GitHub Repo ↗", href: "https://github.com/Ryan-Khan/aharvana-website", kind: "ghost", cur: "open" },
+        { label: "Map Demo ↗", href: "https://ryan-khan.github.io/aharvana-website/map-demo.html", kind: "outline", cur: "open" },
+        { label: "Release v1.33.0 ↗", href: "https://github.com/Ryan-Khan/aharvana-website/releases/latest", kind: "outline", cur: "open" }
+      ],
+      note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Real FSSAI-licensed brand (Lic. No. 22425374000354), Villupuram, Tamil Nadu."
+    },
+    r36s: {
+      title: "R36S (ry@nOS 4.1)",
+      badges: [["EMBEDDED LINUX", "copper"], ["VIBE CODED", "soft"], ["C++17 / SDL3", ""]],
+      tagline: "AI-assisted, vibe-coded 640×480 handheld game launcher, theme gallery & control center.",
+      stats: [
+        { k: "246.6 KB", l: "C++17 Source" },
+        { k: "640×480", l: "Target Display" },
+        { k: "45 / 45", l: "Host Checks Pass" },
+        { k: "armhf", l: "Cross-Compiled" }
+      ],
+      desc: "A clean handheld launcher bringing together a multi-theme gallery, game library catalog, and control center designed for the R36S retro handheld's 640×480 screen. Built via vibe coding with AI tools (very minimal programming knowledge) — directing design, themes, and workflow.",
+      highlights: [
+        "<strong>Cross-Compilation Setup:</strong> AI-configured CMake toolchain (cmake/armhf-linux.cmake) targeting ARM hard-float (armhf) Linux via Clang + LLD against an isolated sysroot.",
+        "<strong>Automated Host Verification:</strong> Standalone unit test suite (tests/test_ryanos.cpp) passes all 45 catalog &amp; geometry checks cleanly.",
+        "<strong>Modular Layout:</strong> C++17 codebase separating catalog parsing, layout geometry, rendering, and SDL3 / SDL3_ttf / zlib integration."
+      ],
+      stack: ["C++17", "SDL3", "SDL3_ttf", "zlib", "CMake", "Clang", "LLD", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "GitHub Repo & Renders ↗", href: "https://github.com/Ryan-Khan/R36S", kind: "copper", cur: "open" }
+      ],
+      note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). ARMhf cross-compiled build and all 45 host checks pass. Target hardware testing on physical R36S is explicitly pending."
+    },
+    jeedex: {
+      title: "JEEdex",
+      badges: [["EDTECH PWA", "copper"], ["VIBE CODED", "soft"], ["v8.8", ""]],
+      tagline: "Vibe-coded mobile-first React study planner, focus timer & pixel-art companion built for friends.",
+      stats: [
+        { k: "38", l: "Releases" },
+        { k: "183", l: "Indexed Papers" },
+        { k: "196", l: "Topics Studied" },
+        { k: "PWA", l: "Offline Ready" }
+      ],
+      desc: "A practical study companion built for students preparing for JEE Main — used directly by friends. Created via vibe coding with AI tools (very minimal programming knowledge): I shaped the study workflow, UI feel, and features based on what friends actually needed.",
+      highlights: [
+        "<strong>Dedicated Web Worker Timers:</strong> Runs both Countdown and Endless modes off the main UI thread (countdown-worker.js) with pause check-ins, topic reviews, and reminders.",
+        "<strong>Offline-First PWA:</strong> Split static architecture with service worker shell, offline.html fallback, and home-screen install support via Vercel.",
+        "<strong>Documented Research Coverage:</strong> Includes a transparent 2002–2026 AIEEE/JEE Main marks research report referencing 183 indexed Paper 1 entries and a 196-topic / 108-shift study — explicitly disclaiming scope and optional-question limitations."
+      ],
+      stack: ["React", "JavaScript", "CSS3", "Web Workers", "Service Worker", "Vercel", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "Launch Study App ↗", href: "https://jeedex.vercel.app", kind: "copper", cur: "open" },
+        { label: "GitHub Repo ↗", href: "https://github.com/Ryan-Khan/JEEdex", kind: "ghost", cur: "open" },
+        { label: "Releases (v8.8) ↗", href: "https://github.com/Ryan-Khan/JEEdex/releases", kind: "outline", cur: "open" }
+      ],
+      note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Marks research report explicitly notes that it does not certify recovery of every official sitting or direct question tagging inside the app."
+    }
   };
-  applyTheme(root.dataset.theme || "forest");
-  themeBtns.forEach(b => b.addEventListener("click", () => {
-    applyTheme(b.dataset.setTheme);
-    showToast("THEME: " + b.dataset.setTheme.toUpperCase());
-  }));
 
-  // 2) Toast helper
+  // ---------- MODAL LOGIC ----------
+  const backdrop = document.getElementById("projModalBackdrop");
+  const pmTitle = document.getElementById("pmTitle");
+  const pmBadges = document.getElementById("pmBadges");
+  const pmTagline = document.getElementById("pmTagline");
+  const pmActions = document.getElementById("pmActions");
+  const pmStats = document.getElementById("pmStats");
+  const pmDesc = document.getElementById("pmDesc");
+  const pmHighlights = document.getElementById("pmHighlights");
+  const pmStack = document.getElementById("pmStack");
+  const pmNote = document.getElementById("pmNote");
+  const pmCloseBtn = document.getElementById("pmCloseBtn");
+  let lastTrigger = null;
+
+  const openProject = (id, triggerEl) => {
+    const p = PROJECTS[id];
+    if (!p || !backdrop) return;
+    lastTrigger = triggerEl || null;
+    pmTitle.textContent = p.title;
+    pmBadges.innerHTML = p.badges.map(([txt, cls]) => `<span class="badge ${cls}">${txt}</span>`).join("");
+    pmTagline.textContent = p.tagline;
+    pmActions.innerHTML = p.links.map(l =>
+      `<a href="${l.href}" target="_blank" rel="noopener" class="btn btn-${l.kind}" data-cursor="${l.cur || "open"}">${l.label}</a>`
+    ).join("");
+    pmStats.innerHTML = p.stats.map(s => `<div class="pm-stat"><strong>${s.k}</strong><span>${s.l}</span></div>`).join("");
+    pmDesc.textContent = p.desc;
+    pmHighlights.innerHTML = p.highlights.map(h => `<li>${h}</li>`).join("");
+    pmStack.innerHTML = p.stack.map(s => `<span>${s}</span>`).join("");
+    pmNote.textContent = p.note || "";
+    pmNote.style.display = p.note ? "block" : "none";
+
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    document.getElementById("projModal").scrollTop = 0;
+    pmCloseBtn?.focus({ preventScroll: true });
+  };
+
+  const closeProject = () => {
+    if (!backdrop || !backdrop.classList.contains("open")) return;
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    lastTrigger?.focus?.({ preventScroll: true });
+  };
+
+  document.querySelectorAll(".card[data-project]").forEach(card => {
+    const footLinks = card.querySelector(".links");
+    if (footLinks) {
+      const hint = document.createElement("span");
+      hint.className = "card-more";
+      hint.textContent = "Details ↗";
+      footLinks.prepend(hint);
+    }
+    card.addEventListener("click", e => {
+      if (e.target.closest("a, button")) return;
+      openProject(card.dataset.project, card);
+    });
+    card.addEventListener("keydown", e => {
+      if (e.target.closest("a, button")) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openProject(card.dataset.project, card);
+      }
+    });
+  });
+
+  pmCloseBtn?.addEventListener("click", closeProject);
+  backdrop?.addEventListener("click", e => { if (e.target === backdrop) closeProject(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeProject(); });
+
+  // Open deep-dive modal directly if visited with #brickway, #kela-os, etc.
+  const initHash = location.hash.replace(/^#/, "").toLowerCase();
+  if (PROJECTS[initHash]) setTimeout(() => openProject(initHash, null), 220);
+
+  // ---------- 1) Toast ----------
   const toast = document.getElementById("toast");
   let toastTimer = null;
   const showToast = msg => {
@@ -27,14 +237,14 @@
     toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
   };
 
-  // 3) Copy email
+  // ---------- 3) Copy Email ----------
   document.getElementById("copyEmailBtn")?.addEventListener("click", async () => {
     const email = "ryanromiet@gmail.com";
     try { await navigator.clipboard.writeText(email); showToast("COPIED: " + email); }
     catch { showToast(email); }
   });
 
-  // 4) Project filter tabs
+  // ---------- 4) Filter Tabs ----------
   const pills = document.querySelectorAll(".pill[data-filter]");
   const cards = document.querySelectorAll(".card[data-cat]");
   pills.forEach(btn => {
@@ -45,7 +255,7 @@
     });
   });
 
-  // 5) Smooth staggered scroll reveals
+  // ---------- 5) Staggered Scroll Reveals ----------
   const reveals = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window && !reduced) {
     const obs = new IntersectionObserver(entries => {
@@ -61,7 +271,7 @@
     reveals.forEach(el => el.classList.add("in-view"));
   }
 
-  // 6) KPI Count-Up Animation
+  // ---------- 6) KPI Count-Up ----------
   const kpiNums = document.querySelectorAll(".kpi-num[data-count]");
   if (!reduced && "IntersectionObserver" in window) {
     const cObs = new IntersectionObserver(entries => {
@@ -73,8 +283,7 @@
         const start = performance.now();
         const step = now => {
           const p = Math.min(1, (now - start) / dur);
-          const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = String(Math.round(target * eased));
+          el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -84,7 +293,7 @@
     kpiNums.forEach(n => cObs.observe(n));
   }
 
-  // 7) Scroll progress hairline + Back-to-top ring + Hero circuit parallax
+  // ---------- 7) Scroll Line + Back-to-top Ring + Circuit Parallax ----------
   const scrollLine = document.getElementById("scrollLine");
   const scrollRing = document.getElementById("scrollRing");
   const toTopBtn = document.getElementById("toTopBtn");
@@ -109,7 +318,7 @@
   syncScroll();
   toTopBtn?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" }));
 
-  // 8) AHARVANA-style Custom Desktop Cursor (pure GPU translate3d + dt-independent spring!)
+  // ---------- 8) AHARVANA-style Custom Desktop Cursor ----------
   if (finePtr && !reduced) {
     const dot = document.querySelector(".cursor-dot");
     const fol = document.querySelector(".cursor-follower");
@@ -147,7 +356,6 @@
     window.addEventListener("pointerup", () => fol.classList.remove("pressed"), { passive: true });
     document.addEventListener("mouseleave", () => { dot.style.opacity = "0"; fol.style.opacity = "0"; });
 
-    // Subtle hero spotlight glow + magnetic 3D tilt on project cards
     const hero = document.getElementById("hero");
     hero?.addEventListener("pointermove", e => {
       const r = hero.getBoundingClientRect();
@@ -170,7 +378,7 @@
     });
   }
 
-  // 9) Organic Touch Pointer + Expanding Ripple (Phones & Tablets)
+  // ---------- 9) Organic Touch Pointer + Ripple ----------
   if (!finePtr && !reduced) {
     const tp = document.createElement("div");
     tp.className = "touch-pointer";

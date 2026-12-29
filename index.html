@@ -1,21 +1,16 @@
 <!doctype html>
-<html lang="en" data-theme="forest">
+<html lang="en" data-theme="paper">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ryanudeen Khan — Builder, Embedded Systems &amp; Engineering Portfolio</title>
-  <meta name="description" content="Personal engineering portfolio of Ryanudeen Khan (@Ryan-Khan): BRICKWAY, Kela-OS for Nokia 2660 Flip, Reel Lens 6-engine polyglot DSP studio, AHARVANA, R36S launcher, and JEEdex." />
-  <meta name="theme-color" content="#173a2b" />
-  <script>
-    try {
-      const t = localStorage.getItem("rk_theme");
-      if (t === "terminal" || t === "paper" || t === "forest") document.documentElement.dataset.theme = t;
-    } catch {}
-  </script>
+  <title>Ryanudeen Khan — Vibe Coder, Hardware Tinkering &amp; Portfolio</title>
+  <meta name="description" content="Personal portfolio of Ryanudeen Khan (@Ryan-Khan): a vibe coder with very minimal programming knowledge building games, embedded experiments, DSP tools, and web apps with AI coding tools — BRICKWAY, Kela-OS, Reel Lens, AHARVANA, R36S, and JEEdex." />
+  <meta name="theme-color" content="#1b2d24" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2d24'/%3E%3Cpath d='M13 20L32 9L51 20V44L32 55L13 44Z' fill='none' stroke='%23d48b5c' stroke-width='2.8'/%3E%3Cpath d='M21 43V21H31.5C36.4 21 38.5 23.8 38.5 27.2C38.5 30.4 36.2 32.8 32.2 33.2L39.8 43M21 32.8H31.5' fill='none' stroke='%23fbf8f1' stroke-width='3.8' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Ccircle cx='44.5' cy='21' r='3.5' fill='%23d48b5c'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <!-- Custom AHARVANA-style Desktop Cursor -->
@@ -28,9 +23,16 @@
   <!-- Sticky Topbar -->
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
-      <a href="#top" class="brand" data-cursor="action">
-        <span class="brand-sq" aria-hidden="true"></span>
-        <span>RYAN.KHAN</span>
+      <a href="#top" class="brand" data-cursor="action" aria-label="Ryan.Khan home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <path d="M18 2.5L31.5 10.2V25.8L18 33.5L4.5 25.8V10.2L18 2.5Z" stroke="#d48b5c" stroke-width="1.65"/>
+            <path d="M10.5 24.5V11.5H17C19.6 11.5 21 12.9 21 15.1C21 17.2 19.6 18.5 17.2 18.8L21.5 24.5M10.5 18.6H17" stroke="#fbf8f1" stroke-width="2.1" stroke-linecap="square" stroke-linejoin="miter"/>
+            <path d="M25.2 14V24.5M25.2 19.6L28.4 16.4" stroke="#d48b5c" stroke-width="1.8" stroke-linecap="square"/>
+            <circle class="bm-dot" cx="25.2" cy="10.6" r="1.8" fill="#d48b5c"/>
+          </svg>
+        </span>
+        <span class="brand-word">RYAN<em class="brand-dot">&middot;</em>KHAN</span>
       </a>
       <nav class="nav" aria-label="Primary">
         <a href="#work" data-cursor="action">Work</a>
@@ -40,11 +42,7 @@
         <a href="#beyond" data-cursor="action">Beyond</a>
       </nav>
       <div class="topbar-right">
-        <div class="theme-switch" role="group" aria-label="Color theme">
-          <button type="button" data-set-theme="forest" data-cursor="action" title="Forest theme">Forest</button>
-          <button type="button" data-set-theme="terminal" data-cursor="action" title="Dark Terminal theme">Dark</button>
-          <button type="button" data-set-theme="paper" data-cursor="action" title="Warm Paper theme">Paper</button>
-        </div>
+        <a href="https://brickway.embarko.app/" class="nav-play" target="_blank" rel="noopener" data-cursor="play">Play BRICKWAY &#9654;</a>
         <a href="https://github.com/Ryan-Khan" class="nav-cta" target="_blank" rel="noopener" data-cursor="open">GitHub &nearr;</a>
       </div>
     </div>
@@ -55,23 +53,90 @@
     <section class="hero" id="hero">
       <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-grid" aria-hidden="true"></div>
-      <svg class="hero-circuit" id="heroCircuit" viewBox="0 0 420 280" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
-        <path d="M20 48 H135 L168 80 H292 L322 48 H410"/>
-        <path d="M40 124 H182 L216 158 H340"/>
-        <path d="M0 206 H112 L144 174 H256 L296 214 H420"/>
-        <path d="M236 10 V80 M340 158 V254 M96 48 V10"/>
-        <circle class="pulse-node" cx="135" cy="48" r="4.5" fill="#e08d58" stroke="none"/>
-        <circle cx="292" cy="48" r="4.5" fill="currentColor" stroke="none"/>
-        <circle cx="182" cy="124" r="4.5" fill="currentColor" stroke="none"/>
-        <circle class="pulse-node delay" cx="340" cy="158" r="5" fill="#e08d58" stroke="none"/>
-        <rect x="210" y="150" width="38" height="22" rx="2"/>
-        <rect x="98" y="194" width="24" height="24" rx="2"/>
+      <svg class="hero-circuit" id="heroCircuit" viewBox="0 0 640 380" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="busFade" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ede5d4" stop-opacity="0"/>
+            <stop offset="40%" stop-color="#ede5d4" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#ede5d4" stop-opacity="0.55"/>
+          </linearGradient>
+          <linearGradient id="copTrace" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#d48b5c" stop-opacity="0.15"/>
+            <stop offset="60%" stop-color="#e09a68" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#d48b5c" stop-opacity="0.28"/>
+          </linearGradient>
+        </defs>
+        <!-- Crisp precision coordinate ticks -->
+        <g stroke="#ede5d4" stroke-opacity="0.18" stroke-width="1">
+          <path d="M520 26 v10 M515 31 h10"/>
+          <path d="M280 330 v10 M275 335 h10"/>
+          <path d="M604 330 v10 M599 335 h10"/>
+        </g>
+        <!-- Central precision IC package (ARMv7 / PMIC schematic nod!) -->
+        <g transform="translate(388 122)">
+          <rect x="0" y="0" width="128" height="128" rx="10" stroke="#e2dfd5" stroke-opacity="0.38" stroke-width="1.5" fill="rgba(255,255,255,0.02)"/>
+          <rect x="16" y="16" width="96" height="96" rx="5" stroke="#d48b5c" stroke-opacity="0.5" stroke-width="1.2"/>
+          <rect x="34" y="34" width="60" height="60" rx="3" stroke="#e2dfd5" stroke-opacity="0.28" stroke-width="1" fill="rgba(212,139,92,0.06)"/>
+          <!-- Pin array all 4 sides -->
+          <g stroke="#e2dfd5" stroke-opacity="0.4" stroke-width="1.4">
+            <path d="M24 -14 v14 M44 -14 v14 M64 -14 v14 M84 -14 v14 M104 -14 v14"/>
+            <path d="M24 128 v14 M44 128 v14 M64 128 v14 M84 128 v14 M104 128 v14"/>
+            <path d="M-14 24 h14 M-14 44 h14 M-14 64 h14 M-14 84 h14 M-14 104 h14"/>
+            <path d="M128 24 h14 M128 44 h14 M128 64 h14 M128 84 h14 M128 104 h14"/>
+          </g>
+          <circle cx="14" cy="14" r="3" fill="#e09a68" fill-opacity="0.85"/>
+          <text x="64" y="61" text-anchor="middle" font-family="Monocraft, monospace" font-size="11" fill="#e2dfd5" fill-opacity="0.55" letter-spacing="1.5">RK-01</text>
+          <text x="64" y="76" text-anchor="middle" font-family="Monocraft, monospace" font-size="7.5" fill="#e09a68" fill-opacity="0.7" letter-spacing="1">ARM / DSP</text>
+        </g>
+        <!-- Clean 45-degree routed PCB differential bus traces -->
+        <g stroke="url(#busFade)" stroke-width="1.25" stroke-linejoin="round">
+          <path d="M120 146 H374"/>
+          <path d="M170 166 H374"/>
+          <path d="M210 186 H374"/>
+          <path d="M240 206 H342 L362 226 H374"/>
+          <path d="M412 108 V62 L392 42 H220"/>
+          <path d="M432 108 V48 L416 32 H300"/>
+          <path d="M472 108 V56 L496 32 H636"/>
+          <path d="M492 108 V78 L528 42 H636"/>
+          <path d="M530 146 H584 L608 122 H640"/>
+          <path d="M530 166 H640"/>
+          <path d="M530 206 H590 L616 232 H640"/>
+          <path d="M412 264 V318 L392 338 H260"/>
+          <path d="M452 264 V356"/>
+          <path d="M492 264 V308 L520 336 H640"/>
+        </g>
+        <!-- Highlighted copper signal traces with travelling pulses -->
+        <path id="sigA" d="M150 186 H374" stroke="url(#copTrace)" stroke-width="1.7"/>
+        <path id="sigB" d="M452 108 V48 L480 20 H636" stroke="url(#copTrace)" stroke-width="1.7"/>
+        <path id="sigC" d="M530 186 H594 L622 214 H640" stroke="url(#copTrace)" stroke-width="1.7"/>
+        <circle r="3" fill="#f0aa78">
+          <animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#sigA"/></animateMotion>
+        </circle>
+        <circle r="2.8" fill="#f0aa78">
+          <animateMotion dur="4.4s" begin="1.1s" repeatCount="indefinite"><mpath href="#sigB"/></animateMotion>
+        </circle>
+        <circle r="2.6" fill="#e2dfd5">
+          <animateMotion dur="2.8s" begin="0.6s" repeatCount="indefinite"><mpath href="#sigC"/></animateMotion>
+        </circle>
+        <!-- Clean solder via pads -->
+        <g fill="#1b2d24" stroke="#e09a68" stroke-width="1.3">
+          <circle cx="342" cy="206" r="3.2"/>
+          <circle cx="496" cy="32" r="3.2"/>
+          <circle cx="584" cy="146" r="3.2"/>
+          <circle cx="520" cy="336" r="3.2"/>
+          <circle cx="392" cy="42" r="3.2"/>
+        </g>
+        <g fill="#e09a68" fill-opacity="0.7">
+          <circle cx="412" cy="318" r="2.2"/>
+          <circle cx="590" cy="206" r="2.2"/>
+          <circle cx="608" cy="122" r="2.2"/>
+        </g>
       </svg>
 
       <div class="container hero-inner">
-        <div class="hero-eyebrow hero-enter" style="--d:0"><span class="sq"></span> CHENNAI, INDIA // @RYAN-KHAN</div>
+        <div class="hero-eyebrow hero-enter" style="--d:0"><span class="sq"></span> CHENNAI, INDIA // VIBE CODER // @RYAN-KHAN</div>
         <h1 class="hero-title hero-enter" style="--d:1">RYANUDEEN KHAN</h1>
-        <p class="hero-sub hero-enter" style="--d:2">Independent builder working across games, embedded firmware, DSP tooling, and production web systems &mdash; fascinated by every layer between silicon and screen.</p>
+        <p class="hero-sub hero-enter" style="--d:2"><strong>Vibe coder with very minimal programming knowledge</strong> &mdash; building games, firmware experiments, DSP tools, and live web apps by directing AI coding tools, testing relentlessly on real devices, and learning how systems work from silicon to screen.</p>
 
         <div class="hero-actions hero-enter" style="--d:3">
           <a href="#work" class="btn btn-copper" data-cursor="action">Explore Selected Work &darr;</a>
@@ -80,11 +145,11 @@
         </div>
 
         <div class="hero-tags hero-enter" style="--d:4">
-          <span>EMBEDDED C</span>
-          <span>POWER &amp; PMIC</span>
-          <span>C++17 / SDL3</span>
-          <span>RUST &middot; GO &middot; DSP</span>
-          <span>THREE.JS &amp; WEB</span>
+          <span>VIBE CODED</span>
+          <span>AI-ASSISTED BUILDS</span>
+          <span>MINIMAL CODING BG</span>
+          <span>REAL-DEVICE TESTING</span>
+          <span>HARDWARE CURIOSITY</span>
         </div>
       </div>
     </section>
@@ -114,8 +179,8 @@
     <!-- Kinetic Marquee Band -->
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
-        <span>BRICKWAY</span><i>&#9632;</i><span>KELA-OS</span><i>&#9632;</i><span>REEL LENS V6</span><i>&#9632;</i><span>AHARVANA</span><i>&#9632;</i><span>R36S / ARMHF</span><i>&#9632;</i><span>JEEDEX</span><i>&#9632;</i><span>EMBEDDED C</span><i>&#9632;</i><span>RUST &middot; GO &middot; DSP</span><i>&#9632;</i><span>THREE.JS</span><i>&#9632;</i>
-        <span>BRICKWAY</span><i>&#9632;</i><span>KELA-OS</span><i>&#9632;</i><span>REEL LENS V6</span><i>&#9632;</i><span>AHARVANA</span><i>&#9632;</i><span>R36S / ARMHF</span><i>&#9632;</i><span>JEEDEX</span><i>&#9632;</i><span>EMBEDDED C</span><i>&#9632;</i><span>RUST &middot; GO &middot; DSP</span><i>&#9632;</i><span>THREE.JS</span><i>&#9632;</i>
+        <span>VIBE CODER</span><i>&#9632;</i><span>MINIMAL CODING KNOWLEDGE</span><i>&#9632;</i><span>AI-ASSISTED BUILDS</span><i>&#9632;</i><span>BRICKWAY</span><i>&#9632;</i><span>KELA-OS</span><i>&#9632;</i><span>REEL LENS V6</span><i>&#9632;</i><span>AHARVANA</span><i>&#9632;</i><span>R36S / ARMHF</span><i>&#9632;</i><span>JEEDEX</span><i>&#9632;</i>
+        <span>VIBE CODER</span><i>&#9632;</i><span>MINIMAL CODING KNOWLEDGE</span><i>&#9632;</i><span>AI-ASSISTED BUILDS</span><i>&#9632;</i><span>BRICKWAY</span><i>&#9632;</i><span>KELA-OS</span><i>&#9632;</i><span>REEL LENS V6</span><i>&#9632;</i><span>AHARVANA</span><i>&#9632;</i><span>R36S / ARMHF</span><i>&#9632;</i><span>JEEDEX</span><i>&#9632;</i>
       </div>
     </div>
 
@@ -136,7 +201,7 @@
         </div>
 
         <!-- #1 HERO FLAGSHIP: BRICKWAY -->
-        <article class="card card-hero tilt-card reveal" data-cat="games-web" data-cursor="play">
+        <article class="card card-hero tilt-card reveal" data-cat="games-web" data-project="brickway" data-cursor="play" tabindex="0" role="button" aria-label="Open BRICKWAY details">
           <div class="card-top">
             <div class="card-head">
               <h3>BRICKWAY</h3>
@@ -145,10 +210,10 @@
             </div>
             <span class="stats">239 Commits &middot; 227 Tags &middot; 24 Releases &middot; 2&#9733;</span>
           </div>
-          <p class="card-lead">Hackathon-born <strong>3D browser open-world driving &amp; adventure game</strong> built across sustained 10&ndash;12 hour deep-focus sessions &mdash; continuously evolved with structured milestones and automated QA.</p>
+          <p class="card-lead">Hackathon-born <strong>3D browser open-world driving &amp; adventure game</strong> &mdash; <strong>vibe coded with AI tools</strong> (minimal programming knowledge) across sustained 10&ndash;12 hour sessions of directing features, visual polish, and testing.</p>
           <ul class="card-list">
             <li><strong>Multi-Chapter World:</strong> Continuous airport journey (<code>BW019</code> to <code>FUNLUND</code>), Midtown driving with traffic signals, walk-in Pit Stop shops with 3D items, voiced opening sequence, and an in-game clamshell flip-phone UI (<code>Tigger 95</code>).</li>
-            <li><strong>Release Discipline &amp; Ports:</strong> Tracked across <strong>227 version tags</strong> and GitHub Milestones (<code>v0.227&ndash;v0.240</code>), regression scripts (<code>f1core.test.js</code>, <code>presentation.test.js</code>, <code>competitive-regression.js</code>), local <code>v0.239</code> builds with <strong>15+ headless <code>.cjs</code> suites</strong>, and an active native <strong>C++17 / SDL3 / OpenGL</strong> handheld port.</li>
+            <li><strong>Iterative Testing &amp; Ports:</strong> Tracked across <strong>227 version tags</strong> and GitHub Milestones (<code>v0.227&ndash;v0.240</code>), regression scripts (<code>f1core.test.js</code>, <code>presentation.test.js</code>, <code>competitive-regression.js</code>), local <code>v0.239</code> builds with <strong>15+ headless <code>.cjs</code> suites</strong>, and an AI-assisted <strong>C++17 / SDL3 / OpenGL</strong> handheld port experiment.</li>
           </ul>
           <div class="card-foot">
             <div class="stack">
@@ -162,7 +227,7 @@
         </article>
 
         <!-- #2: Kela-OS -->
-        <article class="card card-ee tilt-card reveal" data-cat="hardware" data-cursor="view">
+        <article class="card card-ee tilt-card reveal" data-cat="hardware" data-project="kela-os" data-cursor="view" tabindex="0" role="button" aria-label="Open Kela-OS details">
           <div class="card-top">
             <div class="card-head">
               <h3>Kela-OS</h3>
@@ -171,11 +236,11 @@
             </div>
             <span class="stats">C 720.6 KB &middot; C++ 29 KB &middot; Py 6.6 KB</span>
           </div>
-          <p class="card-lead">A complete <strong>RAM-resident keypad &amp; dual-display operating interface</strong> for the commercial Nokia 2660 Flip (Unisoc T107 / <code>UMS9117</code>, <code>SC2720</code> PMIC). Leaves factory firmware completely untouched.</p>
+          <p class="card-lead">An AI-assisted, <strong>vibe-coded RAM-resident keypad &amp; dual-display interface</strong> experiment for the commercial Nokia 2660 Flip (Unisoc T107 / <code>UMS9117</code>, <code>SC2720</code> PMIC). Directed and tested iteratively without overwriting factory firmware.</p>
           <ul class="card-list">
-            <li><strong>Dual SPI Displays &amp; GPIO:</strong> Drives inner <code>240&times;320 GC9307</code> and outer <code>128&times;160 GC9104</code> panels with zero-flash flip switching (<code>SLPOUT</code> wait, current-before-enable backlight, SPI drain) and hardcoded <code>GPIO 45</code> lid polarity.</li>
-            <li><strong>Deep Sleep &amp; Power Safety:</strong> Verified <code>PD_CA7_TOP</code> deep sleep with <strong>VFPv4 register save/restore</strong> so MP3 decoding survives wake cleanly; dual <code>SC2720 RTC</code> (1s) + <code>EIC1</code> wake; ARMv7 <code>WFI</code> idle (<code>GIC IRQ 60</code>); unused <code>LDO_USB33</code>/<code>SDIO</code> gating.</li>
-            <li><strong>Audio &amp; Storage:</strong> Speaker PA driver (<code>GPIO 114</code>) with ~600 Hz HPF + AGC + soft-knee ceiling preventing Class-D battery brownouts; MicroSD FAT16/32 (<code>CMD25</code>); Bluetooth A2DP source; hysteresis battery meter.</li>
+            <li><strong>Dual SPI Displays &amp; GPIO:</strong> Targets inner <code>240&times;320 GC9307</code> and outer <code>128&times;160 GC9104</code> panels with zero-flash flip switching (<code>SLPOUT</code> wait, current-before-enable backlight, SPI drain) and hardcoded <code>GPIO 45</code> lid polarity.</li>
+            <li><strong>Deep Sleep &amp; Power Safety:</strong> Includes <code>PD_CA7_TOP</code> deep sleep with <strong>VFPv4 register save/restore</strong> so MP3 decoding survives wake cleanly; dual <code>SC2720 RTC</code> (1s) + <code>EIC1</code> wake; ARMv7 <code>WFI</code> idle (<code>GIC IRQ 60</code>); unused <code>LDO_USB33</code>/<code>SDIO</code> gating.</li>
+            <li><strong>Audio &amp; Storage:</strong> Speaker PA driver (<code>GPIO 114</code>) with ~600 Hz HPF + AGC + soft-knee ceiling to prevent Class-D battery brownouts; MicroSD FAT16/32 (<code>CMD25</code>); Bluetooth A2DP source; hysteresis battery meter.</li>
           </ul>
           <div class="card-foot">
             <div class="stack">
@@ -189,7 +254,7 @@
 
         <!-- #3–#6 Grid -->
         <div class="grid-2">
-          <article class="card tilt-card reveal" data-cat="systems" data-cursor="view">
+          <article class="card tilt-card reveal" data-cat="systems" data-project="reel-lens" data-cursor="view" tabindex="0" role="button" aria-label="Open Reel Lens details">
             <div class="card-top">
               <div class="card-head">
                 <h3>reel-lens</h3>
@@ -197,7 +262,7 @@
               </div>
               <span class="stats">6 Engines</span>
             </div>
-            <p class="card-lead">Zero-API-key polyglot video intelligence studio placing each language on the exact workload it wins.</p>
+            <p class="card-lead"><strong>Vibe-coded</strong> zero-API-key video analysis tool built with AI coding tools to assign different languages to different tasks.</p>
             <ul class="card-list compact">
               <li><strong>Rust 1.101 (12-thread DSP, LTO):</strong> RGB motion, <code>&chi;&sup2;</code> scene cuts, ZCR, RMS &amp; 3-band audio crossover.</li>
               <li><strong>Pipeline:</strong> Go 1.27 HTTP/2 + goroutine <code>ffmpeg</code> pool, C11 <code>-O3</code> <code>dHash64</code>/<code>popcount</code>, Python FFT BPM/beat-sync &amp; Node.js 22 offline dashboard.</li>
@@ -208,7 +273,7 @@
             </div>
           </article>
 
-          <article class="card tilt-card reveal" data-cat="games-web" data-cursor="open">
+          <article class="card tilt-card reveal" data-cat="games-web" data-project="aharvana" data-cursor="open" tabindex="0" role="button" aria-label="Open AHARVANA details">
             <div class="card-top">
               <div class="card-head">
                 <h3>aharvana-website</h3>
@@ -217,7 +282,7 @@
               </div>
               <span class="stats">40 Rel &middot; LIVE</span>
             </div>
-            <p class="card-lead">First real client project &mdash; bilingual (<code>EN &harr; &#2980;&#2990;&#3007;&#2996;&#3021;</code>) storefront for an FSSAI-licensed South Indian whole-foods brand.</p>
+            <p class="card-lead">First real client project &mdash; <strong>vibe-coded</strong> bilingual (<code>EN &harr; &#2980;&#2990;&#3007;&#2996;&#3021;</code>) storefront for an FSSAI-licensed brand, tuned via real phone tests.</p>
             <ul class="card-list compact">
               <li><strong>Adaptive Engine:</strong> 4-tier GPU/RAM/Save-Data profiler, live FPS thermal governor &amp; 14-device Python auditor.</li>
               <li><strong>Map Overhaul:</strong> Replaced 73 KB / 4,999-vertex live SVG + 5 SMIL loops with 3 baked GPU WebP layers (<code>index.html</code> <strong>&minus;53.3%</strong>).</li>
@@ -231,7 +296,7 @@
             </div>
           </article>
 
-          <article class="card tilt-card reveal" data-cat="hardware" data-cursor="view">
+          <article class="card tilt-card reveal" data-cat="hardware" data-project="r36s" data-cursor="view" tabindex="0" role="button" aria-label="Open R36S details">
             <div class="card-top">
               <div class="card-head">
                 <h3>R36S (ry@nOS 4.1)</h3>
@@ -239,14 +304,14 @@
               </div>
               <span class="stats">45/45 Checks</span>
             </div>
-            <p class="card-lead">Custom <code>640&times;480</code> handheld game launcher, themes &amp; control center built in <strong>C++17 + SDL3</strong> with a Clang/LLD <strong><code>armhf</code> cross-compile toolchain</strong> and isolated sysroot. 45/45 host checks pass; hardware test noted pending.</p>
+            <p class="card-lead"><strong>Vibe-coded</strong> <code>640&times;480</code> handheld game launcher, themes &amp; control center in <strong>C++17 + SDL3</strong> using an AI-configured Clang/LLD <strong><code>armhf</code> cross-compile toolchain</strong>. 45/45 host checks pass; hardware test pending.</p>
             <div class="card-foot">
               <div class="stack"><span>C++17</span><span>SDL3</span><span>CMake</span><span>Clang/LLD</span></div>
               <div class="links"><a href="https://github.com/Ryan-Khan/R36S" target="_blank" rel="noopener" data-cursor="open">GitHub &nearr;</a></div>
             </div>
           </article>
 
-          <article class="card tilt-card reveal" data-cat="games-web" data-cursor="open">
+          <article class="card tilt-card reveal" data-cat="games-web" data-project="jeedex" data-cursor="open" tabindex="0" role="button" aria-label="Open JEEdex details">
             <div class="card-top">
               <div class="card-head">
                 <h3>JEEdex</h3>
@@ -254,7 +319,7 @@
               </div>
               <span class="stats">38 Rel &middot; LIVE</span>
             </div>
-            <p class="card-lead">Mobile-first React PWA used by friends for focused study: dedicated <strong>Web Worker</strong> countdown/endless timers, offline fallback, account sync, and a scoped <code>2002&ndash;2026</code> marks research coverage report noting dataset limits.</p>
+            <p class="card-lead"><strong>Vibe-coded</strong> mobile-first React PWA used by friends for focused study: <strong>Web Worker</strong> timers, offline fallback, account sync, and a scoped <code>2002&ndash;2026</code> marks report noting dataset limits.</p>
             <div class="card-foot">
               <div class="stack"><span>React</span><span>PWA</span><span>Web Workers</span><span>Vercel</span></div>
               <div class="links">
@@ -275,25 +340,25 @@
             <span class="sec-num">02 //</span>
             <h2 class="sec-title">Hardware &amp; Systems Lab</h2>
           </div>
-          <span class="sec-tag">Local &amp; Experimental Builds</span>
+          <span class="sec-tag">Vibe-Coded &amp; Experimental Builds</span>
         </div>
 
         <div class="lab-grid">
           <div class="lab-card reveal" style="--sd:0">
             <h4>ryanka-os &amp; goodluckos</h4>
-            <p>Allwinner A33 (<code>GA36-MB-A33</code>) handheld Linux rootfs overlays, dual-panel support, <code>test_controls.py</code>, and <strong><code>ryanka-splash.c</code></strong> &mdash; a zero-dependency C <code>/dev/fb0</code> framebuffer boot bar.</p>
+            <p>AI-assisted Allwinner A33 (<code>GA36-MB-A33</code>) handheld Linux rootfs overlays, dual-panel support, <code>test_controls.py</code>, and <strong><code>ryanka-splash.c</code></strong> (C <code>/dev/fb0</code> boot bar).</p>
           </div>
           <div class="lab-card reveal" style="--sd:1">
             <h4>tigger-refs</h4>
-            <p>Study of upstream Linux drivers for Unisoc <code>UMS9117</code> / <code>SC2720</code> (charger, codec, efuse, RTC, vibrator patches) informing <code>Kela-OS</code>.</p>
+            <p>Collected upstream Linux drivers for Unisoc <code>UMS9117</code> / <code>SC2720</code> (charger, codec, efuse, RTC, vibrator patches) referenced during <code>Kela-OS</code> iterations.</p>
           </div>
           <div class="lab-card reveal" style="--sd:2">
             <h4>r36s-arkos</h4>
-            <p>Raw SD card backup/flashing scripts (<code>sfdisk</code> partition table backup), display panel switcher, and download tooling.</p>
+            <p>AI-assisted SD card backup/flashing scripts (<code>sfdisk</code> partition table backup), display panel switcher, and download tooling.</p>
           </div>
           <div class="lab-card reveal" style="--sd:3">
             <h4>brickway-r36s</h4>
-            <p>Native <strong>C++17 + SDL3 + OpenGL</strong> handheld port built with CMake (<code>atlas</code>, <code>world</code>, <code>game</code>, <code>audio</code>, <code>gl_renderer</code>).</p>
+            <p>Experimental AI-assisted <strong>C++17 + SDL3 + OpenGL</strong> handheld port built with CMake (<code>atlas</code>, <code>world</code>, <code>game</code>, <code>audio</code>, <code>gl_renderer</code>).</p>
           </div>
           <div class="lab-card reveal" style="--sd:4">
             <h4>kennel-win95</h4>
@@ -301,7 +366,7 @@
           </div>
           <div class="lab-card reveal" style="--sd:5">
             <h4>LiMac (R5) &middot; Public</h4>
-            <p>macOS-inspired Ubuntu GNOME Shell 50 / Wayland workspace recovery &amp; focus-fix installers. <a href="https://github.com/Ryan-Khan/LiMac" target="_blank" rel="noopener" data-cursor="open">View &nearr;</a></p>
+            <p>Vibe-coded macOS-inspired Ubuntu GNOME Shell 50 / Wayland workspace recovery &amp; focus-fix installers. <a href="https://github.com/Ryan-Khan/LiMac" target="_blank" rel="noopener" data-cursor="open">View &nearr;</a></p>
           </div>
         </div>
       </div>
@@ -337,7 +402,7 @@
           </div>
           <div class="tl-item copper reveal" style="--sd:4">
             <div class="tl-stage">NOW</div>
-            <div class="tl-body"><strong>Shipping Real Systems</strong> &mdash; From RAM-resident ARMv7 C phone firmware (<code>Kela-OS</code>) and 6-engine DSP tools (<code>reel-lens</code>) to live games (<code>BRICKWAY</code>) and real client products (<code>AHARVANA</code>).</div>
+            <div class="tl-body"><strong>Vibe Coding Real Prototypes</strong> &mdash; With very minimal programming knowledge, I direct AI coding tools, test relentlessly on real phones/handhelds, and iterate across <code>BRICKWAY</code>, <code>Kela-OS</code>, <code>reel-lens</code>, <code>AHARVANA</code>, and <code>JEEdex</code>.</div>
           </div>
         </div>
       </div>
@@ -349,19 +414,21 @@
         <div class="sec-head reveal">
           <div>
             <span class="sec-num">04 //</span>
-            <h2 class="sec-title">Technical Toolkit</h2>
+            <h2 class="sec-title">Stacks Explored via Vibe Coding</h2>
           </div>
-          <span class="sec-tag">Full Stack &middot; Silicon to Browser</span>
+          <span class="sec-tag">AI-Assisted &middot; Minimal Coding Background</span>
         </div>
+
+        <p style="margin:-14px 0 22px;color:var(--muted);font-size:13.5px;max-width:74ch;"><strong>Full honesty:</strong> I am a <strong>vibe coder with very minimal programming knowledge</strong>. The technologies below are the stacks generated and used inside my projects while I directed features, tested on real hardware/phones, spotted bugs, and iterated with AI tools &mdash; not languages I hand-write from scratch.</p>
 
         <div class="matrix">
           <div class="mx-card reveal" style="--sd:0">
             <h4>Power &amp; PMIC</h4>
-            <p><code>SC2720</code> study, Class-D PA brownout limiter, LDO gating, battery hysteresis.</p>
+            <p><code>SC2720</code> references, Class-D PA brownout limiter, LDO gating, battery hysteresis.</p>
           </div>
           <div class="mx-card reveal" style="--sd:1">
             <h4>Hardware I/O</h4>
-            <p>Dual SPI displays, <code>GPIO</code>, <code>/dev/fb0</code> C graphics, SD <code>CMD25</code>, Arduino Uno.</p>
+            <p>Dual SPI displays, <code>GPIO</code>, <code>/dev/fb0</code> framebuffer, SD <code>CMD25</code>, Arduino Uno.</p>
           </div>
           <div class="mx-card reveal" style="--sd:2">
             <h4>Arch &amp; OS</h4>
@@ -372,8 +439,8 @@
             <p>FFT spectral-flux BPM, 3-band crossover, <code>&chi;&sup2;</code> cuts, HPF, ZCR, RMS &amp; LUFS.</p>
           </div>
           <div class="mx-card reveal" style="--sd:4">
-            <h4>Languages</h4>
-            <p>C, C++17, Rust, Go, Python 3, JavaScript, HTML5, CSS3, CMake, Bash.</p>
+            <h4>Project Stacks</h4>
+            <p>C, C++17, Rust, Go, Python 3, JavaScript, HTML5, CSS3, CMake, Bash (AI-assisted).</p>
           </div>
         </div>
       </div>
@@ -405,7 +472,7 @@
     <div class="container footer-inner">
       <div>
         <strong>RYANUDEEN KHAN</strong>
-        <p>Zero-dependency &middot; Typography: <a href="fonts/Monocraft-LICENSE.txt" target="_blank" rel="noopener" data-cursor="open">Monocraft</a> + Inter</p>
+        <p>Zero-dependency &middot; Vibe coder (minimal programming knowledge) &middot; Typography: <a href="fonts/Monocraft-LICENSE.txt" target="_blank" rel="noopener" data-cursor="open">Monocraft</a> + Inter</p>
       </div>
       <div class="footer-links">
         <a href="https://github.com/Ryan-Khan" target="_blank" rel="noopener" data-cursor="open">GitHub</a>
@@ -426,7 +493,36 @@
     <span aria-hidden="true">&uarr;</span>
   </button>
 
+  <!-- Project Deep-Dive Modal -->
+  <div class="proj-modal-backdrop" id="projModalBackdrop" aria-hidden="true">
+    <div class="proj-modal" id="projModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button type="button" class="pm-close" id="pmCloseBtn" aria-label="Close details" data-cursor="action">&times;</button>
+      <div class="pm-header">
+        <div class="pm-badges" id="pmBadges"></div>
+        <h2 class="pm-title" id="pmTitle"></h2>
+        <p class="pm-tagline" id="pmTagline"></p>
+        <div class="pm-actions" id="pmActions"></div>
+      </div>
+      <div class="pm-body">
+        <div class="pm-stats" id="pmStats"></div>
+        <div class="pm-section">
+          <h4>// OVERVIEW</h4>
+          <p id="pmDesc"></p>
+        </div>
+        <div class="pm-section">
+          <h4>// PROJECT HIGHLIGHTS (AI-ASSISTED)</h4>
+          <ul class="pm-list" id="pmHighlights"></ul>
+        </div>
+        <div class="pm-section">
+          <h4>// STACK USED IN REPO</h4>
+          <div class="stack" id="pmStack"></div>
+        </div>
+        <p class="pm-note" id="pmNote"></p>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=2" defer></script>
+  <script src="script.js?v=5" defer></script>
 </body>
 </html>
