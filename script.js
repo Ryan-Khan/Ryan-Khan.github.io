@@ -215,6 +215,254 @@
         { label: "Releases (v8.8) ↗", href: "https://github.com/Ryan-Khan/JEEdex/releases", kind: "outline", cur: "open" }
       ],
       note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Marks research report explicitly notes that it does not certify recovery of every official sitting or direct question tagging inside the app."
+    },
+    "ryanka-os": {
+      title: "ryanka-os & goodluckos",
+      badges: [["LOCAL LAB", ""], ["VIBE CODED", "soft"], ["ALLWINNER A33", "copper"]],
+      tagline: "AI-assisted handheld Linux rootfs overlays, C /dev/fb0 framebuffer boot splash & dual-panel tools for GA36-MB-A33.",
+      stats: [
+        { k: "A33", l: "Allwinner SoC" },
+        { k: "/dev/fb0", l: "C Boot Splash" },
+        { k: "Dual", l: "Panel Support" },
+        { k: "N64", l: "32-bit Core" }
+      ],
+      desc: "Local experimental handheld OS builds targeting the Allwinner A33 (GA36-MB-A33) board. Built via vibe coding (very minimal programming knowledge) — directing AI tools to customize boot splash graphics, rootfs overlays, input checks, and emulator testing.",
+      highlights: [
+        "<strong>ryanka-splash.c:</strong> Tiny zero-dependency C utility writing directly to <code>/dev/fb0</code>; reads <code>loading_empty.{bgra,rgb565}</code> once and smoothly animates an orange-to-gold progressive boot bar.",
+        "<strong>Image Builder &amp; Overlays:</strong> <code>build_ryanka_os_img.sh</code>, <code>deploy_ryanka_os.sh</code>, <code>flash_os_only.sh</code>, and custom <code>overlay_rootfs/etc/{issue,os-release,init.d,hostname}</code>.",
+        "<strong>goodluckos Companion:</strong> <code>test_controls.py</code> hardware control test, <code>copy_og_games.sh</code>, <code>deploy_pending_fixes.sh</code>, and local <code>parallel_n64_32b_libretro.so</code> build."
+      ],
+      stack: ["C (/dev/fb0)", "Allwinner A33", "Bash", "Python", "Linux Rootfs", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "See R36S Public Repo ↗", href: "https://github.com/Ryan-Khan/R36S", kind: "copper", cur: "open" }
+      ],
+      note: "Local experimental build (private disk images and game backups excluded from GitHub). Created via vibe coding with very minimal programming knowledge."
+    },
+    "tigger-refs": {
+      title: "tigger-refs",
+      badges: [["DRIVER STUDY", ""], ["REFERENCE ONLY", "soft"], ["SC2720 / UMS9117", "copper"]],
+      tagline: "Collected upstream Linux kernel driver sources & patches referenced during Kela-OS iterations.",
+      stats: [
+        { k: "7", l: "Reference Files" },
+        { k: "SC2720", l: "PMIC / Codec" },
+        { k: "UMS9117", l: "Unisoc T107" },
+        { k: "2", l: "Kernel Patches" }
+      ],
+      desc: "A local reference folder of real upstream Linux/hardware driver sources gathered while working with AI tools on Kela-OS for the Nokia 2660 Flip (TA-1480) — so iterations stayed grounded against real chip documentation rather than guesses.",
+      highlights: [
+        "<strong>Power &amp; Fuel Gauge:</strong> <code>sc2720-charger-ums9117.c</code> and <code>fgu.yaml</code> device-tree binding.",
+        "<strong>Audio &amp; Efuse:</strong> <code>ums9117-sc2720-codec.c/.h</code> and <code>sc27xx-efuse.c</code>.",
+        "<strong>RTC &amp; Vibrator Patches:</strong> <code>0007-sc27xx-rtc.patch</code> and <code>0033-sc2720-rtc-vibrator.patch</code>."
+      ],
+      stack: ["SC2720 PMIC", "UMS9117", "Linux Drivers", "YAML DT", "Reference Only"],
+      links: [
+        { label: "Open Kela-OS Repo ↗", href: "https://github.com/Ryan-Khan/Kela-OS", kind: "copper", cur: "open" }
+      ],
+      note: "Collected upstream open-source reference files only — NOT authored by me. Used as context when directing AI tools on Kela-OS."
+    },
+    "r36s-arkos": {
+      title: "r36s-arkos",
+      badges: [["LOCAL LAB", ""], ["VIBE CODED", "soft"], ["SD & PANEL TOOLS", "copper"]],
+      tagline: "AI-assisted SD card backup, flashing, display panel switching & fast download helpers for R36S clones.",
+      stats: [
+        { k: "sfdisk", l: "Partition Backup" },
+        { k: "Panel", l: "Switch Script" },
+        { k: "Py", l: "Fast Downloader" },
+        { k: "Local", l: "Utility Kit" }
+      ],
+      desc: "Practical command-line helpers created with AI tools while experimenting with ArkOS4Clone images and recovering stock Allwinner R36S SD cards safely.",
+      highlights: [
+        "<strong>Safety-First Backups:</strong> <code>backup_og_card.sh</code> and saved <code>og_allwinner_r36s_backup.img.sfdisk</code> partition table snapshot.",
+        "<strong>Flashing &amp; Panel Switching:</strong> <code>flash_r36s.sh</code> and <code>switch_panel.sh</code> to swap display DTBs without rebuilding whole images.",
+        "<strong>Download Helper:</strong> <code>fast_dl.py</code> for fetching split 7z firmware archives reliably."
+      ],
+      stack: ["Bash", "sfdisk", "Python 3", "ArkOS4Clone", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "See R36S Public Repo ↗", href: "https://github.com/Ryan-Khan/R36S", kind: "copper", cur: "open" }
+      ],
+      note: "Private raw SD backups and third-party ArkOS images are strictly excluded from public GitHub."
+    },
+    "brickway-r36s": {
+      title: "brickway-r36s",
+      badges: [["HANDHELD PORT", "copper"], ["VIBE CODED", "soft"], ["C++17 / SDL3", ""]],
+      tagline: "Experimental native C++17 + SDL3 + OpenGL handheld port prototype of BRICKWAY built with CMake.",
+      stats: [
+        { k: "C++17", l: "Core Modules" },
+        { k: "SDL3", l: "Window & Audio" },
+        { k: "GL", l: "Renderer" },
+        { k: "CMake", l: "Build Setup" }
+      ],
+      desc: "An AI-assisted, vibe-coded experiment exploring what BRICKWAY looks like as a tiny native C++17/OpenGL executable aimed at retro handhelds rather than a browser tab.",
+      highlights: [
+        "<strong>Clean Module Split:</strong> Separates <code>atlas.cpp/.h</code>, <code>world.cpp/.h</code>, <code>game.cpp/.h</code>, <code>audio.cpp/.h</code>, <code>gl_renderer.cpp/.h</code>, <code>math3d.h</code>, and <code>main.cpp</code>.",
+        "<strong>Software Preview Mode:</strong> Includes <code>sw_preview.cpp</code> for quick visual inspection without needing handheld hardware.",
+        "<strong>Custom Assets:</strong> Bundles <code>assets/brickway.png</code> and font assets inside <code>CMakeLists.txt</code>."
+      ],
+      stack: ["C++17", "SDL3", "OpenGL", "CMake", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "Play Web BRICKWAY ↗", href: "https://brickway.embarko.app/", kind: "copper", cur: "play" },
+        { label: "BRICKWAY Repo ↗", href: "https://github.com/Ryan-Khan/BRICKWAY", kind: "ghost", cur: "open" }
+      ],
+      note: "Local experimental port — created via vibe coding with very minimal C++ programming knowledge."
+    },
+    "kennel-win95": {
+      title: "kennel-win95",
+      badges: [["LOCAL LAB", ""], ["VIBE CODED", "soft"], ["WIN95 THEME", "copper"]],
+      tagline: "Retro Windows 95 handheld skin, W95FA pixel font & icon pack pushed directly over USB.",
+      stats: [
+        { k: "W95FA", l: "Pixel Font" },
+        { k: "USB", l: "Direct Deploy" },
+        { k: "2", l: "Shell Scripts" },
+        { k: "Icons", l: "Custom Pack" }
+      ],
+      desc: "A playful desktop-nostalgia theming kit built to give retro handheld menus authentic Windows 95 bevels, pixel fonts, and crisp matching icon sheets.",
+      highlights: [
+        "<strong>Typography &amp; Icons:</strong> Bundles <code>W95FA-v1.008</code>, <code>win95_icons/</code>, backup originals (<code>icons_orig_bak/</code>), and preview contact sheets.",
+        "<strong>One-Step Installers:</strong> <code>install_win95_kennel.sh</code> and <code>deploy_over_usb.sh</code> push icons, fonts, and desktop art cleanly over USB."
+      ],
+      stack: ["Shell", "Pixel Art", "W95FA Font", "USB Deploy", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "Open R36S Repo ↗", href: "https://github.com/Ryan-Khan/R36S", kind: "copper", cur: "open" }
+      ],
+      note: "Local customization project created via vibe coding with AI tools."
+    },
+    limac: {
+      title: "LiMac (R5)",
+      badges: [["PUBLIC REPO", "copper"], ["VIBE CODED", "soft"], ["UBUNTU / WAYLAND", ""]],
+      tagline: "macOS-inspired Ubuntu GNOME Shell 50 / Wayland workspace recovery & startup focus-fix installers.",
+      stats: [
+        { k: "R5", l: "Latest Pass" },
+        { k: "GNOME 50", l: "Wayland Shell" },
+        { k: "3", l: "Python Tools" },
+        { k: "tests/", l: "Included" }
+      ],
+      desc: "A public desktop-customization utility inspired by macOS workflows on Ubuntu — built via vibe coding with very minimal programming knowledge to solve workspace recovery and startup focus annoyances.",
+      highlights: [
+        "<strong>Modular Python Installers:</strong> Includes <code>limac-home-r2.py</code>, <code>limac-recovery.py</code>, and <code>limac-startup-r5.py</code>.",
+        "<strong>Documented Changes:</strong> Tracks revisions in <code>CHANGELOG.md</code> and includes a <code>tests/</code> folder for automated checks."
+      ],
+      stack: ["Python 3", "GNOME Shell 50", "Wayland", "AI-Assisted / Vibe Coded"],
+      links: [
+        { label: "GitHub Repo ↗", href: "https://github.com/Ryan-Khan/LiMac", kind: "copper", cur: "open" }
+      ],
+      note: "Created via vibe coding / AI-assisted workflows (very minimal programming knowledge)."
+    },
+    "stack-power": {
+      title: "Power & PMIC",
+      badges: [["STACK DEEP-DIVE", "copper"], ["VIBE CODED", "soft"], ["HARDWARE SAFETY", ""]],
+      tagline: "Power-rail references, Class-D brownout limits, LDO gating, and battery hysteresis explored inside Kela-OS.",
+      stats: [
+        { k: "SC2720", l: "Unisoc PMIC Ref" },
+        { k: "GPIO 114", l: "Speaker PA Pin" },
+        { k: "LDO", l: "Unused Rail Gating" },
+        { k: "Hyst.", l: "Battery Meter" }
+      ],
+      desc: "These power and PMIC techniques appear inside Kela-OS (my RAM-resident Nokia 2660 Flip experiment) and the upstream driver files I kept in tigger-refs. Full honesty: I am a vibe coder with very minimal programming knowledge — I direct AI coding tools, ask why phones crash or brown out, test on real hardware, and iterate.",
+      highlights: [
+        "<strong>SC2720 Reference Grounding:</strong> Uses upstream references (<code>sc2720-charger-ums9117.c</code>, <code>fgu.yaml</code>, <code>0007-sc27xx-rtc.patch</code>, <code>0033-sc2720-rtc-vibrator.patch</code>) so AI iterations match real Unisoc T107 / SC2720 hardware.",
+        "<strong>Speaker PA Brownout Limiter:</strong> Pairs a <code>~600 Hz</code> high-pass filter, AGC, and soft-knee ceiling on <code>GPIO 114</code> so loud Class-D audio peaks do not trip battery brownouts.",
+        "<strong>Idle Power Gating &amp; RTC Wake:</strong> Gates unused <code>LDO_USB33</code> / <code>SDIO</code> rails and uses dual <code>SC2720 RTC</code> (1s) + <code>EIC1</code> wake sources alongside <code>ARMv7 WFI</code> idle.",
+        "<strong>Battery Hysteresis Meter:</strong> Smooths battery readouts so percentage indicators stay calm under load spikes instead of jumping wildly."
+      ],
+      stack: ["SC2720 PMIC", "UMS9117", "GPIO 114", "Class-D PA", "LDO Gating", "Vibe Coded / AI-Assisted"],
+      links: [
+        { label: "Open Kela-OS Repo ↗", href: "https://github.com/Ryan-Khan/Kela-OS", kind: "copper", cur: "open" }
+      ],
+      note: "Full honesty: I am a vibe coder with very minimal programming knowledge. These hardware power protections were generated and refined via AI tools while grounded in real upstream reference files."
+    },
+    "stack-io": {
+      title: "Hardware I/O",
+      badges: [["STACK DEEP-DIVE", "copper"], ["VIBE CODED", "soft"], ["DISPLAY & STORAGE", ""]],
+      tagline: "Dual SPI screens, GPIO lid detection, raw /dev/fb0 framebuffer splashes, SD CMD25, and early Arduino Uno builds.",
+      stats: [
+        { k: "240×320", l: "Inner GC9307" },
+        { k: "128×160", l: "Outer GC9104" },
+        { k: "/dev/fb0", l: "Boot Splash" },
+        { k: "CMD25", l: "SD Multi-Block" }
+      ],
+      desc: "My interest in I/O started with blinking LEDs and spinning motors on an Arduino Uno with my dad in Grades 3–4, and later expanded into handheld screens, buttons, and storage interfaces explored with AI coding tools.",
+      highlights: [
+        "<strong>Dual SPI Displays &amp; Lid GPIO:</strong> In Kela-OS, drives both the inner <code>240×320 GC9307</code> and outer <code>128×160 GC9104</code> panels with zero-flash flip switching (<code>SLPOUT</code> wait, current-before-enable backlight, SPI drain) and hardcoded <code>GPIO 45</code> lid polarity.",
+        "<strong>Direct /dev/fb0 Framebuffer:</strong> Local <code>ryanka-splash.c</code> opens <code>/dev/fb0</code> directly with zero external libraries, reads <code>loading_empty.{bgra,rgb565}</code> once, and animates a smooth orange-to-gold boot bar.",
+        "<strong>Storage &amp; Control Testing:</strong> MicroSD FAT16/32 (<code>CMD25</code>) experiments inside Kela-OS, plus <code>test_controls.py</code> hardware input verification on Allwinner A33 handhelds.",
+        "<strong>Where It Began:</strong> First hands-on I/O experience building an Arduino Uno robot with my dad in Grades 3–4."
+      ],
+      stack: ["SPI Displays", "GC9307 / GC9104", "GPIO", "/dev/fb0", "SD CMD25", "Arduino Uno"],
+      links: [
+        { label: "Open Kela-OS Repo ↗", href: "https://github.com/Ryan-Khan/Kela-OS", kind: "copper", cur: "open" },
+        { label: "Open R36S Repo ↗", href: "https://github.com/Ryan-Khan/R36S", kind: "ghost", cur: "open" }
+      ],
+      note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Hardware pinouts and SPI behavior are tested iteratively on real devices."
+    },
+    "stack-arch": {
+      title: "Arch & OS",
+      badges: [["STACK DEEP-DIVE", "copper"], ["VIBE CODED", "soft"], ["SYSTEMS & DESKTOP", ""]],
+      tagline: "ARMv7 sleep state, armhf cross-compiling, Linux rootfs overlays, and Wayland/GNOME desktop customization.",
+      stats: [
+        { k: "ARMv7", l: "PD_CA7_TOP" },
+        { k: "VFPv4", l: "Context Restore" },
+        { k: "armhf", l: "Clang + LLD" },
+        { k: "GNOME 50", l: "Wayland / LiMac" }
+      ],
+      desc: "Ever since installing Windows 11 on an iMac in Grade 6, I have enjoyed pushing operating systems outside their defaults. With AI coding tools guiding the low-level syntax, I explore handheld Linux builds, ARM cross-compilation, and Ubuntu Wayland tweaks.",
+      highlights: [
+        "<strong>ARMv7 Deep Sleep &amp; VFPv4 Restore:</strong> Kela-OS handles <code>PD_CA7_TOP</code> deep sleep with <code>VFPv4</code> floating-point register save/restore so MP3 playback resumes cleanly after wake.",
+        "<strong>armhf Cross-Compilation:</strong> R36S (ry@nOS 4.1) uses <code>cmake/armhf-linux.cmake</code> with Clang + LLD targeting ARM hard-float Linux against an isolated sysroot, passing <code>45 / 45</code> host unit tests.",
+        "<strong>Linux Rootfs Overlays:</strong> Local <code>ryanka-os</code> scripts customize <code>/etc/{issue,os-release,init.d,hostname}</code> and pack handheld images safely alongside <code>sfdisk</code> backups.",
+        "<strong>Desktop Wayland Tooling:</strong> Public <code>LiMac (R5)</code> installs macOS-inspired Ubuntu GNOME Shell 50 / Wayland workspace recovery and startup focus fixes."
+      ],
+      stack: ["ARMv7", "VFPv4", "armhf Clang/LLD", "CMake", "Linux Rootfs", "Wayland / GNOME 50"],
+      links: [
+        { label: "Open R36S Repo ↗", href: "https://github.com/Ryan-Khan/R36S", kind: "copper", cur: "open" },
+        { label: "Open LiMac Repo ↗", href: "https://github.com/Ryan-Khan/LiMac", kind: "ghost", cur: "open" }
+      ],
+      note: "Full honesty: I am a vibe coder with very minimal programming knowledge. I direct architecture goals and testing while AI tools write the C/C++/CMake/Python plumbing."
+    },
+    "stack-dsp": {
+      title: "Signal Proc.",
+      badges: [["STACK DEEP-DIVE", "copper"], ["VIBE CODED", "soft"], ["AUDIO & VIDEO DSP", ""]],
+      tagline: "FFT beat tracking, 3-band crossovers, χ² scene cuts, HPF/AGC audio protection, ZCR, RMS, and LUFS loudness.",
+      stats: [
+        { k: "6", l: "Reel Lens Engines" },
+        { k: "LUFS", l: "Loudness Metering" },
+        { k: "χ²", l: "Scene Cut Detect" },
+        { k: "FFT", l: "Spectral-Flux BPM" }
+      ],
+      desc: "These DSP algorithms live primarily inside Reel Lens v6 (my AI-assisted video analysis tool) and Kela-OS's speaker protection path. I describe the analysis metrics or audio problems I want solved, let AI tools implement the DSP math, and verify results against real videos and speakers.",
+      highlights: [
+        "<strong>Audio Energy &amp; Tempo (Reel Lens):</strong> Measures integrated <code>LUFS</code> loudness, dynamic range (LRA), <code>RMS</code> levels, zero-crossing rate (<code>ZCR</code>), and FFT spectral-flux BPM tracking across multi-language engines.",
+        "<strong>3-Band Crossover &amp; Scene Cuts:</strong> Separates low/mid/high audio bands for pacing visuals and uses chi-square (<code>&chi;&sup2;</code>) histogram deltas + in-process C11 dHash to detect real editorial cuts.",
+        "<strong>Speaker Protection HPF + AGC:</strong> Kela-OS applies a <code>~600 Hz</code> high-pass filter, automatic gain control, and soft-knee limiter to keep tiny flip-phone speakers loud and clean without clipping or brownouts."
+      ],
+      stack: ["FFT / BPM", "3-Band Crossover", "χ² Scene Cuts", "HPF / AGC", "ZCR & RMS", "LUFS / LRA"],
+      links: [
+        { label: "Open Reel Lens Repo ↗", href: "https://github.com/Ryan-Khan/reel-lens", kind: "copper", cur: "open" },
+        { label: "Open Kela-OS Repo ↗", href: "https://github.com/Ryan-Khan/Kela-OS", kind: "ghost", cur: "open" }
+      ],
+      note: "Full honesty: I am a vibe coder with very minimal programming knowledge — DSP math is AI-implemented under my direction, validation, and testing."
+    },
+    "stack-langs": {
+      title: "Project Stacks",
+      badges: [["STACK DEEP-DIVE", "copper"], ["VIBE CODED", "soft"], ["AI-ASSISTED TOOLS", ""]],
+      tagline: "The full set of languages and build tools generated across my repos while I direct, test, and iterate.",
+      stats: [
+        { k: "10+", l: "Languages Used" },
+        { k: "322", l: "Public Commits" },
+        { k: "104", l: "Releases" },
+        { k: "Vibe", l: "Minimal Coding BG" }
+      ],
+      desc: "Transparency matters most here: I do NOT hand-write C, C++17, Rust, Go, or JavaScript from scratch. These are the languages and build tools used inside my repositories because I chose the best tool for each goal with AI coding assistants, ran tests on real phones and handhelds, and kept iterating until things worked.",
+      highlights: [
+        "<strong>Web &amp; Games:</strong> <code>HTML5</code>, <code>CSS3</code>, <code>JavaScript</code>, Three.js, React, Web Workers, and PWA service workers power <code>BRICKWAY</code>, <code>AHARVANA</code>, and <code>JEEdex</code>.",
+        "<strong>Systems &amp; Embedded:</strong> <code>C</code>, <code>C++17</code>, <code>CMake</code>, SDL3, OpenGL, and <code>Bash</code> appear inside <code>Kela-OS</code>, <code>R36S (ry@nOS)</code>, <code>ryanka-os</code>, and the native <code>brickway-r36s</code> port.",
+        "<strong>Tooling &amp; Analysis:</strong> <code>Rust</code>, <code>Go</code>, <code>C11</code>, <code>Python 3</code>, FFmpeg 8, and Node.js 22 power <code>reel-lens v6</code>, <code>LiMac</code>, and device audit/testing scripts.",
+        "<strong>My Real Role:</strong> Product direction, prompt engineering, real-device QA (iPhone XR, desktop, handhelds), bug spotting, and long 10–12 hr iteration loops."
+      ],
+      stack: ["C / C11", "C++17", "Rust", "Go", "Python 3", "JavaScript", "HTML5 / CSS3", "CMake", "Bash"],
+      links: [
+        { label: "View All GitHub Repos ↗", href: "https://github.com/Ryan-Khan?tab=repositories", kind: "copper", cur: "open" }
+      ],
+      note: "Full honesty: I am a vibe coder with very minimal programming knowledge. I am still actively learning the fundamentals behind these tools."
     }
   };
 
@@ -273,6 +521,21 @@
       hint.textContent = "Details ↗";
       footLinks.prepend(hint);
     }
+    card.addEventListener("click", e => {
+      if (e.target.closest("a, button")) return;
+      openProject(card.dataset.project, card);
+    });
+    card.addEventListener("keydown", e => {
+      if (e.target.closest("a, button")) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openProject(card.dataset.project, card);
+      }
+    });
+  });
+
+  // Lab cards & Stack matrix cards open their matching deep-dive modal too
+  document.querySelectorAll(".lab-card[data-project], .mx-card[data-project]").forEach(card => {
     card.addEventListener("click", e => {
       if (e.target.closest("a, button")) return;
       openProject(card.dataset.project, card);
@@ -360,13 +623,28 @@
   const marginDoodles = Array.from(document.querySelectorAll(".sec-doodles .sd"));
   const sbDoodles = Array.from(document.querySelectorAll(".sports-banner .sb-doodle"));
   const sportsBanner = document.querySelector(".sports-banner");
-  const tlWrap = document.getElementById("journeyTimeline");
-  const tlRailFill = document.getElementById("tlRailFill");
-  const tlItems = tlWrap ? Array.from(tlWrap.querySelectorAll(".tl-item")) : [];
+  const storyRunway = document.getElementById("journey");
+  const storyFrame = document.getElementById("storyFrame");
+  const sfSlides = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-slide")) : [];
+  const sfTabs = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-tab")) : [];
+  const sfBarFill = document.getElementById("sfBarFill");
+  const sfIdx = document.getElementById("sfIdx");
+  const sfHint = document.getElementById("sfHint");
   const navLinks = Array.from(document.querySelectorAll(".nav a[href^='#']"));
   const navSections = navLinks.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
   const marqueeTrack = document.querySelector(".marquee-track");
   const marqueeBand = document.querySelector(".marquee-band");
+
+  // Clickable chapter tabs scroll cleanly to that chapter inside the runway
+  sfTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => {
+      if (!storyRunway) return;
+      const vh = window.innerHeight;
+      const scrollable = Math.max(1, storyRunway.offsetHeight - vh);
+      const targetY = storyRunway.offsetTop + ((i + 0.35) / sfSlides.length) * scrollable;
+      window.scrollTo({ top: targetY, behavior: reduced ? "auto" : "smooth" });
+    });
+  });
 
   // Lightweight AHARVANA-style device tier profiling (keeps iPhone XR & 2 GB Android silky!)
   const mem = navigator.deviceMemory || 8;
@@ -435,17 +713,32 @@
       }
     }
 
-    // 4) Interactive Copper Timeline Spine (03 // How It Started)
-    if (tlWrap && tlRailFill) {
-      const r = tlWrap.getBoundingClientRect();
-      const total = Math.max(1, r.height - 40);
-      const passed = Math.max(0, Math.min(total, vh * 0.62 - r.top));
-      const tp = passed / total;
-      tlRailFill.style.transform = `scaleY(${tp.toFixed(4)})`;
-      tlItems.forEach((item, i) => {
-        const threshold = (i + 0.15) / tlItems.length;
-        item.classList.toggle("lit", tp >= threshold);
+    // 4) Sticky Enlarging Scroll Story Stage (03 // How It Started)
+    if (storyRunway && storyFrame && sfSlides.length && window.innerWidth > 820 && vh > 600) {
+      const r = storyRunway.getBoundingClientRect();
+      // Bloom smoothly from scale(0.84) -> scale(1.0) as runway approaches viewport top
+      const enterP = Math.max(0, Math.min(1, (vh - r.top) / (vh * 0.85)));
+      const easedEnter = 1 - Math.pow(1 - enterP, 3);
+      const exitDist = r.bottom - vh;
+      const exitShrink = exitDist < 0 ? Math.max(0, Math.min(1, -exitDist / (vh * 0.9))) * 0.08 : 0;
+      const scale = 0.84 + easedEnter * 0.16 - exitShrink;
+      storyFrame.style.setProperty("--sf-scale", scale.toFixed(4));
+
+      // Drive 5-chapter story strictly from scroll position
+      const scrollable = Math.max(1, storyRunway.offsetHeight - vh);
+      const prog = Math.max(0, Math.min(1, -r.top / scrollable));
+      const active = Math.min(sfSlides.length - 1, Math.floor(prog * sfSlides.length * 0.9999));
+
+      if (sfBarFill) sfBarFill.style.transform = `scaleX(${Math.max(0.06, prog).toFixed(4)})`;
+      if (sfIdx) sfIdx.textContent = String(active + 1).padStart(2, "0");
+      if (sfHint) sfHint.textContent = active === sfSlides.length - 1 ? "Continue ↓" : "Scroll to explore ↓";
+
+      sfSlides.forEach((sl, i) => {
+        sl.classList.toggle("is-active", i === active);
+        sl.classList.toggle("is-past", i < active);
+        sl.classList.toggle("is-next", i > active);
       });
+      sfTabs.forEach((tb, i) => tb.classList.toggle("is-active", i === active));
     }
 
     // 5) Margin Doodle Scroll-Linked Drift (desktop only for locked 60 FPS on phones)

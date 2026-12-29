@@ -3,13 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ryanudeen Khan — Vibe Coder, Hardware Tinkering &amp; Portfolio</title>
+  <title>ry@n &rsaquo; Ryanudeen Khan &mdash; Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=21" />
   <meta name="description" content="Personal portfolio of Ryanudeen Khan (@Ryan-Khan): a vibe coder with very minimal programming knowledge building games, embedded experiments, DSP tools, and web apps with AI coding tools — BRICKWAY, Kela-OS, Reel Lens, AHARVANA, R36S, and JEEdex." />
   <meta name="theme-color" content="#1b2d24" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -447,78 +448,227 @@
         </div>
 
         <div class="lab-grid">
-          <div class="lab-card reveal" style="--sd:0">
-            <h4 class="lab-h"><img src="assets/icons/paper/system.png" alt="" class="lab-px-icon" aria-hidden="true" />ryanka-os &amp; goodluckos</h4>
-            <p>AI-assisted Allwinner A33 (<code>GA36-MB-A33</code>) handheld Linux rootfs overlays, dual-panel support, <code>test_controls.py</code>, and <strong><code>ryanka-splash.c</code></strong> (C <code>/dev/fb0</code> boot bar).</p>
-          </div>
-          <div class="lab-card reveal" style="--sd:1">
-            <h4 class="lab-h"><img src="assets/icons/paper/database.png" alt="" class="lab-px-icon" aria-hidden="true" />tigger-refs</h4>
-            <p>Collected upstream Linux drivers for Unisoc <code>UMS9117</code> / <code>SC2720</code> (charger, codec, efuse, RTC, vibrator patches) referenced during <code>Kela-OS</code> iterations.</p>
-          </div>
-          <div class="lab-card reveal" style="--sd:2">
-            <h4 class="lab-h"><img src="assets/icons/paper/files.png" alt="" class="lab-px-icon" aria-hidden="true" />r36s-arkos</h4>
-            <p>AI-assisted SD card backup/flashing scripts (<code>sfdisk</code> partition table backup), display panel switcher, and download tooling.</p>
-          </div>
-          <div class="lab-card reveal" style="--sd:3">
-            <h4 class="lab-h"><img src="assets/icons/paper/brickway.png" alt="" class="lab-px-icon" aria-hidden="true" />brickway-r36s</h4>
-            <p>Experimental AI-assisted <strong>C++17 + SDL3 + OpenGL</strong> handheld port built with CMake (<code>atlas</code>, <code>world</code>, <code>game</code>, <code>audio</code>, <code>gl_renderer</code>).</p>
-          </div>
-          <div class="lab-card reveal" style="--sd:4">
-            <h4 class="lab-h"><img src="assets/icons/paper/plugins.png" alt="" class="lab-px-icon" aria-hidden="true" />kennel-win95</h4>
-            <p>Retro Windows 95 handheld skin, pixel fonts, and icon pack deployer pushed directly over USB.</p>
-          </div>
-          <div class="lab-card reveal" style="--sd:5">
-            <h4 class="lab-h"><img src="assets/icons/paper/settings.png" alt="" class="lab-px-icon" aria-hidden="true" />LiMac (R5) &middot; Public</h4>
-            <p>Vibe-coded macOS-inspired Ubuntu GNOME Shell 50 / Wayland workspace recovery &amp; focus-fix installers. <a href="https://github.com/Ryan-Khan/LiMac" target="_blank" rel="noopener" data-cursor="open">View &nearr;</a></p>
-          </div>
+          <article class="lab-card reveal" style="--sd:0" data-project="ryanka-os" data-cursor="view" tabindex="0" role="button" aria-label="Open ryanka-os &amp; goodluckos details">
+            <div class="lab-top">
+              <h4 class="lab-h"><img src="assets/icons/paper/system.png" alt="" class="lab-px-icon" aria-hidden="true" />ryanka-os &amp; goodluckos</h4>
+              <span class="lab-badge">LOCAL</span>
+            </div>
+            <p class="lab-desc">AI-assisted Allwinner A33 (<code>GA36-MB-A33</code>) handheld Linux rootfs overlays, dual-panel support, <code>build_ryanka_os_img.sh</code>, <code>test_controls.py</code>, and <strong><code>ryanka-splash.c</code></strong> &mdash; a zero-dependency C <code>/dev/fb0</code> framebuffer boot bar reading <code>.bgra</code>/<code>.rgb565</code> frames.</p>
+            <div class="lab-foot">
+              <div class="lab-tags"><span>A33 Linux</span><span>/dev/fb0</span><span>N64 Core</span></div>
+              <span class="lab-more">Details &nearr;</span>
+            </div>
+          </article>
+
+          <article class="lab-card reveal" style="--sd:1" data-project="tigger-refs" data-cursor="view" tabindex="0" role="button" aria-label="Open tigger-refs details">
+            <div class="lab-top">
+              <h4 class="lab-h"><img src="assets/icons/paper/database.png" alt="" class="lab-px-icon" aria-hidden="true" />tigger-refs</h4>
+              <span class="lab-badge">STUDY</span>
+            </div>
+            <p class="lab-desc">Collected real upstream Linux drivers for Unisoc <code>UMS9117</code> / <code>SC2720</code> &mdash; charger, audio codec, efuse, fuel-gauge <code>fgu.yaml</code>, plus RTC &amp; vibrator patches (<code>0007</code>, <code>0033</code>) referenced during <code>Kela-OS</code> iterations.</p>
+            <div class="lab-foot">
+              <div class="lab-tags"><span>SC2720</span><span>UMS9117</span><span>Drivers</span></div>
+              <span class="lab-more">Details &nearr;</span>
+            </div>
+          </article>
+
+          <article class="lab-card reveal" style="--sd:2" data-project="r36s-arkos" data-cursor="view" tabindex="0" role="button" aria-label="Open r36s-arkos details">
+            <div class="lab-top">
+              <h4 class="lab-h"><img src="assets/icons/paper/files.png" alt="" class="lab-px-icon" aria-hidden="true" />r36s-arkos</h4>
+              <span class="lab-badge">LOCAL</span>
+            </div>
+            <p class="lab-desc">AI-assisted SD card recovery &amp; flashing scripts (<code>backup_og_card.sh</code>, <code>flash_r36s.sh</code>), saved <code>sfdisk</code> partition table backup, <code>switch_panel.sh</code> display switcher, and <code>fast_dl.py</code> chunked downloader.</p>
+            <div class="lab-foot">
+              <div class="lab-tags"><span>Bash</span><span>sfdisk</span><span>Python</span></div>
+              <span class="lab-more">Details &nearr;</span>
+            </div>
+          </article>
+
+          <article class="lab-card reveal" style="--sd:3" data-project="brickway-r36s" data-cursor="view" tabindex="0" role="button" aria-label="Open brickway-r36s details">
+            <div class="lab-top">
+              <h4 class="lab-h"><img src="assets/icons/paper/brickway.png" alt="" class="lab-px-icon" aria-hidden="true" />brickway-r36s</h4>
+              <span class="lab-badge copper">PORT</span>
+            </div>
+            <p class="lab-desc">Experimental AI-assisted native <strong>C++17 + SDL3 + OpenGL</strong> handheld port built with CMake &mdash; cleanly split across <code>atlas.cpp</code>, <code>world.cpp</code>, <code>game.cpp</code>, <code>audio.cpp</code>, <code>gl_renderer.cpp</code>, <code>math3d.h</code>, and <code>sw_preview.cpp</code>.</p>
+            <div class="lab-foot">
+              <div class="lab-tags"><span>C++17</span><span>SDL3</span><span>OpenGL</span></div>
+              <span class="lab-more">Details &nearr;</span>
+            </div>
+          </article>
+
+          <article class="lab-card reveal" style="--sd:4" data-project="kennel-win95" data-cursor="view" tabindex="0" role="button" aria-label="Open kennel-win95 details">
+            <div class="lab-top">
+              <h4 class="lab-h"><img src="assets/icons/paper/plugins.png" alt="" class="lab-px-icon" aria-hidden="true" />kennel-win95</h4>
+              <span class="lab-badge">LOCAL</span>
+            </div>
+            <p class="lab-desc">Retro Windows 95 handheld theme kit bundling pixel font <code>W95FA-v1.008</code>, custom <code>win95_icons</code>, desktop mockups, and automated installers (<code>install_win95_kennel.sh</code>, <code>deploy_over_usb.sh</code>) pushed directly over USB.</p>
+            <div class="lab-foot">
+              <div class="lab-tags"><span>Win95 UI</span><span>W95FA</span><span>USB</span></div>
+              <span class="lab-more">Details &nearr;</span>
+            </div>
+          </article>
+
+          <article class="lab-card reveal" style="--sd:5" data-project="limac" data-cursor="open" tabindex="0" role="button" aria-label="Open LiMac details">
+            <div class="lab-top">
+              <h4 class="lab-h"><img src="assets/icons/paper/settings.png" alt="" class="lab-px-icon" aria-hidden="true" />LiMac (R5)</h4>
+              <span class="lab-badge public">PUBLIC</span>
+            </div>
+            <p class="lab-desc">Vibe-coded macOS-inspired Ubuntu GNOME Shell 50 / Wayland workspace recovery &amp; startup focus-fix installers (<code>limac-home-r2.py</code>, <code>limac-recovery.py</code>, <code>limac-startup-r5.py</code>) with automated <code>tests/</code>.</p>
+            <div class="lab-foot">
+              <div class="lab-tags"><span>GNOME 50</span><span>Wayland</span><span>Python</span></div>
+              <a class="lab-more" href="https://github.com/Ryan-Khan/LiMac" target="_blank" rel="noopener" data-cursor="open">GitHub &nearr;</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- Engineering Timeline -->
-    <section class="section sec-has-doodles" id="journey">
-      <div class="sec-doodles" aria-hidden="true">
-        <img src="assets/icons/paper/con_wswan.png" alt="" class="sd" style="--lx:4%;--ly:14%;--ls:36px;--lr:-10deg;" />
-        <img src="assets/icons/paper/con_snes.png" alt="" class="sd" style="--lx:10.5%;--ly:38%;--ls:40px;--lr:9deg;" />
-        <img src="assets/icons/paper/system.png" alt="" class="sd" style="--lx:3.5%;--ly:62%;--ls:34px;--lr:-8deg;" />
-        <img src="assets/icons/paper/con_neogeo.png" alt="" class="sd" style="--lx:10%;--ly:84%;--ls:36px;--lr:11deg;" />
-        <img src="assets/icons/paper/con_psx.png" alt="" class="sd" style="--lx:90%;--ly:16%;--ls:42px;--lr:10deg;" />
-        <img src="assets/icons/paper/con_zxspectrum.png" alt="" class="sd" style="--lx:94.5%;--ly:42%;--ls:34px;--lr:-12deg;" />
-        <img src="assets/icons/paper/playlists.png" alt="" class="sd" style="--lx:89%;--ly:66%;--ls:36px;--lr:8deg;" />
-        <img src="assets/icons/paper/brickway.png" alt="" class="sd" style="--lx:93.5%;--ly:86%;--ls:40px;--lr:-7deg;" />
-        <span class="sd-mark" style="--lx:7%;--ly:28%;">○</span>
-        <span class="sd-mark" style="--lx:92%;--ly:54%;">+</span>
-      </div>
-      <div class="container">
-        <div class="sec-head reveal">
-          <div>
-            <span class="sec-num">03 //</span>
-            <h2 class="sec-title">How It Started</h2>
-          </div>
-          <span class="sec-tag">Curiosity &rarr; Systems</span>
-        </div>
+    <!-- 03 // Sticky Enlarging Scroll Story Stage -->
+    <section class="story-runway sec-has-doodles" id="journey" aria-label="How It Started — Interactive Story">
+      <div class="story-sticky">
+        <div class="story-stage-wrap">
+          <div class="story-frame" id="storyFrame">
+            <!-- Story Stage Chrome Header -->
+            <div class="sf-head">
+              <div class="sf-head-left">
+                <span class="sec-num">03 //</span>
+                <h2 class="sf-title">How It Started</h2>
+              </div>
+              <div class="sf-counter"><span id="sfIdx">01</span> <em>/ 05</em></div>
+              <span class="sec-tag sf-hint" id="sfHint">Scroll to explore &darr;</span>
+            </div>
 
-        <div class="timeline" id="journeyTimeline">
-          <div class="tl-rail" aria-hidden="true"><div class="tl-rail-fill" id="tlRailFill"></div></div>
-          <div class="tl-item reveal" style="--sd:0">
-            <div class="tl-stage tl-ico"><img src="assets/icons/paper/con_gw.png" alt="" class="tl-px" aria-hidden="true" />GRADES 2&ndash;4</div>
-            <div class="tl-body"><strong>Robotics Classes &amp; Mechanical Kits</strong> &mdash; Built cars and hydraulic mechanisms from perforated metal kits; first fascination with linkages, actuation, and moving systems.</div>
-          </div>
-          <div class="tl-item reveal" style="--sd:1">
-            <div class="tl-stage tl-ico"><img src="assets/icons/paper/system.png" alt="" class="tl-px" aria-hidden="true" />GRADES 3&ndash;4</div>
-            <div class="tl-body"><strong>First Arduino Uno Robot</strong> &mdash; Built alongside my dad; sparked lasting curiosity in motors, lights, wiring, and turning code into motion.</div>
-          </div>
-          <div class="tl-item reveal" style="--sd:2">
-            <div class="tl-stage tl-ico"><img src="assets/icons/paper/con_dos.png" alt="" class="tl-px" aria-hidden="true" />GRADE 6</div>
-            <div class="tl-body"><strong>Windows 11 on an iMac</strong> &mdash; Independently installed Windows 11 on Apple hardware, exploring bootloaders, partitioning, drivers, and OS internals.</div>
-          </div>
-          <div class="tl-item reveal" style="--sd:3">
-            <div class="tl-stage tl-ico"><img src="assets/icons/paper/settings.png" alt="" class="tl-px" aria-hidden="true" />MIDDLE&ndash;HIGH</div>
-            <div class="tl-body"><strong>Repairs &amp; Custom Firmware</strong> &mdash; Repaired older personal electronics, explored console firmware modification and jailbreaking instead of treating devices as sealed black boxes.</div>
-          </div>
-          <div class="tl-item copper reveal" style="--sd:4">
-            <div class="tl-stage tl-ico"><img src="assets/icons/paper/brickway.png" alt="" class="tl-px" aria-hidden="true" />NOW</div>
-            <div class="tl-body"><strong>Vibe Coding Real Prototypes</strong> &mdash; With very minimal programming knowledge, I direct AI coding tools, test relentlessly on real phones/handhelds, and iterate across <code>BRICKWAY</code>, <code>Kela-OS</code>, <code>reel-lens</code>, <code>AHARVANA</code>, and <code>JEEdex</code>.</div>
+            <!-- 5 Cross-Dissolving Chapter Slides -->
+            <div class="sf-slides" id="sfSlides">
+              <!-- Chapter 01 -->
+              <article class="sf-slide is-active" data-chapter="0">
+                <div class="sf-copy">
+                  <div class="sf-era"><img src="assets/icons/paper/con_gw.png" alt="" class="sf-era-px" />GRADES 2&ndash;4 &middot; EARLY SPARK</div>
+                  <h3>Robotics Classes &amp; Mechanical Kits</h3>
+                  <p>It started with perforated metal strips, bolts, and guided robotics builds &mdash; assembling a miniature car and a hydraulic mechanism by hand. That was the first time I got hooked on how simple parts link together to actually move.</p>
+                  <div class="sf-tags"><span>Metal Construction Kits</span><span>Hydraulics</span><span>Linkages</span><span>First Spark</span></div>
+                </div>
+                <div class="sf-visual">
+                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+                    <circle cx="116" cy="122" r="54" stroke="#ede5d4" stroke-opacity="0.24" stroke-width="1.5" stroke-dasharray="6 6"/>
+                    <circle cx="116" cy="122" r="32" stroke="#e09a68" stroke-opacity="0.65" stroke-width="1.8"/>
+                    <circle cx="198" cy="92" r="34" stroke="#ede5d4" stroke-opacity="0.34" stroke-width="1.4" stroke-dasharray="5 5"/>
+                    <circle cx="198" cy="92" r="14" stroke="#e09a68" stroke-opacity="0.7" stroke-width="1.6"/>
+                    <line x1="116" y1="122" x2="198" y2="92" stroke="#e09a68" stroke-width="2" stroke-opacity="0.6"/>
+                    <line x1="116" y1="122" x2="238" y2="162" stroke="#ede5d4" stroke-width="1.5" stroke-opacity="0.4"/>
+                    <circle cx="116" cy="122" r="5" fill="#e09a68"/>
+                    <circle cx="198" cy="92" r="4.5" fill="#ede5d4"/>
+                    <circle cx="238" cy="162" r="4.5" fill="#e09a68"/>
+                  </svg>
+                  <img src="assets/icons/dark/con_gw.png" alt="" class="sf-hero-px" />
+                  <img src="assets/icons/dark/con_fav.png" alt="" class="sf-orb o1" />
+                  <img src="assets/icons/dark/settings.png" alt="" class="sf-orb o2" />
+                  <div class="sf-cap">CH.01 // MECHANICAL CURIOSITY</div>
+                </div>
+              </article>
+
+              <!-- Chapter 02 -->
+              <article class="sf-slide is-next" data-chapter="1">
+                <div class="sf-copy">
+                  <div class="sf-era"><img src="assets/icons/paper/system.png" alt="" class="sf-era-px" />GRADES 3&ndash;4 &middot; WITH DAD</div>
+                  <h3>First Arduino Uno Robot</h3>
+                  <p>Built my very first <strong>Arduino Uno robot alongside my dad</strong>. Watching motors spin, LEDs blink, and wires come alive turned curiosity about &ldquo;things that move&rdquo; into a real love for hardware and electronics.</p>
+                  <div class="sf-tags"><span>Arduino Uno</span><span>Motors &amp; Lights</span><span>Wiring</span><span>Built w/ Dad</span></div>
+                </div>
+                <div class="sf-visual">
+                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+                    <rect x="86" y="66" width="148" height="108" rx="8" stroke="#ede5d4" stroke-opacity="0.32" stroke-width="1.5"/>
+                    <rect x="116" y="96" width="88" height="48" rx="4" stroke="#e09a68" stroke-opacity="0.65" stroke-width="1.6"/>
+                    <path d="M52 96 H86 M52 120 H86 M52 144 H86 M234 96 H268 M234 120 H268 M234 144 H268" stroke="#ede5d4" stroke-opacity="0.36" stroke-width="1.6"/>
+                    <circle cx="102" cy="82" r="4" fill="#e09a68"/>
+                    <circle cx="118" cy="82" r="4" fill="#ede5d4" fill-opacity="0.65"/>
+                    <path d="M128 120 h14 l6 -12 l10 24 l6 -12 h28" stroke="#e09a68" stroke-opacity="0.82" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <img src="assets/icons/dark/system.png" alt="" class="sf-hero-px" />
+                  <img src="assets/icons/dark/plugins.png" alt="" class="sf-orb o1" />
+                  <img src="assets/icons/dark/con_gb.png" alt="" class="sf-orb o2" />
+                  <div class="sf-cap">CH.02 // SIGNALS &rarr; MOTION</div>
+                </div>
+              </article>
+
+              <!-- Chapter 03 -->
+              <article class="sf-slide is-next" data-chapter="2">
+                <div class="sf-copy">
+                  <div class="sf-era"><img src="assets/icons/paper/con_dos.png" alt="" class="sf-era-px" />GRADE 6 &middot; OS EXPLORATION</div>
+                  <h3>Windows 11 on an iMac</h3>
+                  <p>In Grade 6, curiosity pushed beyond kits: I independently <strong>installed Windows 11 on an iMac</strong> just to see how a completely different operating system behaves on Apple hardware &mdash; learning partitioning, bootloaders, and drivers along the way.</p>
+                  <div class="sf-tags"><span>Windows 11</span><span>Apple Hardware</span><span>Bootloaders</span><span>Drivers</span></div>
+                </div>
+                <div class="sf-visual">
+                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+                    <rect x="64" y="48" width="192" height="122" rx="8" stroke="#ede5d4" stroke-opacity="0.35" stroke-width="1.6"/>
+                    <line x1="64" y1="74" x2="256" y2="74" stroke="#ede5d4" stroke-opacity="0.24" stroke-width="1.2"/>
+                    <rect x="80" y="92" width="72" height="62" rx="4" stroke="#ede5d4" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="4 4"/>
+                    <rect x="168" y="92" width="72" height="62" rx="4" stroke="#e09a68" stroke-opacity="0.7" stroke-width="1.6"/>
+                    <path d="M132 170 L122 198 H198 L188 170" stroke="#ede5d4" stroke-opacity="0.34" stroke-width="1.5"/>
+                  </svg>
+                  <img src="assets/icons/dark/con_dos.png" alt="" class="sf-hero-px" />
+                  <img src="assets/icons/dark/files.png" alt="" class="sf-orb o1" />
+                  <img src="assets/icons/dark/database.png" alt="" class="sf-orb o2" />
+                  <div class="sf-cap">CH.03 // BEYOND DEFAULT OS</div>
+                </div>
+              </article>
+
+              <!-- Chapter 04 -->
+              <article class="sf-slide is-next" data-chapter="3">
+                <div class="sf-copy">
+                  <div class="sf-era"><img src="assets/icons/paper/settings.png" alt="" class="sf-era-px" />MIDDLE&ndash;HIGH &middot; UNDER THE HOOD</div>
+                  <h3>Repairs &amp; Custom Firmware</h3>
+                  <p>Instead of replacing broken gadgets, I <strong>repaired my own older electronics</strong> and experimented with <strong>custom firmware and jailbreaking</strong> on consoles and handhelds &mdash; always wanting to understand what runs beneath the sealed shell.</p>
+                  <div class="sf-tags"><span>Device Repairs</span><span>Custom Firmware</span><span>Jailbreaking</span><span>Handhelds</span></div>
+                </div>
+                <div class="sf-visual">
+                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+                    <path d="M36 122 H84 L100 84 L120 156 L138 66 L158 170 L178 96 L196 144 L214 122 H284"
+                          stroke="#e09a68" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <rect x="44" y="54" width="232" height="132" rx="10" stroke="#ede5d4" stroke-opacity="0.18" stroke-width="1.2" stroke-dasharray="6 6"/>
+                  </svg>
+                  <img src="assets/icons/dark/settings.png" alt="" class="sf-hero-px" />
+                  <img src="assets/icons/dark/con_psp.png" alt="" class="sf-orb o1" />
+                  <img src="assets/icons/dark/con_gba.png" alt="" class="sf-orb o2" />
+                  <div class="sf-cap">CH.04 // OPEN THE BLACK BOX</div>
+                </div>
+              </article>
+
+              <!-- Chapter 05 -->
+              <article class="sf-slide is-next" data-chapter="4">
+                <div class="sf-copy">
+                  <div class="sf-era copper"><img src="assets/icons/paper/brickway.png" alt="" class="sf-era-px" />NOW &middot; HONEST CHAPTER</div>
+                  <h3>Vibe Coding Real Prototypes</h3>
+                  <p>With <strong>very minimal programming knowledge</strong>, I direct AI coding tools to prototype ambitious ideas &mdash; testing relentlessly on real phones &amp; handhelds across <code>BRICKWAY</code>, <code>Kela-OS</code>, <code>reel-lens</code>, <code>AHARVANA</code>, and <code>JEEdex</code> while learning how real engineering works.</p>
+                  <div class="sf-tags copper"><span>Vibe Coder</span><span>AI-Assisted</span><span>10&ndash;12 hr Sessions</span><span>Real Devices</span></div>
+                </div>
+                <div class="sf-visual">
+                  <svg class="sf-svg" viewBox="0 0 320 240" fill="none" aria-hidden="true">
+                    <circle cx="160" cy="120" r="88" stroke="#ede5d4" stroke-opacity="0.16" stroke-width="1.2" stroke-dasharray="4 6"/>
+                    <circle cx="160" cy="120" r="56" stroke="#e09a68" stroke-opacity="0.48" stroke-width="1.4"/>
+                  </svg>
+                  <img src="assets/icons/dark/brickway.png" alt="" class="sf-hero-px lg" />
+                  <img src="assets/icons/dark/con_gb.png" alt="" class="sf-orb o1" />
+                  <img src="assets/icons/dark/recording.png" alt="" class="sf-orb o2" />
+                  <img src="assets/icons/dark/con_mame.png" alt="" class="sf-orb o3" />
+                  <img src="assets/icons/dark/con_dos.png" alt="" class="sf-orb o4" />
+                  <div class="sf-cap">CH.05 // CURIOSITY &rarr; PROTOTYPES</div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Interactive Bottom Chapter Scrub Rail -->
+            <div class="sf-rail">
+              <div class="sf-bar"><div class="sf-bar-fill" id="sfBarFill"></div></div>
+              <div class="sf-tabs" role="tablist" aria-label="Story chapters">
+                <button type="button" class="sf-tab is-active" data-goto-chapter="0" data-cursor="action"><span>01</span> Robotics</button>
+                <button type="button" class="sf-tab" data-goto-chapter="1" data-cursor="action"><span>02</span> Arduino</button>
+                <button type="button" class="sf-tab" data-goto-chapter="2" data-cursor="action"><span>03</span> iMac Win 11</button>
+                <button type="button" class="sf-tab" data-goto-chapter="3" data-cursor="action"><span>04</span> Repairs &amp; CFW</button>
+                <button type="button" class="sf-tab" data-goto-chapter="4" data-cursor="action"><span>05</span> Vibe Coding</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -546,31 +696,36 @@
         <p style="margin:-14px 0 22px;color:var(--muted);font-size:13.5px;max-width:74ch;"><strong>Full honesty:</strong> I am a <strong>vibe coder with very minimal programming knowledge</strong>. The technologies below are the stacks generated and used inside my projects while I directed features, tested on real hardware/phones, spotted bugs, and iterated with AI tools &mdash; not languages I hand-write from scratch.</p>
 
         <div class="matrix">
-          <div class="mx-card reveal" style="--sd:0">
+          <article class="mx-card reveal" style="--sd:0" data-project="stack-power" data-cursor="view" tabindex="0" role="button" aria-label="Inspect Power and PMIC details">
             <img src="assets/icons/paper/settings.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Power &amp; PMIC</h4>
             <p><code>SC2720</code> references, Class-D PA brownout limiter, LDO gating, battery hysteresis.</p>
-          </div>
-          <div class="mx-card reveal" style="--sd:1">
+            <span class="mx-more">Inspect &nearr;</span>
+          </article>
+          <article class="mx-card reveal" style="--sd:1" data-project="stack-io" data-cursor="view" tabindex="0" role="button" aria-label="Inspect Hardware I/O details">
             <img src="assets/icons/paper/con_gb.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Hardware I/O</h4>
             <p>Dual SPI displays, <code>GPIO</code>, <code>/dev/fb0</code> framebuffer, SD <code>CMD25</code>, Arduino Uno.</p>
-          </div>
-          <div class="mx-card reveal" style="--sd:2">
+            <span class="mx-more">Inspect &nearr;</span>
+          </article>
+          <article class="mx-card reveal" style="--sd:2" data-project="stack-arch" data-cursor="view" tabindex="0" role="button" aria-label="Inspect Arch and OS details">
             <img src="assets/icons/paper/con_nds.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Arch &amp; OS</h4>
             <p>ARMv7 deep sleep &amp; VFPv4 state, <code>armhf</code> Clang/LLD, Wayland, Linux rootfs.</p>
-          </div>
-          <div class="mx-card reveal" style="--sd:3">
+            <span class="mx-more">Inspect &nearr;</span>
+          </article>
+          <article class="mx-card reveal" style="--sd:3" data-project="stack-dsp" data-cursor="view" tabindex="0" role="button" aria-label="Inspect Signal Processing details">
             <img src="assets/icons/paper/recording.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Signal Proc.</h4>
             <p>FFT spectral-flux BPM, 3-band crossover, <code>&chi;&sup2;</code> cuts, HPF, ZCR, RMS &amp; LUFS.</p>
-          </div>
-          <div class="mx-card reveal" style="--sd:4">
+            <span class="mx-more">Inspect &nearr;</span>
+          </article>
+          <article class="mx-card reveal" style="--sd:4" data-project="stack-langs" data-cursor="view" tabindex="0" role="button" aria-label="Inspect Project Stacks details">
             <img src="assets/icons/paper/plugins.png" alt="" class="mx-px" aria-hidden="true" />
             <h4>Project Stacks</h4>
             <p>C, C++17, Rust, Go, Python 3, JavaScript, HTML5, CSS3, CMake, Bash (AI-assisted).</p>
-          </div>
+            <span class="mx-more">Inspect &nearr;</span>
+          </article>
         </div>
       </div>
     </section>
@@ -656,6 +811,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=19" defer></script>
+  <script src="script.js?v=21" defer></script>
 </body>
 </html>
