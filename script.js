@@ -809,6 +809,7 @@
   const sfOvRows = sfOverview ? Array.from(sfOverview.querySelectorAll(".sf-ov-row")) : [];
   const sfOvTag = document.getElementById("sfOvTag");
   const sfSlides = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-slide")) : [];
+  const storyActive = () => Boolean(storyRunway && storyFrame && sfSlides.length && window.innerWidth > 680 && window.innerHeight > 440);
   const sfTabs = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-dot, .sf-tab")) : [];
   const sfBarFill = document.getElementById("sfBarFill");
   const sfIdx = document.getElementById("sfIdx");
@@ -1065,6 +1066,14 @@
       navLinks.forEach((a, i) => a.classList.toggle("active", i === activeIdx));
     }
 
+    // 2.5) Always run signature "03 // How It Started" FLIP zoom scroll story regardless of OS reduced-motion flag
+    if (storyActive()) {
+      const r = storyRunway.getBoundingClientRect();
+      const scrollable = Math.max(1, storyRunway.offsetHeight - vh);
+      storyTargetP = Math.max(0, Math.min(1, -r.top / scrollable));
+      wakeStory();
+    }
+
     if (reduced) return;
 
     // 3) Hero multi-depth scroll parallax + smooth copy lift/fade
@@ -1080,14 +1089,6 @@
           heroStickers[i].style.setProperty("--sr", `${(hp * stkRot[i]).toFixed(1)}deg`);
         }
       }
-    }
-
-    // 4) Shared-Element Clip-Path Zoom Timeline ↔ Rich Same-BG Story (03 // How It Started)
-    if (storyRunway && storyFrame && sfSlides.length && window.innerWidth > 680 && vh > 440) {
-      const r = storyRunway.getBoundingClientRect();
-      const scrollable = Math.max(1, storyRunway.offsetHeight - vh);
-      storyTargetP = Math.max(0, Math.min(1, -r.top / scrollable));
-      wakeStory();
     }
 
     // 5) Margin Doodle Scroll-Linked Drift (desktop only for locked 60 FPS on phones)

@@ -36,7 +36,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
   background: var(--bg);
@@ -974,8 +974,8 @@ code {
 .sf-dot:hover { background: rgba(155,75,34,0.55); }
 .sf-dot.is-active { width: 26px; background: var(--copper); }
 
-/* Mobile & reduced-motion graceful vertical stack (kept low so laptops/side-panes still get zoom!) */
-@media (max-width: 680px), (max-height: 440px), (prefers-reduced-motion: reduce) {
+/* Mobile-only vertical stack (desktop, side-panes & OS reduced-motion still get the signature zoom!) */
+@media (max-width: 680px), (max-height: 440px) {
   .story-runway { height: auto; padding: 48px 16px; }
   .story-sticky { position: static; height: auto; padding: 0; overflow: visible; display: block; }
   .sf-overview { position: static; width: 100%; opacity: 1 !important; transform: none !important; filter: none !important; visibility: visible !important; }
