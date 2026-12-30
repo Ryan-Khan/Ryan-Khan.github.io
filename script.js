@@ -133,9 +133,9 @@
       note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Private USB loaders, firmware/calibration dumps, private audio files, and device backups are intentionally excluded."
     },
     "reel-lens": {
-      title: "reel-lens",
-      badges: [["v6.0.0", "copper"], ["VIBE CODED", "soft"], ["6-ENGINE POLYGLOT", ""]],
-      tagline: "AI-assisted, vibe-coded local video analysis studio assigning different languages to different workloads.",
+      title: "Reel Lens v6 — Video Intelligence Studio",
+      badges: [["MIT LICENSE", "copper"], ["v6.0.0", ""], ["6-ENGINE POLYGLOT", ""], ["VIBE CODED", "soft"]],
+      tagline: "Open-source (MIT), zero-API-key polyglot video analyzer assigning six languages to the exact workloads they win.",
       stats: [
         { k: "6", l: "Active Engines" },
         { k: "12 Threads", l: "Rust Release DSP" },
@@ -154,7 +154,7 @@
         { label: "GitHub Repo ↗", href: "https://github.com/Ryan-Khan/reel-lens", kind: "copper", cur: "open" },
         { label: "Release v6.0.0 ↗", href: "https://github.com/Ryan-Khan/reel-lens/releases/latest", kind: "ghost", cur: "open" }
       ],
-      note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Includes automatic Python/NumPy/Pillow fallbacks on machines without Rust/Go/GCC installed. Login/rate-limit gated platforms are never bypassed."
+      note: "MIT-licensed open source — free to use, fork, and build on. Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Includes automatic Python/NumPy/Pillow fallbacks on machines without Rust/Go/GCC installed. Login/rate-limit gated platforms are never bypassed."
     },
     aharvana: {
       title: "aharvana-website",
