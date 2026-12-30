@@ -809,7 +809,7 @@
   const sfOvRows = sfOverview ? Array.from(sfOverview.querySelectorAll(".sf-ov-row")) : [];
   const sfOvTag = document.getElementById("sfOvTag");
   const sfSlides = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-slide")) : [];
-  const storyActive = () => Boolean(storyRunway && storyFrame && sfSlides.length && window.innerWidth > 680 && window.innerHeight > 440);
+  const storyActive = () => Boolean(storyRunway && storyFrame && sfSlides.length && window.innerHeight > 440);
   const sfTabs = storyRunway ? Array.from(storyRunway.querySelectorAll(".sf-dot, .sf-tab")) : [];
   const sfBarFill = document.getElementById("sfBarFill");
   const sfIdx = document.getElementById("sfIdx");

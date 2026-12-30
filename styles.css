@@ -974,14 +974,43 @@ code {
 .sf-dot:hover { background: rgba(155,75,34,0.55); }
 .sf-dot.is-active { width: 26px; background: var(--copper); }
 
-/* Mobile-only vertical stack (desktop, side-panes & OS reduced-motion still get the signature zoom!) */
-@media (max-width: 680px), (max-height: 440px) {
+/* Tiny landscape panes only; phones (incl. iPhone XR 414x896) get the full zoom story! */
+@media (max-height: 440px) {
   .story-runway { height: auto; padding: 48px 16px; }
   .story-sticky { position: static; height: auto; padding: 0; overflow: visible; display: block; }
   .sf-overview { position: static; width: 100%; opacity: 1 !important; transform: none !important; filter: none !important; visibility: visible !important; }
   .sf-ov-row { grid-template-columns: 1fr; gap: 6px; padding: 13px 15px; }
   .sf-ov-row .sf-ov-dot { background: var(--copper); border-color: var(--copper); }
   .story-stage-wrap { display: none; }
+}
+
+/* Portrait Phone Responsive Stage (iPhone XR 414x896 & all modern phones) */
+@media (max-width: 680px) and (min-height: 441px) {
+  .story-runway { height: 460vh; }
+  .story-sticky { height: 100svh; height: 100dvh; }
+  .sf-overview { width: calc(100% - 28px); }
+  .sf-ov-list { gap: 8px; padding-left: 22px; }
+  .sf-ov-row { grid-template-columns: 1fr; gap: 4px; padding: 11px 13px; }
+  .sf-seed { grid-template-columns: 1fr; gap: 4px; padding: 11px 13px; align-content: center; }
+  .sf-inner { padding: 62px 18px 22px; }
+  .sf-reg { display: none; }
+  .sf-wm { font-size: 7.5rem; bottom: -14px; }
+  .sf-slide {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 16px;
+  }
+  .sf-copy { border-left-width: 3px; padding-left: 14px; }
+  .sf-copy h3 { font-size: clamp(1.25rem, 6vw, 1.7rem); margin-bottom: 8px; }
+  .sf-copy p { font-size: 13.5px; line-height: 1.5; margin-bottom: 10px; }
+  .sf-facts { font-size: 12.2px; margin-bottom: 12px; }
+  .sf-visual { display: flex; justify-content: center; max-height: 200px; }
+  .sf-svg { max-width: 210px; max-height: 190px; }
+  .sf-hero-tile { width: 84px; height: 84px; }
+  .sf-hero-tile.lg { width: 96px; height: 96px; }
+  .sf-orb { width: 28px; height: 28px; }
+  .sf-cap { font-size: 9px; bottom: -4px; }
+  .sf-float-meta { padding-bottom: 6px; }
 }
 
 .matrix { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
@@ -1366,9 +1395,6 @@ body.modal-open { overflow: hidden; }
   .nav { display: none; }
 }
 @media (max-width: 680px) {
-  body {
-    overflow-x: clip;
-  }
   body.modal-open {
     overflow: hidden;
     overscroll-behavior: none;
