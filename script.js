@@ -29,11 +29,12 @@
     // Hold KPIs at 0 until the loading screen reveals the page
     kpiEls.forEach(el => { el.textContent = "0"; });
     const repeat = sessionStorage.getItem("rk_seen") === "1";
-    const imgs = Array.from(document.querySelectorAll("img[src]"));
+    // Only track eager / above-the-fold images + fonts so lazy images never stall the bar
+    const imgs = Array.from(document.querySelectorAll("img[src]")).filter(im => im.getAttribute("loading") !== "lazy");
     let loaded = 0;
     let finished = false;
-    const total = Math.max(1, imgs.length);
-    const STAGE = p => p < 30 ? "MOUNTING ICONS.PAK" : p < 60 ? "LOADING BRICKWAY.BIN" : p < 90 ? "WAKING KELA-OS" : "READY";
+    const total = Math.max(1, imgs.length + 1); // +1 for webfonts
+    const STAGE = p => p < 25 ? "LOADING FONTS" : p < 55 ? "MOUNTING ICONS.PAK" : p < 85 ? "RENDERING HERO" : "READY";
     if (ldCount) ldCount.textContent = `0 / ${total}`;
     const finish = () => {
       if (finished) return;
@@ -42,13 +43,17 @@
       if (ldBar) ldBar.style.width = "100%";
       if (ldSub) ldSub.textContent = "READY · 100%";
       if (ldCount) ldCount.textContent = `${total} / ${total}`;
-      setTimeout(() => {
-        loader.classList.add("done");
-        runKpiCount();
-      }, repeat ? 150 : 300);
-      setTimeout(() => loader.remove(), repeat ? 620 : 820);
+      document.body.classList.add("is-loaded");
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          loader.classList.add("done");
+          runKpiCount();
+        }, repeat ? 100 : 200);
+        setTimeout(() => loader.remove(), repeat ? 520 : 720);
+      });
     };
     const tick = () => {
+      if (finished) return;
       loaded++;
       const pct = Math.min(100, Math.round((loaded / total) * 100));
       if (ldBar) ldBar.style.width = pct + "%";
@@ -56,6 +61,12 @@
       if (ldCount) ldCount.textContent = `${Math.min(loaded, total)} / ${total}`;
       if (loaded >= total) finish();
     };
+    // Track fonts first
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(tick, tick);
+    } else {
+      tick();
+    }
     imgs.forEach(im => {
       if (im.complete) tick();
       else {
@@ -63,9 +74,10 @@
         im.addEventListener("error", tick, { once: true });
       }
     });
-    // Safety cap so nobody ever waits long (instant feel on repeat visits)
-    setTimeout(finish, repeat ? 420 : 1500);
+    // Generous safety cap so slow networks still finish cleanly
+    setTimeout(finish, repeat ? 900 : 2600);
   } else if (loader) {
+    document.body.classList.add("is-loaded");
     loader.remove();
   }
 
