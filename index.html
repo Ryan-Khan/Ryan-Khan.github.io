@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=32" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -336,9 +336,6 @@
             <span class="stats">239 Commits &middot; 227 Tags &middot; 24 Releases &middot; 2&#9733;</span>
           </div>
           <p class="card-lead">Hackathon-born <strong>3D browser open-world driving &amp; adventure game</strong> &mdash; <strong>vibe coded with AI tools</strong> (minimal programming knowledge) across sustained 10&ndash;12 hour sessions of directing features, visual polish, and testing.</p>
-          <video class="card-preview" autoplay loop muted playsinline preload="metadata" poster="assets/previews/brickway-poster.webp" aria-label="BRICKWAY 3D gameplay looping clip">
-            <source src="assets/clips/brickway-reel.mp4" type="video/mp4" />
-          </video>
           <ul class="card-list">
             <li><strong>Multi-Chapter World:</strong> Continuous airport journey (<code>BW019</code> to <code>FUNLUND</code>), Midtown driving with traffic signals, walk-in Pit Stop shops with 3D items, voiced opening sequence, and an in-game clamshell flip-phone UI (<code>Tigger 95</code>).</li>
             <li><strong>Iterative Testing &amp; Ports:</strong> Tracked across <strong>227 version tags</strong> and GitHub Milestones (<code>v0.227&ndash;v0.240</code>), regression scripts (<code>f1core.test.js</code>, <code>presentation.test.js</code>, <code>competitive-regression.js</code>), local <code>v0.239</code> builds with <strong>15+ headless <code>.cjs</code> suites</strong>, and an AI-assisted <strong>C++17 / SDL3 / OpenGL</strong> handheld port experiment.</li>
@@ -366,7 +363,6 @@
             <span class="stats">C 720.6 KB &middot; C++ 29 KB &middot; Py 6.6 KB</span>
           </div>
           <p class="card-lead">An AI-assisted, <strong>vibe-coded RAM-resident keypad &amp; dual-display interface</strong> experiment for the commercial Nokia 2660 Flip (Unisoc T107 / <code>UMS9117</code>, <code>SC2720</code> PMIC). Directed and tested iteratively without overwriting factory firmware.</p>
-          <img src="assets/previews/kela-os.png" alt="Kela-OS Dual-Display Nokia 2660 Flip Preview" style="width:100%;height:auto;border-radius:8px;border:1px solid rgba(26,30,29,0.16);margin:10px 0 12px;display:block;" loading="lazy" />
           <ul class="card-list">
             <li><strong>Dual SPI Displays &amp; GPIO:</strong> Targets inner <code>240&times;320 GC9307</code> and outer <code>128&times;160 GC9104</code> panels with zero-flash flip switching (<code>SLPOUT</code> wait, current-before-enable backlight, SPI drain) and hardcoded <code>GPIO 45</code> lid polarity.</li>
             <li><strong>Deep Sleep &amp; Power Safety:</strong> Includes <code>PD_CA7_TOP</code> deep sleep with <strong>VFPv4 register save/restore</strong> so MP3 decoding survives wake cleanly; dual <code>SC2720 RTC</code> (1s) + <code>EIC1</code> wake; ARMv7 <code>WFI</code> idle (<code>GIC IRQ 60</code>); unused <code>LDO_USB33</code>/<code>SDIO</code> gating.</li>
@@ -395,7 +391,6 @@
               <span class="stats">6 Engines &middot; Open Source</span>
             </div>
             <p class="card-lead"><strong>MIT-licensed, zero-API-key</strong> polyglot video intelligence studio &mdash; 6 languages assigned to the workloads they win for YouTube, Shorts, Reels &amp; local MP4s.</p>
-            <img src="assets/previews/reel-lens.webp" alt="reel-lens contact sheet frames and extracted color palette" class="card-preview sm" loading="lazy" />
             <ul class="card-list compact">
               <li><strong>Rust 1.101 (12-thread DSP, LTO):</strong> RGB motion, <code>&chi;&sup2;</code> scene cuts, ZCR, RMS &amp; 3-band audio crossover.</li>
               <li><strong>Pipeline:</strong> Go 1.27 HTTP/2 + goroutine <code>ffmpeg</code> pool, C11 <code>-O3</code> <code>dHash64</code>/<code>popcount</code>, Python FFT BPM/beat-sync &amp; Node.js 22 offline dashboard.</li>
@@ -417,7 +412,6 @@
               <span class="stats">40 Rel &middot; LIVE</span>
             </div>
             <p class="card-lead">First real client project &mdash; <strong>vibe-coded</strong> bilingual (<code>EN &harr; &#2980;&#2990;&#3007;&#2996;&#3021;</code>) storefront for an FSSAI-licensed brand, tuned via real phone tests.</p>
-            <img src="assets/previews/aharvana.webp" alt="AHARVANA brand card and pantry storefront preview" class="card-preview sm" loading="lazy" />
             <ul class="card-list compact">
               <li><strong>Adaptive Engine:</strong> 4-tier GPU/RAM/Save-Data profiler, live FPS thermal governor &amp; 14-device Python auditor.</li>
               <li><strong>Map Overhaul:</strong> Replaced 73 KB / 4,999-vertex live SVG + 5 SMIL loops with 3 baked GPU WebP layers (<code>index.html</code> <strong>&minus;53.3%</strong>).</li>
@@ -441,7 +435,6 @@
               <span class="stats">45/45 Checks</span>
             </div>
             <p class="card-lead"><strong>Vibe-coded</strong> <code>640&times;480</code> handheld game launcher, themes &amp; control center in <strong>C++17 + SDL3</strong> using an AI-configured Clang/LLD <strong><code>armhf</code> cross-compile toolchain</strong>. 45/45 host checks pass; hardware test pending.</p>
-            <img src="assets/previews/r36s.webp" alt="R36S ry@nOS 4.1 PixelPop and Favorites launcher screenshots" class="card-preview sm" loading="lazy" />
             <div class="card-foot">
               <div class="stack"><span>C++17</span><span>SDL3</span><span>CMake</span><span>Clang/LLD</span></div>
               <div class="links"><a href="https://github.com/Ryan-Khan/R36S" target="_blank" rel="noopener" data-cursor="open">GitHub &nearr;</a></div>
@@ -458,7 +451,6 @@
               <span class="stats">38 Rel &middot; LIVE</span>
             </div>
             <p class="card-lead"><strong>Vibe-coded</strong> mobile-first React PWA used by friends for focused study: <strong>Web Worker</strong> timers, offline fallback, account sync, and a scoped <code>2002&ndash;2026</code> marks report noting dataset limits.</p>
-            <img src="assets/previews/jeedex.webp" alt="JEEdex mobile Today and Focus mode real screenshots" class="card-preview sm" loading="lazy" />
             <div class="card-foot">
               <div class="stack"><span>React</span><span>PWA</span><span>Web Workers</span><span>Vercel</span></div>
               <div class="links">
@@ -500,7 +492,6 @@
               <h4 class="lab-h"><img src="assets/icons/paper/system.png" alt="" class="lab-px-icon" aria-hidden="true" />ryanka-os &amp; goodluckos</h4>
               <span class="lab-badge">LOCAL</span>
             </div>
-            <img src="assets/previews/ryanka-os.webp" alt="ryanka-os boot splash screen" class="lab-preview" loading="lazy" />
             <p class="lab-desc">AI-assisted Allwinner A33 (<code>GA36-MB-A33</code>) handheld Linux rootfs overlays, dual-panel support, <code>build_ryanka_os_img.sh</code>, <code>test_controls.py</code>, and <strong><code>ryanka-splash.c</code></strong> &mdash; a zero-dependency C <code>/dev/fb0</code> framebuffer boot bar reading <code>.bgra</code>/<code>.rgb565</code> frames.</p>
             <div class="lab-foot">
               <div class="lab-tags"><span>A33 Linux</span><span>/dev/fb0</span><span>N64 Core</span></div>
@@ -549,7 +540,6 @@
               <h4 class="lab-h"><img src="assets/icons/paper/plugins.png" alt="" class="lab-px-icon" aria-hidden="true" />kennel-win95</h4>
               <span class="lab-badge">LOCAL</span>
             </div>
-            <img src="assets/previews/kennel-win95.webp" alt="kennel-win95 custom pixel icon pack preview" class="lab-preview" loading="lazy" />
             <p class="lab-desc">Retro Windows 95 handheld theme kit bundling pixel font <code>W95FA-v1.008</code>, custom <code>win95_icons</code>, desktop mockups, and automated installers (<code>install_win95_kennel.sh</code>, <code>deploy_over_usb.sh</code>) pushed directly over USB.</p>
             <div class="lab-foot">
               <div class="lab-tags"><span>Win95 UI</span><span>W95FA</span><span>USB</span></div>
@@ -573,11 +563,6 @@
             <div class="lab-top">
               <h4 class="lab-h"><img src="assets/icons/paper/con_snes.png" alt="" class="lab-px-icon" aria-hidden="true" />TIGGER &#2325;&#2366; &#2335;&#2368;&#2357;&#2368;</h4>
               <span class="lab-badge copper" id="tiggerkatv-badge">v3.4</span>
-            </div>
-            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px;">
-              <img src="assets/tiggerkatv/home_cream.png" alt="TiggerKaTV Home" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid rgba(26,30,29,0.2);" loading="lazy" />
-              <img src="assets/tiggerkatv/settings_appearance.png" alt="TiggerKaTV Appearance" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid rgba(26,30,29,0.2);" loading="lazy" />
-              <img src="assets/tiggerkatv/settings_wifi.png" alt="TiggerKaTV Wi-Fi" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;border:1px solid rgba(26,30,29,0.2);" loading="lazy" />
             </div>
             <p class="lab-desc" id="tiggerkatv-desc">Ad-free native Android TV launcher for <strong>Fire TV Stick 4K (<code>mantis</code>)</strong>: bilingual <code>Monocraft</code> + Devanagari header, 13 pixel-art app banners, frosted scroll blur, 4 live themes, and a <strong>7-tab Control Center</strong> with in-app Wi-Fi password &amp; Bluetooth managers.</p>
             <div class="lab-foot">
@@ -976,6 +961,11 @@
       </div>
       <div class="pm-body">
         <div class="pm-stats" id="pmStats"></div>
+        <div class="pm-section" id="pmGalleryWrap" hidden>
+          <h4>// HD GALLERY &amp; CLIPS <span style="opacity:0.65;font-weight:400;">(CLICK ANY IMAGE FOR FULL VIEW)</span></h4>
+          <div id="pmVideoWrap" class="pm-video-wrap" hidden></div>
+          <div class="pm-gallery" id="pmGallery"></div>
+        </div>
         <div class="pm-section">
           <h4>// OVERVIEW</h4>
           <p id="pmDesc"></p>
@@ -993,7 +983,18 @@
     </div>
   </div>
 
+  <!-- Fullscreen HD Image Lightbox (click any modal photo for razor-sharp view) -->
+  <div class="rk-lightbox" id="rkLightbox" aria-hidden="true" role="dialog" aria-label="Fullscreen image viewer">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close fullscreen view">&times;</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous image">&lsaquo;</button>
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next image">&rsaquo;</button>
+    <figure class="lb-fig">
+      <img id="lbImg" src="" alt="" />
+      <figcaption id="lbCap"></figcaption>
+    </figure>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=31" defer></script>
+  <script src="script.js?v=32" defer></script>
 </body>
 </html>

@@ -515,6 +515,118 @@
   const pmCloseBtn = document.getElementById("pmCloseBtn");
   let lastTrigger = null;
 
+  const pmGalleryWrap = document.getElementById("pmGalleryWrap");
+  const pmVideoWrap = document.getElementById("pmVideoWrap");
+  const pmGallery = document.getElementById("pmGallery");
+  const lb = document.getElementById("rkLightbox");
+  const lbImg = document.getElementById("lbImg");
+  const lbCap = document.getElementById("lbCap");
+  const lbClose = document.getElementById("lbClose");
+  const lbPrev = document.getElementById("lbPrev");
+  const lbNext = document.getElementById("lbNext");
+  let lbItems = [];
+  let lbIdx = 0;
+
+  const MODAL_MEDIA = {
+    brickway: {
+      video: "assets/clips/brickway-reel.mp4",
+      poster: "assets/previews/hd/brickway-1.webp",
+      images: [
+        ["assets/previews/hd/brickway-1.webp", "Midtown Evening Rain (1280×720)"],
+        ["assets/previews/hd/brickway-2.webp", "BW19 Boost · 257 km/h"],
+        ["assets/previews/hd/brickway-3.webp", "Midtown Night Rain"],
+        ["assets/previews/hd/brickway-4.webp", "Azure Bay Evening Cockpit"],
+        ["assets/previews/hd/brickway-5.webp", "Airport Evening Runway"],
+        ["assets/previews/hd/brickway-6.webp", "Sunset Jetski & Ocean"]
+      ]
+    },
+    tiggerkatv: {
+      video: "assets/clips/tiggerkatv-reel.mp4",
+      poster: "assets/previews/hd/tiggerkatv-1.webp",
+      images: [
+        ["assets/previews/hd/tiggerkatv-1.webp", "Home · CREAM Theme (1080p)"],
+        ["assets/previews/hd/tiggerkatv-2.webp", "Home · DARK Theme (1080p)"],
+        ["assets/previews/hd/tiggerkatv-3.webp", "Frosted Bokeh Scroll Blur"],
+        ["assets/previews/hd/tiggerkatv-4.webp", "Control Center · Appearance"],
+        ["assets/previews/hd/tiggerkatv-5.webp", "In-App Wi-Fi Password Manager"],
+        ["assets/previews/hd/tiggerkatv-6.webp", "R36S-Style Boot Splash"]
+      ]
+    },
+    r36s: {
+      video: "assets/clips/r36s-reel.mp4",
+      poster: "assets/previews/hd/r36s-1.webp",
+      images: [
+        ["assets/previews/hd/r36s-1.webp", "PixelPop Home"],
+        ["assets/previews/hd/r36s-2.webp", "Favorites · Tigger Theme"],
+        ["assets/previews/hd/r36s-3.webp", "Pine Forest Home"],
+        ["assets/previews/hd/r36s-4.webp", "Nokia CRT Boot Screen"]
+      ]
+    },
+    "kela-os": {
+      images: [
+        ["assets/previews/hd/kela-1.webp", "Nokia 2660 Flip Dual-Display UI"]
+      ]
+    },
+    "reel-lens": {
+      images: [
+        ["assets/previews/hd/reel-lens-1.webp", "Analyzed Contact Frames + Palette Barcode"],
+        ["assets/previews/hd/reel-lens-2.webp", "Source Video Thumbnail Analysis"]
+      ]
+    },
+    aharvana: {
+      images: [
+        ["assets/previews/hd/aharvana-1.webp", "AHARVANA Brand Card"],
+        ["assets/previews/hd/aharvana-2.webp", "Whole-Foods Pantry Assortment"]
+      ]
+    },
+    jeedex: {
+      images: [
+        ["assets/previews/hd/jeedex-1.webp", "Mobile Today & Focus Mode PWA"]
+      ]
+    },
+    "ryanka-os": {
+      images: [
+        ["assets/previews/hd/ryanka-1.webp", "ryanka-os Framebuffer Boot Splash"]
+      ]
+    },
+    "kennel-win95": {
+      images: [
+        ["assets/previews/hd/win95-1.webp", "Custom Win95 Pixel Icon Pack"]
+      ]
+    }
+  };
+
+  const renderLightbox = () => {
+    if (!lb || !lbImg || !lbItems.length) return;
+    const [src, cap] = lbItems[lbIdx];
+    lbImg.src = src;
+    lbImg.alt = cap;
+    if (lbCap) lbCap.textContent = `${cap}  ·  ${lbIdx + 1} / ${lbItems.length}`;
+    if (lbPrev) lbPrev.hidden = lbItems.length < 2;
+    if (lbNext) lbNext.hidden = lbItems.length < 2;
+  };
+  const openLightbox = (items, idx) => {
+    lbItems = items;
+    lbIdx = idx;
+    renderLightbox();
+    lb?.classList.add("open");
+    lb?.setAttribute("aria-hidden", "false");
+  };
+  const closeLightbox = () => {
+    lb?.classList.remove("open");
+    lb?.setAttribute("aria-hidden", "true");
+  };
+  lbClose?.addEventListener("click", closeLightbox);
+  lb?.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+  lbPrev?.addEventListener("click", () => { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; renderLightbox(); });
+  lbNext?.addEventListener("click", () => { lbIdx = (lbIdx + 1) % lbItems.length; renderLightbox(); });
+  document.addEventListener("keydown", e => {
+    if (!lb?.classList.contains("open")) return;
+    if (e.key === "Escape") closeLightbox();
+    else if (e.key === "ArrowLeft" && lbItems.length > 1) { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; renderLightbox(); }
+    else if (e.key === "ArrowRight" && lbItems.length > 1) { lbIdx = (lbIdx + 1) % lbItems.length; renderLightbox(); }
+  });
+
   const openProject = (id, triggerEl) => {
     const p = PROJECTS[id];
     if (!p || !backdrop) return;
@@ -526,6 +638,31 @@
       `<a href="${l.href}" target="_blank" rel="noopener" class="btn btn-${l.kind}" data-cursor="${l.cur || "open"}">${l.label}</a>`
     ).join("");
     pmStats.innerHTML = p.stats.map(s => `<div class="pm-stat"><strong>${s.k}</strong><span>${s.l}</span></div>`).join("");
+
+    // Populate sharp HD gallery ONLY inside popup modal
+    const media = MODAL_MEDIA[id];
+    if (pmGalleryWrap && pmGallery && pmVideoWrap && media) {
+      pmGalleryWrap.hidden = false;
+      if (media.video) {
+        pmVideoWrap.hidden = false;
+        pmVideoWrap.innerHTML = `<video autoplay loop muted playsinline preload="metadata" poster="${media.poster || ""}"><source src="${media.video}" type="video/mp4" /></video>`;
+      } else {
+        pmVideoWrap.hidden = true;
+        pmVideoWrap.innerHTML = "";
+      }
+      const imgs = media.images || [];
+      pmGallery.innerHTML = imgs.map(([src, cap], i) =>
+        `<button type="button" class="pm-thumb" data-lb-idx="${i}" aria-label="View ${cap} fullscreen"><img src="${src}" alt="${cap}" loading="lazy" /><span>${cap}</span></button>`
+      ).join("");
+      pmGallery.querySelectorAll(".pm-thumb").forEach(btn => {
+        btn.addEventListener("click", () => openLightbox(imgs, Number(btn.dataset.lbIdx)));
+      });
+    } else if (pmGalleryWrap) {
+      pmGalleryWrap.hidden = true;
+      if (pmVideoWrap) { pmVideoWrap.innerHTML = ""; pmVideoWrap.hidden = true; }
+      if (pmGallery) pmGallery.innerHTML = "";
+    }
+
     pmDesc.textContent = p.desc;
     pmHighlights.innerHTML = p.highlights.map(h => `<li>${h}</li>`).join("");
     pmStack.innerHTML = p.stack.map(s => `<span>${s}</span>`).join("");
@@ -542,6 +679,8 @@
 
   const closeProject = () => {
     if (!backdrop || !backdrop.classList.contains("open")) return;
+    if (lb?.classList.contains("open")) { closeLightbox(); return; }
+    if (pmVideoWrap) { pmVideoWrap.innerHTML = ""; pmVideoWrap.hidden = true; }
     backdrop.classList.remove("open");
     backdrop.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
@@ -553,7 +692,7 @@
     if (footLinks) {
       const hint = document.createElement("span");
       hint.className = "card-more";
-      hint.textContent = "Details ↗";
+      hint.textContent = MODAL_MEDIA[card.dataset.project] ? "Photos & Details ↗" : "Details ↗";
       footLinks.prepend(hint);
     }
     card.addEventListener("click", e => {
