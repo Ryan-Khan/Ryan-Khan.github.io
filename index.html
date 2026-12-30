@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -298,6 +298,7 @@
             <span class="stats">239 Commits &middot; 227 Tags &middot; 24 Releases &middot; 2&#9733;</span>
           </div>
           <p class="card-lead">Hackathon-born <strong>3D browser open-world driving &amp; adventure game</strong> &mdash; <strong>vibe coded with AI tools</strong> (minimal programming knowledge) across sustained 10&ndash;12 hour sessions of directing features, visual polish, and testing.</p>
+          <img src="assets/previews/brickway.png" alt="BRICKWAY 3D Open-World Game Preview" style="width:100%;height:auto;border-radius:8px;border:1px solid rgba(26,30,29,0.16);margin:10px 0 12px;display:block;" loading="lazy" />
           <ul class="card-list">
             <li><strong>Multi-Chapter World:</strong> Continuous airport journey (<code>BW019</code> to <code>FUNLUND</code>), Midtown driving with traffic signals, walk-in Pit Stop shops with 3D items, voiced opening sequence, and an in-game clamshell flip-phone UI (<code>Tigger 95</code>).</li>
             <li><strong>Iterative Testing &amp; Ports:</strong> Tracked across <strong>227 version tags</strong> and GitHub Milestones (<code>v0.227&ndash;v0.240</code>), regression scripts (<code>f1core.test.js</code>, <code>presentation.test.js</code>, <code>competitive-regression.js</code>), local <code>v0.239</code> builds with <strong>15+ headless <code>.cjs</code> suites</strong>, and an AI-assisted <strong>C++17 / SDL3 / OpenGL</strong> handheld port experiment.</li>
@@ -325,6 +326,7 @@
             <span class="stats">C 720.6 KB &middot; C++ 29 KB &middot; Py 6.6 KB</span>
           </div>
           <p class="card-lead">An AI-assisted, <strong>vibe-coded RAM-resident keypad &amp; dual-display interface</strong> experiment for the commercial Nokia 2660 Flip (Unisoc T107 / <code>UMS9117</code>, <code>SC2720</code> PMIC). Directed and tested iteratively without overwriting factory firmware.</p>
+          <img src="assets/previews/kela-os.png" alt="Kela-OS Dual-Display Nokia 2660 Flip Preview" style="width:100%;height:auto;border-radius:8px;border:1px solid rgba(26,30,29,0.16);margin:10px 0 12px;display:block;" loading="lazy" />
           <ul class="card-list">
             <li><strong>Dual SPI Displays &amp; GPIO:</strong> Targets inner <code>240&times;320 GC9307</code> and outer <code>128&times;160 GC9104</code> panels with zero-flash flip switching (<code>SLPOUT</code> wait, current-before-enable backlight, SPI drain) and hardcoded <code>GPIO 45</code> lid polarity.</li>
             <li><strong>Deep Sleep &amp; Power Safety:</strong> Includes <code>PD_CA7_TOP</code> deep sleep with <strong>VFPv4 register save/restore</strong> so MP3 decoding survives wake cleanly; dual <code>SC2720 RTC</code> (1s) + <code>EIC1</code> wake; ARMv7 <code>WFI</code> idle (<code>GIC IRQ 60</code>); unused <code>LDO_USB33</code>/<code>SDIO</code> gating.</li>
@@ -945,6 +947,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=28" defer></script>
+  <script src="script.js?v=29" defer></script>
 </body>
 </html>
