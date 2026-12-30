@@ -876,10 +876,10 @@
     }
   };
 
-  // Lightweight AHARVANA-style device tier profiling (keeps iPhone XR & 2 GB Android silky!)
+  // Only throttle ultra-low-end devices (<=2 GB RAM or <=2 cores); keep smooth GPU scroll FX on modern phones!
   const mem = navigator.deviceMemory || 8;
   const cores = navigator.hardwareConcurrency || 8;
-  const isLite = !finePtr || mem <= 4 || cores <= 4;
+  const isLite = mem <= 2 || cores <= 2;
   document.documentElement.dataset.tier = reduced ? "reduced" : (isLite ? "lite" : "full");
 
   const RING_CIRC = 119.38;
