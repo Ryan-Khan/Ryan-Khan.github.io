@@ -1366,9 +1366,8 @@ body.modal-open { overflow: hidden; }
   .nav { display: none; }
 }
 @media (max-width: 680px) {
-  html, body {
+  body {
     overflow-x: clip;
-    -webkit-overflow-scrolling: touch;
   }
   body.modal-open {
     overflow: hidden;
