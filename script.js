@@ -192,6 +192,29 @@
       ],
       note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). ARMhf cross-compiled build and all 45 host checks pass. Target hardware testing on physical R36S is explicitly pending."
     },
+    tiggerkatv: {
+      title: "TIGGER का टीवी (TiggerKaTV)",
+      badges: [["ANDROID TV", "copper"], ["FIRE OS 6", "soft"], ["v3.4 LIVE", ""]],
+      tagline: "Native ad-free Fire TV Stick 4K launcher with pixel-art icons, frosted bokeh scroll blur & 7-tab Control Center.",
+      stats: [
+        { k: "3.7 MB", l: "Signed APK" },
+        { k: "13", l: "Pixel Banners" },
+        { k: "7 Tabs", l: "Control Center" },
+        { k: "4", l: "Live Themes" }
+      ],
+      desc: "Built for an Amazon Fire TV Stick 4K (1st Gen, mantis / Fire OS 6.7.1.1) to replace the sluggish, ad-heavy stock UI with a fast Apple TV-inspired archival pixel launcher. Zero external dependencies, zero telemetry, zero paywalls.",
+      highlights: [
+        "<strong>Bilingual Archival UI:</strong> <code>TIGGER</code> in <code>Monocraft</code> + <code>का टीवी</code> in <code>Noto Sans Devanagari Bold</code> over 4 borderless wallpapers (CREAM, DARK, MONO BLK, MONO WHT) with smooth frosted bokeh scroll blur.",
+        "<strong>Full 7-Tab Control Center:</strong> In-app Appearance switcher, live Display &amp; Motion toggles, <strong>in-app Wi-Fi scan + password connect</strong>, <strong>Bluetooth radio &amp; paired devices</strong>, Installed Apps launcher, System telemetry, and OLED black Sleep standby.",
+        "<strong>Fire TV Remote Ready:</strong> Auto-heals Bluetooth on launch, preserves focus on every toggle, and maps remote media keys to Theme, Control Center, Apps, and Sleep."
+      ],
+      stack: ["Java", "Android SDK 25", "Monocraft", "Devanagari", "Wi-Fi/BT APIs", "ADB"],
+      links: [
+        { label: "GitHub Repo & APK ↗", href: "https://github.com/Ryan-Khan/TiggerKaTV", kind: "copper", cur: "open" },
+        { label: "Download APK ↗", href: "https://github.com/Ryan-Khan/TiggerKaTV/raw/main/TiggerKaTV.apk", kind: "ghost", cur: "open" }
+      ],
+      note: "Auto-synced live from github.com/Ryan-Khan/TiggerKaTV on every page load."
+    },
     jeedex: {
       title: "JEEdex",
       badges: [["EDTECH PWA", "copper"], ["VIBE CODED", "soft"], ["v8.8", ""]],
@@ -1062,4 +1085,54 @@
     window.addEventListener("pointerup", end, { passive: true });
     window.addEventListener("pointercancel", end, { passive: true });
   }
+})();
+
+/* === Live GitHub Auto-Sync (updates automatically on every git push to @Ryan-Khan) === */
+(function initLiveGitHubSync() {
+  const listEl = document.getElementById("live-gh-list");
+  const statusEl = document.getElementById("live-gh-status");
+  if (!listEl || !statusEl) return;
+
+  function fmtAgo(iso) {
+    const mins = Math.max(1, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
+    if (mins < 60) return mins + "m ago";
+    const hrs = Math.round(mins / 60);
+    if (hrs < 48) return hrs + "h ago";
+    return Math.round(hrs / 24) + "d ago";
+  }
+
+  fetch("https://api.github.com/users/Ryan-Khan/repos?sort=pushed&per_page=6")
+    .then(r => {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    })
+    .then(repos => {
+      const own = repos.filter(r => !r.fork).slice(0, 6);
+      statusEl.textContent = "UPDATED " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      listEl.innerHTML = own.map(r => `
+        <a href="${r.html_url}" target="_blank" rel="noopener"
+           style="display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid rgba(26,30,29,0.22);border-radius:8px;text-decoration:none;color:inherit;background:rgba(255,255,255,0.45);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-family:'Monocraft',monospace;font-size:0.78rem;">${r.name}</strong>
+            <span style="font-family:'Monocraft',monospace;font-size:0.66rem;opacity:0.68;">${fmtAgo(r.pushed_at)}</span>
+          </div>
+          <span style="font-size:0.74rem;opacity:0.8;line-height:1.35;">${(r.description || "Latest push on GitHub").slice(0, 82)}</span>
+        </a>
+      `).join("");
+    })
+    .catch(() => {
+      statusEl.textContent = "LIVE FEED OFFLINE";
+    });
+
+  // Also pull latest commit message for TiggerKaTV card badge!
+  fetch("https://api.github.com/repos/Ryan-Khan/TiggerKaTV/commits?per_page=1")
+    .then(r => r.ok ? r.json() : null)
+    .then(data => {
+      if (!Array.isArray(data) || !data[0]) return;
+      const msg = (data[0].commit && data[0].commit.message || "").split("\n")[0];
+      const badge = document.getElementById("tiggerkatv-badge");
+      const m = msg.match(/v\d+\.\d+/i);
+      if (badge && m) badge.textContent = m[0];
+    })
+    .catch(() => {});
 })();
