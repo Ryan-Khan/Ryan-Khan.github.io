@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -286,6 +286,44 @@
           </div>
         </div>
 
+        <!-- LIVE // Interactive Playable Trials & Looping Clips -->
+        <div class="live-stage reveal" id="liveStage" aria-label="Live playable trials and running clips">
+          <div class="live-head">
+            <div class="live-title">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span>LIVE // TRIALS &amp; RUNNING CLIPS</span>
+            </div>
+            <div class="live-tabs" role="tablist" aria-label="Select live demo">
+              <button type="button" class="live-tab is-active" data-live="brickway" data-cursor="play">BRICKWAY</button>
+              <button type="button" class="live-tab" data-live="tiggerkatv" data-cursor="view">TIGGER का टीवी</button>
+              <button type="button" class="live-tab" data-live="r36s" data-cursor="view">R36S OS</button>
+              <button type="button" class="live-tab" data-live="aharvana" data-cursor="open">AHARVANA</button>
+              <button type="button" class="live-tab" data-live="jeedex" data-cursor="open">JEEdex</button>
+            </div>
+          </div>
+          <div class="live-viewport" id="liveViewport">
+            <video id="liveVideo" class="live-media is-on" autoplay loop muted playsinline preload="metadata" poster="assets/previews/brickway-poster.webp">
+              <source src="assets/clips/brickway-reel.mp4" type="video/mp4" />
+            </video>
+            <img id="livePoster" class="live-media" src="assets/previews/aharvana.webp" alt="Live project preview" loading="lazy" />
+            <div id="liveFrameHost" class="live-frame-host" hidden></div>
+            <div class="live-overlay" id="liveOverlay">
+              <div class="live-caption">
+                <strong id="liveName">BRICKWAY &middot; 3D Open-World Game</strong>
+                <span id="liveSub">Looping reel of 8 real gameplay builds &mdash; click to play the live browser trial inside this frame.</span>
+              </div>
+              <div class="live-actions">
+                <button type="button" class="btn btn-copper live-launch" id="liveLaunchBtn" data-cursor="play">Launch Live Trial &#9654;</button>
+                <a id="liveExternal" href="https://brickway.embarko.app/" target="_blank" rel="noopener" class="btn btn-outline-light" data-cursor="open">Fullscreen &nearr;</a>
+              </div>
+            </div>
+          </div>
+          <div class="live-bar">
+            <span id="liveStatus">REEL ACTIVE &bull; 8 REAL GAMEPLAY SHOTS</span>
+            <button type="button" class="live-reset" id="liveResetBtn" hidden>&times; Back to Clip</button>
+          </div>
+        </div>
+
         <!-- #1 HERO FLAGSHIP: BRICKWAY -->
         <article class="card card-hero tilt-card reveal" data-cat="games-web" data-project="brickway" data-cursor="play" tabindex="0" role="button" aria-label="Open BRICKWAY details">
           <div class="card-top">
@@ -298,7 +336,9 @@
             <span class="stats">239 Commits &middot; 227 Tags &middot; 24 Releases &middot; 2&#9733;</span>
           </div>
           <p class="card-lead">Hackathon-born <strong>3D browser open-world driving &amp; adventure game</strong> &mdash; <strong>vibe coded with AI tools</strong> (minimal programming knowledge) across sustained 10&ndash;12 hour sessions of directing features, visual polish, and testing.</p>
-          <img src="assets/previews/brickway.png" alt="BRICKWAY 3D Open-World Game Preview" style="width:100%;height:auto;border-radius:8px;border:1px solid rgba(26,30,29,0.16);margin:10px 0 12px;display:block;" loading="lazy" />
+          <video class="card-preview" autoplay loop muted playsinline preload="metadata" poster="assets/previews/brickway-poster.webp" aria-label="BRICKWAY 3D gameplay looping clip">
+            <source src="assets/clips/brickway-reel.mp4" type="video/mp4" />
+          </video>
           <ul class="card-list">
             <li><strong>Multi-Chapter World:</strong> Continuous airport journey (<code>BW019</code> to <code>FUNLUND</code>), Midtown driving with traffic signals, walk-in Pit Stop shops with 3D items, voiced opening sequence, and an in-game clamshell flip-phone UI (<code>Tigger 95</code>).</li>
             <li><strong>Iterative Testing &amp; Ports:</strong> Tracked across <strong>227 version tags</strong> and GitHub Milestones (<code>v0.227&ndash;v0.240</code>), regression scripts (<code>f1core.test.js</code>, <code>presentation.test.js</code>, <code>competitive-regression.js</code>), local <code>v0.239</code> builds with <strong>15+ headless <code>.cjs</code> suites</strong>, and an AI-assisted <strong>C++17 / SDL3 / OpenGL</strong> handheld port experiment.</li>
@@ -354,6 +394,7 @@
               <span class="stats">6 Engines</span>
             </div>
             <p class="card-lead"><strong>Vibe-coded</strong> zero-API-key video analysis tool built with AI coding tools to assign different languages to different tasks.</p>
+            <img src="assets/previews/reel-lens.webp" alt="reel-lens contact sheet frames and extracted color palette" class="card-preview sm" loading="lazy" />
             <ul class="card-list compact">
               <li><strong>Rust 1.101 (12-thread DSP, LTO):</strong> RGB motion, <code>&chi;&sup2;</code> scene cuts, ZCR, RMS &amp; 3-band audio crossover.</li>
               <li><strong>Pipeline:</strong> Go 1.27 HTTP/2 + goroutine <code>ffmpeg</code> pool, C11 <code>-O3</code> <code>dHash64</code>/<code>popcount</code>, Python FFT BPM/beat-sync &amp; Node.js 22 offline dashboard.</li>
@@ -375,6 +416,7 @@
               <span class="stats">40 Rel &middot; LIVE</span>
             </div>
             <p class="card-lead">First real client project &mdash; <strong>vibe-coded</strong> bilingual (<code>EN &harr; &#2980;&#2990;&#3007;&#2996;&#3021;</code>) storefront for an FSSAI-licensed brand, tuned via real phone tests.</p>
+            <img src="assets/previews/aharvana.webp" alt="AHARVANA brand card and pantry storefront preview" class="card-preview sm" loading="lazy" />
             <ul class="card-list compact">
               <li><strong>Adaptive Engine:</strong> 4-tier GPU/RAM/Save-Data profiler, live FPS thermal governor &amp; 14-device Python auditor.</li>
               <li><strong>Map Overhaul:</strong> Replaced 73 KB / 4,999-vertex live SVG + 5 SMIL loops with 3 baked GPU WebP layers (<code>index.html</code> <strong>&minus;53.3%</strong>).</li>
@@ -398,6 +440,7 @@
               <span class="stats">45/45 Checks</span>
             </div>
             <p class="card-lead"><strong>Vibe-coded</strong> <code>640&times;480</code> handheld game launcher, themes &amp; control center in <strong>C++17 + SDL3</strong> using an AI-configured Clang/LLD <strong><code>armhf</code> cross-compile toolchain</strong>. 45/45 host checks pass; hardware test pending.</p>
+            <img src="assets/previews/r36s.webp" alt="R36S ry@nOS 4.1 PixelPop and Favorites launcher screenshots" class="card-preview sm" loading="lazy" />
             <div class="card-foot">
               <div class="stack"><span>C++17</span><span>SDL3</span><span>CMake</span><span>Clang/LLD</span></div>
               <div class="links"><a href="https://github.com/Ryan-Khan/R36S" target="_blank" rel="noopener" data-cursor="open">GitHub &nearr;</a></div>
@@ -414,6 +457,7 @@
               <span class="stats">38 Rel &middot; LIVE</span>
             </div>
             <p class="card-lead"><strong>Vibe-coded</strong> mobile-first React PWA used by friends for focused study: <strong>Web Worker</strong> timers, offline fallback, account sync, and a scoped <code>2002&ndash;2026</code> marks report noting dataset limits.</p>
+            <img src="assets/previews/jeedex.webp" alt="JEEdex mobile Today and Focus mode real screenshots" class="card-preview sm" loading="lazy" />
             <div class="card-foot">
               <div class="stack"><span>React</span><span>PWA</span><span>Web Workers</span><span>Vercel</span></div>
               <div class="links">
@@ -455,6 +499,7 @@
               <h4 class="lab-h"><img src="assets/icons/paper/system.png" alt="" class="lab-px-icon" aria-hidden="true" />ryanka-os &amp; goodluckos</h4>
               <span class="lab-badge">LOCAL</span>
             </div>
+            <img src="assets/previews/ryanka-os.webp" alt="ryanka-os boot splash screen" class="lab-preview" loading="lazy" />
             <p class="lab-desc">AI-assisted Allwinner A33 (<code>GA36-MB-A33</code>) handheld Linux rootfs overlays, dual-panel support, <code>build_ryanka_os_img.sh</code>, <code>test_controls.py</code>, and <strong><code>ryanka-splash.c</code></strong> &mdash; a zero-dependency C <code>/dev/fb0</code> framebuffer boot bar reading <code>.bgra</code>/<code>.rgb565</code> frames.</p>
             <div class="lab-foot">
               <div class="lab-tags"><span>A33 Linux</span><span>/dev/fb0</span><span>N64 Core</span></div>
@@ -503,6 +548,7 @@
               <h4 class="lab-h"><img src="assets/icons/paper/plugins.png" alt="" class="lab-px-icon" aria-hidden="true" />kennel-win95</h4>
               <span class="lab-badge">LOCAL</span>
             </div>
+            <img src="assets/previews/kennel-win95.webp" alt="kennel-win95 custom pixel icon pack preview" class="lab-preview" loading="lazy" />
             <p class="lab-desc">Retro Windows 95 handheld theme kit bundling pixel font <code>W95FA-v1.008</code>, custom <code>win95_icons</code>, desktop mockups, and automated installers (<code>install_win95_kennel.sh</code>, <code>deploy_over_usb.sh</code>) pushed directly over USB.</p>
             <div class="lab-foot">
               <div class="lab-tags"><span>Win95 UI</span><span>W95FA</span><span>USB</span></div>
@@ -947,6 +993,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=29" defer></script>
+  <script src="script.js?v=30" defer></script>
 </body>
 </html>

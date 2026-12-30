@@ -1148,3 +1148,155 @@
     })
     .catch(() => {});
 })();
+
+/* === Live Playable Trials & Looping Clip Stage === */
+(function initLiveStage() {
+  const stage = document.getElementById("liveStage");
+  if (!stage) return;
+
+  const DEMOS = {
+    brickway: {
+      name: "BRICKWAY · 3D Open-World Game",
+      sub: "Looping reel of 8 real gameplay builds — click Launch to play the live browser trial right inside this frame.",
+      status: "REEL ACTIVE • 8 REAL GAMEPLAY SHOTS",
+      video: "assets/clips/brickway-reel.mp4",
+      poster: "assets/previews/brickway-poster.webp",
+      iframe: "https://brickway.embarko.app/",
+      external: "https://brickway.embarko.app/",
+      cta: "Launch Live Trial ▶",
+      extLabel: "Fullscreen ↗"
+    },
+    tiggerkatv: {
+      name: "TIGGER का टीवी · Fire TV Stick 4K OS",
+      sub: "Real device captures from Fire OS 6.7.1.1: boot splash, CREAM & DARK themes, frosted scroll blur, Wi-Fi password & Bluetooth UI.",
+      status: "DEVICE REEL • 7 REAL FIRE TV CAPTURES",
+      video: "assets/clips/tiggerkatv-reel.mp4",
+      poster: "assets/previews/tiggerkatv-poster.webp",
+      iframe: null,
+      external: "https://github.com/Ryan-Khan/TiggerKaTV",
+      cta: null,
+      extLabel: "View Repo & Gallery ↗"
+    },
+    r36s: {
+      name: "R36S (ry@nOS 4.1) · Handheld Launcher",
+      sub: "640×480 C++17 + SDL3 handheld UI reel: Nokia CRT boot splash, Pine, PixelPop, GameBoy themes & Favorites.",
+      status: "UI REEL • 6 REAL R36S CAPTURES",
+      video: "assets/clips/r36s-reel.mp4",
+      poster: "assets/previews/r36s-poster.webp",
+      iframe: null,
+      external: "https://github.com/Ryan-Khan/R36S",
+      cta: null,
+      extLabel: "View Repo ↗"
+    },
+    aharvana: {
+      name: "AHARVANA · Live Bilingual Storefront",
+      sub: "First real client build — EN ↔ தமிழ் storefront tuned on real phones. Click Launch to open the live site inline.",
+      status: "LIVE SITE READY • CLICK TO LOAD INLINE",
+      video: null,
+      poster: "assets/previews/aharvana.webp",
+      iframe: "https://ryan-khan.github.io/aharvana-website/",
+      external: "https://ryan-khan.github.io/aharvana-website/",
+      cta: "Open Live Preview ▶",
+      extLabel: "Fullscreen ↗"
+    },
+    jeedex: {
+      name: "JEEdex · Live Study PWA",
+      sub: "Mobile-first study tracker & Web Worker focus timers. Click Launch to try the live Vercel app inline.",
+      status: "LIVE PWA READY • CLICK TO LOAD INLINE",
+      video: null,
+      poster: "assets/previews/jeedex.webp",
+      iframe: "https://jeedex.vercel.app",
+      external: "https://jeedex.vercel.app",
+      cta: "Launch Live App ▶",
+      extLabel: "Fullscreen ↗"
+    }
+  };
+
+  const tabs = stage.querySelectorAll(".live-tab[data-live]");
+  const videoEl = document.getElementById("liveVideo");
+  const posterEl = document.getElementById("livePoster");
+  const frameHost = document.getElementById("liveFrameHost");
+  const overlayEl = document.getElementById("liveOverlay");
+  const nameEl = document.getElementById("liveName");
+  const subEl = document.getElementById("liveSub");
+  const launchBtn = document.getElementById("liveLaunchBtn");
+  const extEl = document.getElementById("liveExternal");
+  const statusEl = document.getElementById("liveStatus");
+  const resetBtn = document.getElementById("liveResetBtn");
+
+  let activeKey = "brickway";
+
+  function clearIframe() {
+    if (frameHost) {
+      frameHost.innerHTML = "";
+      frameHost.hidden = true;
+    }
+    if (overlayEl) overlayEl.classList.remove("is-hidden");
+    if (resetBtn) resetBtn.hidden = true;
+  }
+
+  function showDemo(key) {
+    const d = DEMOS[key];
+    if (!d) return;
+    activeKey = key;
+    clearIframe();
+
+    tabs.forEach(t => t.classList.toggle("is-active", t.dataset.live === key));
+    if (nameEl) nameEl.textContent = d.name;
+    if (subEl) subEl.textContent = d.sub;
+    if (statusEl) statusEl.textContent = d.status;
+    if (extEl) {
+      extEl.href = d.external;
+      extEl.textContent = d.extLabel;
+    }
+    if (launchBtn) {
+      if (d.iframe) {
+        launchBtn.hidden = false;
+        launchBtn.textContent = d.cta || "Launch Live ▶";
+      } else {
+        launchBtn.hidden = true;
+      }
+    }
+
+    if (d.video && videoEl) {
+      posterEl?.classList.remove("is-on");
+      videoEl.poster = d.poster;
+      const src = videoEl.querySelector("source");
+      if (src && src.getAttribute("src") !== d.video) {
+        src.setAttribute("src", d.video);
+        videoEl.load();
+      }
+      videoEl.classList.add("is-on");
+      videoEl.play().catch(() => {});
+    } else if (posterEl) {
+      videoEl?.pause();
+      videoEl?.classList.remove("is-on");
+      posterEl.src = d.poster;
+      posterEl.classList.add("is-on");
+    }
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener("click", () => showDemo(btn.dataset.live));
+  });
+
+  launchBtn?.addEventListener("click", () => {
+    const d = DEMOS[activeKey];
+    if (!d || !d.iframe || !frameHost) return;
+    videoEl?.pause();
+    const ifr = document.createElement("iframe");
+    ifr.src = d.iframe;
+    ifr.title = d.name;
+    ifr.loading = "eager";
+    ifr.allow = "fullscreen; autoplay; gamepad; clipboard-write";
+    ifr.referrerPolicy = "no-referrer-when-downgrade";
+    frameHost.innerHTML = "";
+    frameHost.appendChild(ifr);
+    frameHost.hidden = false;
+    overlayEl?.classList.add("is-hidden");
+    if (resetBtn) resetBtn.hidden = false;
+    if (statusEl) statusEl.textContent = "LIVE EMBED RUNNING • " + d.name.toUpperCase();
+  });
+
+  resetBtn?.addEventListener("click", () => showDemo(activeKey));
+})();
