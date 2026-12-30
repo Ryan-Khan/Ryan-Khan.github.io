@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=33" />
+  <link rel="stylesheet" href="styles.css?v=34" />
 </head>
 <body>
   <!-- Retro Archival Preloader (32 floating duotone icons + status line + live preload) -->
@@ -283,44 +283,6 @@
             <button type="button" class="pill" data-filter="games-web" data-cursor="action">Games &amp; Web</button>
             <button type="button" class="pill" data-filter="hardware" data-cursor="action">Hardware &amp; OS</button>
             <button type="button" class="pill" data-filter="systems" data-cursor="action">DSP &amp; Tools</button>
-          </div>
-        </div>
-
-        <!-- LIVE // Interactive Playable Trials & Looping Clips -->
-        <div class="live-stage reveal" id="liveStage" aria-label="Live playable trials and running clips">
-          <div class="live-head">
-            <div class="live-title">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span>LIVE // TRIALS &amp; RUNNING CLIPS</span>
-            </div>
-            <div class="live-tabs" role="tablist" aria-label="Select live demo">
-              <button type="button" class="live-tab is-active" data-live="brickway" data-cursor="play">BRICKWAY</button>
-              <button type="button" class="live-tab" data-live="tiggerkatv" data-cursor="view">TIGGER का टीवी</button>
-              <button type="button" class="live-tab" data-live="r36s" data-cursor="view">R36S OS</button>
-              <button type="button" class="live-tab" data-live="aharvana" data-cursor="open">AHARVANA</button>
-              <button type="button" class="live-tab" data-live="jeedex" data-cursor="open">JEEdex</button>
-            </div>
-          </div>
-          <div class="live-viewport" id="liveViewport">
-            <video id="liveVideo" class="live-media is-on" autoplay loop muted playsinline preload="metadata" poster="assets/previews/brickway-poster.webp">
-              <source src="assets/clips/brickway-reel.mp4" type="video/mp4" />
-            </video>
-            <img id="livePoster" class="live-media" src="assets/previews/aharvana.webp" alt="Live project preview" loading="lazy" />
-            <div id="liveFrameHost" class="live-frame-host" hidden></div>
-            <div class="live-overlay" id="liveOverlay">
-              <div class="live-caption">
-                <strong id="liveName">BRICKWAY &middot; 3D Open-World Game</strong>
-                <span id="liveSub">Looping reel of 8 real gameplay builds &mdash; click to play the live browser trial inside this frame.</span>
-              </div>
-              <div class="live-actions">
-                <button type="button" class="btn btn-copper live-launch" id="liveLaunchBtn" data-cursor="play">Launch Live Trial &#9654;</button>
-                <a id="liveExternal" href="https://brickway.embarko.app/" target="_blank" rel="noopener" class="btn btn-outline-light" data-cursor="open">Fullscreen &nearr;</a>
-              </div>
-            </div>
-          </div>
-          <div class="live-bar">
-            <span id="liveStatus">REEL ACTIVE &bull; 8 REAL GAMEPLAY SHOTS</span>
-            <button type="button" class="live-reset" id="liveResetBtn" hidden>&times; Back to Clip</button>
           </div>
         </div>
 
@@ -995,6 +957,6 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=33" defer></script>
+  <script src="script.js?v=34" defer></script>
 </body>
 </html>
