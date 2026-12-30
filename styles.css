@@ -177,7 +177,7 @@ code {
 @media (hover: hover) and (pointer: fine) {
   html, body, body * { cursor: none !important; }
   .cursor-dot {
-    display: block; position: fixed; top: 0; left: 0; z-index: 400;
+    display: block; position: fixed; top: 0; left: 0; z-index: 100001;
     width: 7px; height: 7px; border-radius: 50%;
     background: var(--copper);
     pointer-events: none;
@@ -186,7 +186,7 @@ code {
     will-change: transform;
   }
   .cursor-follower {
-    display: grid; place-items: center; position: fixed; top: 0; left: 0; z-index: 399;
+    display: grid; place-items: center; position: fixed; top: 0; left: 0; z-index: 100000;
     width: 40px; height: 40px; border-radius: 50%;
     border: 1.75px solid color-mix(in srgb, var(--copper) 70%, transparent);
     background: color-mix(in srgb, var(--bg) 14%, transparent);
@@ -223,7 +223,7 @@ code {
 
 /* ---------- ORGANIC TOUCH POINTER & RIPPLE (Mobile / Tablet) ---------- */
 .touch-pointer {
-  position: fixed; left: 0; top: 0; z-index: 410;
+  position: fixed; left: 0; top: 0; z-index: 100002;
   width: 0; height: 0; pointer-events: none;
   opacity: 0; transition: opacity 0.22s ease;
   will-change: transform, opacity;
@@ -1207,7 +1207,7 @@ main, header, footer { position: relative; z-index: 2; }
 /* ---------- PROJECT / LAB / STACK DEEP-DIVE MODAL (Smooth Spring + Staggered Reveal) ---------- */
 body.modal-open { overflow: hidden; }
 .proj-modal-backdrop {
-  position: fixed; inset: 0; z-index: 99999;
+  position: fixed; inset: 0; z-index: 10000;
   display: grid; place-items: center;
   padding: 20px;
   background: rgba(18, 32, 25, 0.72);
