@@ -227,6 +227,28 @@
       ],
       note: "Auto-synced live from github.com/Ryan-Khan/TiggerKaTV on every page load."
     },
+    tiggerrgb: {
+      title: "TiggerRGB Studio",
+      badges: [["HARDWARE UTILITY", "copper"], ["UNIVERSAL ARGB", "soft"], ["v4.1 PUBLIC", ""]],
+      tagline: "Universal cross-platform (Linux & Windows) PC case, motherboard & fan hub RGB sync studio — zero pip dependencies.",
+      stats: [
+        { k: "500+", l: "OpenRGB Devices" },
+        { k: "19", l: "Vendor Profiles" },
+        { k: "24", l: "Eye-Safe Presets" },
+        { k: "0", l: "Pip Deps" }
+      ],
+      desc: "Minimal archival desktop GUI & CLI (tkinter stdlib only) that auto-discovers and broadcasts RGB colors across all connected PC cases, motherboards, fan hubs, RAM, and GPUs via OpenRGB.",
+      highlights: [
+        "<strong>Universal Multi-Vendor Support:</strong> Built-in profiles for MSI Mystic Light (with automatic <code>JRAINBOW1/2</code> zone-size fix), ASUS Aura Sync, Gigabyte RGB Fusion, ASRock Polychrome, Corsair iCUE, NZXT Hue, Lian Li Uni Hub, Cooler Master, Thermaltake, Razer Chroma, Phanteks, DeepCool, Fractal, Montech, HYTE, Antec, be quiet!, Zebronics &amp; Ant Esports.",
+        "<strong>Smart Per-Device Mode Mapping:</strong> Automatically translates <code>Static</code>, <code>Breathing</code>, <code>Color wave</code>, and <code>Rainbow wave</code> to each controller's native mode name (<code>Direct</code>, <code>Solid</code>, <code>Pulse</code>, <code>Spectrum Cycle</code>, etc.) using <code>shlex</code> parsing.",
+        "<strong>Universal CLI &amp; Boot Restore:</strong> <code>--list-devices</code>, <code>--list-supported</code>, <code>--set \"#B8683C\" --device all</code>, and headless <code>--restore</code> on Linux &amp; Windows login."
+      ],
+      stack: ["Python 3", "tkinter", "OpenRGB", "Linux & Windows", "MIT License"],
+      links: [
+        { label: "GitHub Repo ↗", href: "https://github.com/Ryan-Khan/TiggerRGB", kind: "copper", cur: "open" }
+      ],
+      note: "Zero external Python packages required. Works on Ubuntu/Linux and Windows 10/11 via OpenRGB."
+    },
     jeedex: {
       title: "JEEdex",
       badges: [["EDTECH PWA", "copper"], ["VIBE CODED", "soft"], ["v8.8", ""]],
