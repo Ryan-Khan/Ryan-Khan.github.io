@@ -85,26 +85,26 @@
   const PROJECTS = {
     brickway: {
       title: "BRICKWAY",
-      badges: [["TOP FLAGSHIP", "copper"], ["VIBE CODED", "soft"], ["v0.227 | Gate 19", ""]],
+      badges: [["TOP FLAGSHIP", "copper"], ["VIBE CODED", "soft"], ["v0.230 | v16", ""]],
       tagline: "Hackathon-born 3D browser open-world driving & adventure game — vibe coded with AI tools across 10–12 hour sessions.",
       stats: [
-        { k: "239", l: "Commits" },
-        { k: "227", l: "Version Tags" },
-        { k: "24", l: "Releases" },
+        { k: "266", l: "Commits" },
+        { k: "241", l: "Version Tags" },
+        { k: "38", l: "Releases" },
         { k: "15+", l: "Headless .cjs Tests" }
       ],
       desc: "BRICKWAY started at a hackathon and grew into my longest-running project — a playable, offline-capable 3D world with zero install needed. Honesty first: I am a vibe coder with very minimal programming knowledge. The code was generated with AI coding tools while I drove the concept, world direction, visual/gameplay feedback, bug hunting, and 10–12 hour iteration sessions.",
       highlights: [
         "<strong>Continuous Airport Journey (Gate 19):</strong> Travel seamlessly with Emette & Eliza as a passenger on flight BW019 to FUNLUND, with wider roads, traffic signals, four new vehicles, and a walk-in Pit Stop with 3D shop items.",
         "<strong>Tigger 95 Flip-Phone &amp; World Systems:</strong> In-game clamshell phone with live clock, Messages with live pin sharing, Triple Crown arcade rivalry, and a 110.5-second voiced Midtown opening.",
-        "<strong>Iterative QA &amp; Testing:</strong> Tracked across GitHub Milestones & Issues (v0.227–v0.240), regression scripts (f1core.test.js, presentation.test.js, competitive-regression.js), and local v0.238–v0.239 builds verified by 15+ automated .cjs suites (airTest, airportTest, circuitTest, coastTest, metroTest, pitTest, regionsTest).",
+        "<strong>Iterative QA &amp; Latest v12–v16:</strong> Tracked across 241 tags, 38 releases, GitHub Milestones & Issues, and 15+ automated .cjs suites. Latest v12–v16 adds 723 split voice MP3s (4.9× faster load), 24H shops &amp; LEGO Tokyo neon blades, MotoGP/street bike physics overhaul, iOS Safari &lt;16 polyfills, and extended first chase escape.",
         "<strong>Handheld Port Experiment (Local):</strong> AI-assisted C++17 + SDL3 + OpenGL R36S port built with CMake (atlas, world, game, audio, gl_renderer)."
       ],
       stack: ["HTML5", "JavaScript", "Three.js", "WebGL 2", "C++17 / SDL3 Port", "OpenGL", "CMake", "AI-Assisted / Vibe Coded"],
       links: [
         { label: "Play Game Live ↗", href: "https://brickway.embarko.app/", kind: "copper", cur: "play" },
         { label: "GitHub Repo ↗", href: "https://github.com/Ryan-Khan/BRICKWAY", kind: "ghost", cur: "open" },
-        { label: "Releases (v0.227) ↗", href: "https://github.com/Ryan-Khan/BRICKWAY/releases/latest", kind: "outline", cur: "open" }
+        { label: "Releases (v0.230) ↗", href: "https://github.com/Ryan-Khan/BRICKWAY/releases/latest", kind: "outline", cur: "open" }
       ],
       note: "Built via vibe coding / AI-assisted workflows (very minimal programming knowledge). Play directly in your browser at brickway.embarko.app, or download the offline HTML release from GitHub. Originally made for a hackathon (event name/certificate not recorded)."
     },
