@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "runs": 5,
+  "timeout": 30,
+  "workloads": [
+    {
+      "id": "site-check",
+      "workload": "site-check",
+      "maxIncreasePercent": { "time": 25, "memory": 25 }
+    }
+  ]
+}

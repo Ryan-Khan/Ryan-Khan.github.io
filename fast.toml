@@ -1,0 +1,7 @@
+[[workload]]
+name = "site-check"
+run = ["node", "-e", "const fs=require('fs'),cp=require('child_process');cp.execFileSync(process.execPath,['--check','script.js'],{stdio:'inherit'});const html=fs.readFileSync('index.html','utf8');const refs=[...html.matchAll(/(?:src|href)=\"([^\"#?:]+)(?:\\?[^\"]*)?\"/g)].map(m=>m[1]).filter(x=>!x.startsWith('http')&&!x.startsWith('mailto:')&&!x.startsWith('data:'));const miss=refs.filter(r=>!fs.existsSync(r));if(miss.length)throw Error('Missing: '+miss.join(','));console.log('ok',refs.length)"]
+
+[proof]
+runs = 5
+min_gain = "3%"
