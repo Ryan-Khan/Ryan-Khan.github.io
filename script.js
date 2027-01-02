@@ -249,6 +249,29 @@
       ],
       note: "Zero external Python packages required. Works on Ubuntu/Linux and Windows 10/11 via OpenRGB."
     },
+    echofern: {
+      title: "Echofern for Linux",
+      badges: [["NATIVE RUST", "copper"], ["SPOTIFY + YT", "soft"], ["v0.11.2 RELEASE", ""]],
+      tagline: "Native GPU-rendered Rust music player for Linux with pixel art, Studio 95 & glass themes, and read-only YouTube playlist matching.",
+      stats: [
+        { k: "v0.11.2", l: "Latest Release" },
+        { k: ".deb", l: "Linux Package" },
+        { k: "wgpu", l: "GPU Rendered" },
+        { k: "Ctrl+K", l: "Quick Search" }
+      ],
+      desc: "An independent Linux fork of Mystify (v0.10.6) built in native Rust — zero Electron or Chromium. Combines Spotify library, catalog search, queue & playback controls with a local YouTube playlist library and custom archival pixel aesthetics.",
+      highlights: [
+        "<strong>Spotify + YouTube Matching:</strong> Sign in to Spotify for library, queue &amp; local audio playback alongside read-only YouTube playlist matching.",
+        "<strong>Studio 95 &amp; Glass Themes:</strong> Ships with custom pixel art, downloadable <code>Echofern-icons.zip</code> pixel icon pack, glass themes &amp; classic player layout.",
+        "<strong>Packaged for Ubuntu/Debian:</strong> Prebuilt <code>echofern_0.11.2_amd64.deb</code> and portable Linux archive with published performance measurements."
+      ],
+      stack: ["Rust", "wgpu", "Linux", "Spotify", "YouTube Sync", "Pixel UI"],
+      links: [
+        { label: "GitHub Repo ↗", href: "https://github.com/Ryan-Khan/Echofern", kind: "copper", cur: "open" },
+        { label: "Download (.deb) ↗", href: "https://github.com/Ryan-Khan/Echofern/releases/latest", kind: "ghost", cur: "open" }
+      ],
+      note: "Independent Linux fork of Angelydapeely56/Mystify v0.10.6. Unaffiliated with Spotify, Google, or YouTube."
+    },
     jeedex: {
       title: "JEEdex",
       badges: [["EDTECH PWA", "copper"], ["VIBE CODED", "soft"], ["v8.8", ""]],
